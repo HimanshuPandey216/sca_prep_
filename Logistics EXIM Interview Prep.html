@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistics and EXIM Interview Prep</title>
+<style>
+:root{--font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+--bg:#f3f6fb;--card:#fff;--ink:#0b1f3a;--muted:#587090;--line:#e0e8f3;--navy:#0b1f3a;--navy2:#163a6b;--teal:#14b8a6;--teal2:#0d9488;--soft:#e8f8f6;--soft2:#eef3fb;--shadow:0 8px 28px rgba(11,31,58,.09);--r:18px}
+[data-theme=dark]{--bg:#071325;--card:#0e2039;--ink:#e8f0fb;--muted:#9db3d0;--line:#1c3354;--soft:#0e3a40;--soft2:#12294a;--shadow:0 8px 28px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:16px/1.65 var(--font);background:var(--bg);color:var(--ink);transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,h5{letter-spacing:-.02em;line-height:1.2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#0b1f3a,#14345f);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 20px;box-shadow:0 2px 16px rgba(0,0,0,.28)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#14b8a6,#0ea5e9);display:grid;place-items:center;font-size:19px}
+.search{position:relative;flex:1;max-width:540px;margin-left:auto}
+.search input{width:100%;padding:10px 40px 10px 40px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:15px;outline:none;transition:.2s}
+.search input::placeholder{color:rgba(255,255,255,.6)}
+.search input:focus{background:rgba(255,255,255,.18);border-color:var(--teal)}
+.search .mag{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.8;pointer-events:none}
+.search kbd{position:absolute;right:11px;top:50%;transform:translateY(-50%);font:12px var(--font);background:rgba(255,255,255,.15);padding:1px 7px;border-radius:6px;opacity:.8}
+.results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:auto;max-height:70vh;display:none;border:1px solid var(--line)}
+.results.show{display:block}
+.results a{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.results a:last-child{border:0}
+.results a:hover,.results a.sel{background:var(--soft)}
+.results .ri{font-size:22px}
+.results b{display:block;font-size:15px}
+.results small{color:var(--muted);font-size:13px;display:block;line-height:1.35}
+.results .none{padding:18px;color:var(--muted)}
+.ib{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:18px;transition:.2s;color:#fff;flex:none}
+.ib:hover{background:rgba(255,255,255,.24)}
+.gp{font-size:13px;font-weight:700;background:rgba(20,184,166,.25);border:1px solid rgba(20,184,166,.5);padding:5px 11px;border-radius:99px;white-space:nowrap}
+.hero{background:radial-gradient(900px 380px at 85% -10%,rgba(20,184,166,.38),transparent),radial-gradient(600px 300px at 0% 100%,rgba(14,165,233,.25),transparent),linear-gradient(135deg,#0b1f3a,#173d70);color:#fff;overflow:hidden;position:relative}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:44px 0 34px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,4.8vw,54px);font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,#5eead4,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:14px 0 22px;font-size:18px;color:#cfe0f5;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:13px;font-weight:700;transition:.2s}
+.btn.pri{background:linear-gradient(135deg,#14b8a6,#0d9488);color:#fff;box-shadow:0 10px 24px rgba(20,184,166,.4)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,184,166,.5)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn.ghost:hover{background:rgba(255,255,255,.22)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .scene svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-1px;padding-bottom:30px;position:relative}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px;backdrop-filter:blur(6px);display:flex;align-items:center;gap:14px}
+.stat .sn{font-size:26px;font-weight:800;line-height:1.1}
+.stat small{color:#cfe0f5;display:block;font-size:13px;line-height:1.3}
+.ring{width:62px;height:62px;flex:none}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:rgba(255,255,255,.2)}
+.ring .fg{stroke:#5eead4;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s ease}
+.ring text{fill:#fff;font:800 17px var(--font);text-anchor:middle;dominant-baseline:central}
+.sec{padding:40px 0 0}
+.sec h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.sec .sub{color:var(--muted);margin-bottom:20px}
+.part{margin:34px 0 14px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal2);display:flex;align-items:center;gap:10px}
+.part:after{content:"";flex:1;height:1px;background:var(--line)}
+.cont{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.cbox h3{font-size:16px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.ccard{display:flex;gap:16px;align-items:center;cursor:pointer;padding:14px;border-radius:14px;background:linear-gradient(135deg,var(--soft),var(--soft2));border:1px solid var(--line);transition:.2s}
+.ccard:hover{transform:translateY(-2px)}
+.ccard .big{font-size:38px;animation:bob 3s ease-in-out infinite}
+.ccard b{font-size:18px;display:block}
+.ccard small{color:var(--muted)}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.ritem{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--soft2);cursor:pointer;transition:.2s;font-weight:600;font-size:15px}
+.ritem:hover{background:var(--soft);transform:translateX(3px)}
+.ritem small{margin-left:auto;color:var(--muted);font-weight:500}
+.empty{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.tag:hover{background:var(--teal);color:#fff;border-color:var(--teal);transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;position:relative}
+.mcard:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(11,31,58,.18)}
+.mcard .top{padding:18px 18px 14px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:relative;overflow:hidden}
+.mcard .top:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(20,184,166,.3)}
+.mcard .mi{font-size:34px;display:inline-block;animation:bob 3.2s ease-in-out infinite;position:relative;z-index:1}
+.mcard .mn{position:absolute;right:16px;top:14px;font-weight:800;font-size:13px;opacity:.7;z-index:1}
+.mcard .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mcard h3{font-size:18px}
+.mcard p{color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+.pbar{height:8px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#38bdf8);border-radius:99px;transition:width .6s}
+.mcard .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-size:14px;font-weight:600}
+.how span{display:block;font-size:26px;margin-bottom:4px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--muted)}
+.mhero{background:radial-gradient(700px 300px at 90% 0%,rgba(20,184,166,.35),transparent),linear-gradient(135deg,#0b1f3a,#173d70);color:#fff;padding:34px 0 30px}
+.crumb{font-size:14px;color:#a9c3e6;margin-bottom:12px}
+.crumb a:hover{color:#fff;text-decoration:underline}
+.mh{display:flex;gap:20px;align-items:center}
+.mh .bigi{font-size:58px;animation:bob 3s ease-in-out infinite;flex:none}
+.mh h1{font-size:clamp(26px,4vw,40px);font-weight:800}
+.mh p{color:#cfe0f5;margin-top:6px;max-width:640px}
+.mhero .pbar{background:rgba(255,255,255,.18);max-width:360px;margin-top:14px}
+.mhero .pl{font-size:13px;color:#cfe0f5;margin-top:6px;font-weight:600}
+.mlayout{display:grid;grid-template-columns:280px 1fr;gap:26px;padding-top:26px;padding-bottom:20px;align-items:start}
+aside{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);max-height:calc(100vh - 110px);overflow:auto}
+aside h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:2px 6px 8px}
+.nt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;padding:9px 10px;border-radius:11px;font-size:14px;font-weight:600;line-height:1.3;transition:.2s}
+.nt:hover{background:var(--soft2)}
+.nt.act{background:var(--soft);color:var(--teal2)}
+[data-theme=dark] .nt.act{color:#5eead4}
+.nck{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;color:#fff;margin-top:1px}
+.nt.ok .nck{background:var(--teal);border-color:var(--teal)}
+main.tl{display:flex;flex-direction:column;gap:18px;min-width:0}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:border-color .3s}
+.topic.open{border-color:var(--teal)}
+.th{display:flex;gap:14px;align-items:center;padding:18px 20px 6px;cursor:pointer}
+.num{flex:none;min-width:40px;height:40px;padding:0 8px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.topic.ok .num{background:linear-gradient(135deg,var(--teal),var(--teal2))}
+.th h3{font-size:19px;flex:1}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-top:4px}
+.badge.doc{background:#dbeafe;color:#1d4ed8}
+.badge.add{background:#ccfbf1;color:#0f766e}
+[data-theme=dark] .badge.doc{background:#1e3a8a;color:#bfdbfe}
+[data-theme=dark] .badge.add{background:#134e4a;color:#99f6e4}
+.chev{font-size:20px;transition:transform .3s;color:var(--muted)}
+.topic.open .chev{transform:rotate(180deg)}
+.simple{padding:8px 20px 16px 74px;font-size:16.5px}
+.simple b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal2);margin-bottom:2px}
+.body{display:none;padding:0 20px 22px;border-top:1px dashed var(--line);margin-top:2px}
+.topic.open .body{display:block;animation:fadeUp .45s ease}
+.blk{margin-top:22px}
+.blk h4{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--navy2)}
+[data-theme=dark] .blk h4{color:#7dd3fc}
+.blk h4 i{font-style:normal;font-size:19px}
+.blk p{font-size:16px}
+mark.kw{background:linear-gradient(transparent 58%,rgba(20,184,166,.38) 58%);color:inherit;padding:0 2px;font-weight:700}
+.docbox{margin-top:20px;border:2px dashed #60a5fa;border-radius:14px;padding:14px 18px;background:rgba(59,130,246,.06)}
+.docbox b{color:#2563eb;font-size:14px}
+[data-theme=dark] .docbox b{color:#93c5fd}
+.docbox ul{margin:8px 0 0 20px;font-size:15px}
+.docbox li{margin:3px 0}
+.tip{border-left:5px solid #f59e0b;background:rgba(245,158,11,.1);padding:14px 18px;border-radius:0 14px 14px 0}
+.tip .lab{display:inline-block;font-size:12px;font-weight:700;color:#b45309;margin-bottom:4px}
+[data-theme=dark] .tip .lab{color:#fcd34d}
+.ex{border-left:5px solid var(--teal);background:linear-gradient(135deg,var(--soft),var(--soft2));padding:16px 18px;border-radius:0 14px 14px 0}
+.ex .lab{display:inline-block;font-size:12px;font-weight:700;color:var(--teal2);margin-bottom:6px}
+[data-theme=dark] .ex .lab{color:#5eead4}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{padding:9px 16px;border-radius:12px;background:var(--soft2);border:1.5px solid var(--line);font-weight:700;font-size:14.5px;transition:.2s}
+.chip:hover{border-color:var(--teal);transform:translateY(-2px)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.chipd{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--line);min-height:52px;animation:fadeUp .3s}
+.chipd b{display:block;margin-bottom:2px}
+.flow{background:linear-gradient(180deg,var(--soft2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px 12px 14px}
+.track{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.tin{position:relative;padding-top:26px}
+.pkg{position:absolute;top:-2px;transform:translateX(-50%);font-size:22px;transition:left .7s cubic-bezier(.5,.1,.2,1);animation:hop 1s ease-in-out infinite;z-index:3}
+.line{position:absolute;top:calc(26px + 27px);height:5px;background:var(--line);border-radius:9px;z-index:0}
+.line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#38bdf8);border-radius:9px;transition:width .7s cubic-bezier(.5,.1,.2,1)}
+.nodes{display:flex;position:relative;z-index:1}
+.node{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 4px}
+.node .ic{width:56px;height:56px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font-size:26px;transition:.35s;box-shadow:0 4px 12px rgba(11,31,58,.1)}
+.node small{font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.25;max-width:92px;transition:.3s}
+.node:hover .ic{transform:translateY(-3px)}
+.node.past .ic{border-color:var(--teal);background:var(--soft)}
+.node.on .ic{border-color:var(--teal);background:linear-gradient(135deg,var(--teal),#38bdf8);transform:scale(1.14);animation:pulse 1.8s infinite}
+.node.on small{color:var(--ink)}
+.fpanel{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:96px}
+.fpanel .no{font-size:12px;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.08em}
+.fpanel h5{font-size:18px;margin:2px 0 4px}
+.fpanel p{font-size:15.5px;color:var(--muted)}
+.fpanel.re>div{animation:fadeUp .4s}
+.fctl{display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+.fb{padding:8px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;transition:.2s}
+.fb:hover{border-color:var(--teal)}
+.fb.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+.vis{margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;overflow:hidden}
+.vis svg{width:100%;height:auto;display:block}
+.vcap{font-size:13.5px;color:var(--muted);text-align:center;margin-top:4px}
+.zinfo{margin-top:8px;padding:12px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.zinfo b{font-size:16px}
+.zinfo a{color:var(--teal2);font-weight:700;cursor:pointer;margin-left:6px}
+.zone{cursor:pointer}
+.zone rect.zr{stroke-width:2;transition:.25s}
+.zone:hover rect.zr,.zone.on rect.zr{stroke-width:4;filter:brightness(1.08)}
+.zone text{pointer-events:none;fill:var(--ink);font:700 13px var(--font)}
+.zone text.em{font-size:22px}
+.k{list-style:none;display:grid;gap:9px}
+.k li{display:flex;gap:11px;align-items:flex-start;padding:11px 14px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15.5px}
+.k li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px;margin-top:2px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}
+.dn{padding:11px 20px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;transition:.2s}
+[data-theme=dark] .dn{background:#1e3a64}
+.dn.ok{background:var(--teal)}
+.dn:hover{transform:translateY(-2px)}
+.nx{padding:11px 20px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;margin-left:auto}
+.nx:hover{border-color:var(--teal);color:var(--teal2)}
+.pn{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;flex-wrap:wrap}
+footer{margin-top:50px;padding:28px 20px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer button{color:var(--teal2);font-weight:700;text-decoration:underline;margin-left:6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.4s;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes hop{0%,100%{margin-top:0}50%{margin-top:-5px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,184,166,.55)}70%{box-shadow:0 0 0 14px rgba(20,184,166,0)}100%{box-shadow:0 0 0 0 rgba(20,184,166,0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.cloud{animation:drift 9s ease-in-out infinite alternate}
+.road{animation:dash 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:900px){
+.hero-in{grid-template-columns:1fr}.hero .scene{order:-1;max-width:460px;margin:0 auto}
+.cont{grid-template-columns:1fr}
+.mlayout{grid-template-columns:1fr}
+aside{position:static;max-height:none;display:block}
+aside .nl{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.nt{width:auto;white-space:nowrap;flex:none}
+.simple{padding-left:20px}
+}
+@media (max-width:600px){
+.brand span{display:none}.gp{display:none}
+.stats{grid-template-columns:1fr}
+.mh{flex-direction:column;align-items:flex-start;gap:8px}
+.th h3{font-size:17px}
+.hero p.lead{font-size:16px}
+header.top{padding:10px 12px;gap:8px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/" aria-label="Home"><div class="logo">🎯</div><span>Logistics&nbsp;Interview&nbsp;Prep</span></a>
+  <div class="search">
+    <span class="mag">🔍</span>
+    <input id="q" type="search" placeholder="Search any question, e.g. incoterms, SKU, PPE, 5S…" autocomplete="off" aria-label="Search topics">
+    <kbd>/</kbd>
+    <div class="results" id="res"></div>
+  </div>
+  <span class="gp" id="gp">0% done</span>
+  <button class="ib" id="theme" title="Switch dark / light mode" aria-label="Toggle dark or light mode">🌙</button>
+</header>
+<div id="app"></div>
+<footer>Topics marked <b>📄 From your PDF</b> keep the answer from your interview notes. Everything else (explanations, examples, flows, tips) was <b>✨ added to help you learn</b>.<br><button id="reset">Reset my progress</button></footer>
+<div class="toast" id="toast"></div>
+<script>
+const MODS=[];
+const M=(id,i,t,b,topics,part)=>MODS.push({id,i,t,b,topics,part});
+/* T(id, question, simple answer, [pdf answer lines], detailed, example, flow steps, takeaways, search keywords, extras{it,tip,v,x}) */
+const T=(id,n,s,df,d,e,w,k,kw,o={})=>Object.assign({id,n,s,df,d,e,w,k,kw},o);
+/* ===================== PART A: EXIM INTERVIEW ===================== */
+M("exim-general","🙋","General & Closing Questions","How to open the interview, how to close it, and the questions every interviewer asks.",[
+T("intro","Tell us about yourself and your export-import background",
+"I have two years of hands-on EXIM experience in documentation, customs clearance and forwarder coordination.",
+["I have a strong background in logistics and international trade, having worked for two years in an export-import role.","I have hands-on experience managing export documentation, customs clearance, and coordinating with freight forwarders.","My expertise lies in ensuring smooth shipment processes while complying with international trade regulations."],
+"This is almost always the **first question**. The interviewer wants a 30 to 45 second summary: who you are, how much experience you have, what you actually did, and what you are good at. The sample answer follows a clean pattern: **experience (2 years)**, **daily work (documentation, customs, forwarders)** and **strength (smooth, compliant shipments)**. Keep it short, confident and focused on EXIM, not your whole life story.",
+"Interviewer: 'Tell us about yourself.' You: 'I have two years in export-import. I prepare export documents, handle customs clearance and coordinate with freight forwarders, and my strength is keeping shipments smooth and compliant.' Then you stop and let them ask the next question.",
+[["👋","Greet","Start with a calm, confident opening."],["⏳","Experience","Mention your two years in an EXIM role."],["📑","Daily work","Documentation, customs clearance, forwarder coordination."],["💪","Strength","Smooth shipments and trade-law compliance."],["🛑","Stop","Keep it short and wait for the next question."]],
+["Use the pattern: experience, work, strength.","Mention documentation, customs and forwarders.","Stay under one minute."],
+"tell me about yourself background introduction experience export import role",
+{tip:"Practise this answer aloud until it sounds natural, not memorised. Replace the words with your own real experience, because interviewers often ask follow-up questions on whatever you mention.",x:1}),
+T("why-hire","Why should we hire you for this role?",
+"My hands-on EXIM experience, knowledge of compliance and cost optimization, and skill with technology make me a strong fit.",
+["My hands-on experience in managing EXIM operations, coupled with my knowledge of compliance and cost optimization, makes me a strong candidate.","I am also skilled in using technology to streamline processes, which aligns with the company's goal of efficiency."],
+"This is your **closing pitch**. Combine three strengths: **practical experience**, **compliance and cost knowledge**, and **technology skills**. Then link them to the company's goal, which is **efficiency**. Linking your skills to what the employer needs is what makes the answer convincing.",
+"A recruiter at a forwarding company worries about penalties and high freight cost. You say you know compliance (so fewer penalties), you know cost optimization (so lower freight spend) and you use software (so faster work). That directly answers their worry.",
+[["🛠️","Experience","Hands-on EXIM operations."],["⚖️","Compliance","Know the rules, avoid penalties."],["💰","Cost","Optimize shipping cost."],["💻","Technology","Use software to streamline work."],["🎯","Link to company","Efficiency is the company's goal too."]],
+["Three strengths: experience, compliance and cost, technology.","Connect them to the company's goal of efficiency.","Be specific, not generic."],
+"why should we hire you strong candidate efficiency closing",
+{tip:"End with one short line that links back to the company, for example: 'I can help your team ship faster with fewer mistakes.'",x:1}),
+T("ask-us","Do you have any questions for us?",
+"Yes. Ask about the challenges the team faces in EXIM operations and how you can help solve them.",
+["Yes, could you tell me more about the challenges your team currently faces in EXIM operations and how I can contribute to overcoming them?"],
+"Never say 'No questions'. This question tests your **interest and attitude**. A good question shows you want to **solve problems**, not just get a job. The sample question asks about the team's challenges and how you can contribute, which signals that you think like a team member.",
+"Instead of asking 'What is the salary?' as the first question, you ask about the biggest challenge in customs delays. The interviewer sees a person who is already thinking about doing the job well.",
+[["💭","Prepare","Have 1 or 2 questions ready."],["🗣️","Ask","Ask about team challenges."],["👂","Listen","Note what they say."],["🤝","Connect","Link their answer to your skills."],["🙏","Thank","Close politely."]],
+["Always ask at least one question.","Ask about challenges and contribution.","Leave salary talk for later unless they bring it up."],
+"do you have any questions for us challenges contribute team interview closing",
+{tip:"Good extra questions: 'What does success look like in the first 3 months?' and 'Which software and shipping lanes will I work with most?'",x:1})
+],"EXIM Interview");
+
+M("exim-tech","📑","Technical Knowledge","The two technical questions every EXIM interview has: key documents and Incoterms.",[
+T("docs","What are the key documents required for export and import?",
+"Export: Invoice, Packing List, Bill of Lading, Certificate of Origin, Shipping Bill. Import: Bill of Entry, Invoice, Packing List, Import License, Delivery Order.",
+["Key export documents include the Invoice, Packing List, Bill of Lading, Certificate of Origin, and Shipping Bill.","For import, critical documents include the Bill of Entry, Invoice, Packing List, Import License, and Delivery Order.","These documents are essential for customs clearance and compliance with international trade regulations."],
+"Customs and carriers will not move goods without correct papers. A small mistake like a wrong quantity can hold a shipment at the port. Remember it as **5 export documents** and **5 import documents**. The Invoice and Packing List appear on **both sides**. Tap each document below to learn its job.",
+"A tea exporter ships 10 tonnes to the UK. The invoice states the value, the packing list shows the boxes, the Bill of Lading proves the ship accepted the cargo, the Certificate of Origin proves the tea was grown in India, and the Shipping Bill gets customs permission to export.",
+[["🧾","Invoice","Seller's bill showing goods and price."],["📋","Packing List","What is inside each package."],["📝","Shipping Bill","Filed with customs to export."],["🌱","Certificate of Origin","Proves where goods were made."],["🚢","Bill of Lading","Carrier's receipt and contract."]],
+["Export: Invoice, Packing List, Bill of Lading, Certificate of Origin, Shipping Bill.","Import: Bill of Entry, Invoice, Packing List, Import License, Delivery Order.","Correct documents mean smooth customs clearance."],
+"invoice packing list bill of lading certificate of origin shipping bill bill of entry import license delivery order key documents",
+{v:"route",it:[["Invoice (export and import)","Bill from seller to buyer showing the goods, price and payment terms. Customs uses it to check the value."],["Packing List (export and import)","Lists what is inside each box: quantity, weight and size. Customs matches it against the physical cargo."],["Bill of Lading (export)","Issued by the carrier. It is the receipt for the cargo, the transport contract and often the document of ownership."],["Certificate of Origin (export)","States the country where the goods were made. It can help the buyer get a lower import duty."],["Shipping Bill (export)","Filed with customs by the exporter to get permission to export the goods."],["Bill of Entry (import)","Filed by the importer with customs, declaring the goods being brought in so that duty can be calculated."],["Import License (import)","Government permission to import certain controlled goods."],["Delivery Order (import)","Issued by the shipping line, allowing the importer to collect the cargo from the port."]],tip:"Say the five export and five import documents in a clear order, then add one line on why they matter: customs clearance and compliance."}),
+T("incoterms","What are Incoterms, and why are they important?",
+"Incoterms are standard international rules that say who pays, who carries the risk and who arranges shipping in a sale.",
+["Incoterms (International Commercial Terms) define the responsibilities of buyers and sellers in international trade, such as who bears the cost, risk, and responsibility for shipping.","For example, FOB (Free on Board) means the seller is responsible until the goods are loaded onto the ship, after which the buyer assumes the risk.","Incoterms standardize trade practices and reduce disputes."],
+"Without clear rules, a buyer and seller could argue about who should pay for transport or who loses money if goods are damaged. Incoterms **standardize trade practices and reduce disputes** by fixing three things: **cost**, **risk** and **responsibility for shipping**. Under **FOB**, the seller's duty ends once goods are loaded on the ship; after that the buyer carries the risk.",
+"A buyer in Dubai buys machine parts from Mumbai on FOB terms. The seller loads the parts on the ship at Mumbai port. If the ship is damaged at sea, the buyer carries the risk because the goods had already crossed the ship's rail.",
+[["🏭","Seller prepares","Goods are packed and ready."],["🏗️","Loaded on ship","Under FOB the seller's job ends here."],["⚠️","Risk shifts","Buyer now carries the risk."],["🌊","Sea voyage","Buyer's insurance covers the journey."],["🏬","Buyer receives","Goods are cleared and delivered."]],
+["Incoterms define cost, risk and responsibility.","FOB: seller responsible until goods are loaded on the ship.","They standardize practice and reduce disputes."],
+"incoterms fob exw cif ddp risk cost responsibility free on board",
+{it:[["FOB (Free on Board)","Seller is responsible until goods are loaded on the ship. After loading, the buyer takes the risk. (From your PDF.)"],["EXW (Ex Works) · added","Seller only makes goods ready at their own premises. The buyer arranges everything else."],["CIF (Cost, Insurance, Freight) · added","Seller pays for transport and insurance up to the destination port; risk still passes to the buyer once loaded on the ship."],["DDP (Delivered Duty Paid) · added","Seller handles almost everything, including import duty, up to the buyer's door."]],tip:"Always give the full form, the three things Incoterms define, and then the FOB example. That is exactly the structure of a complete answer."})
+],"EXIM Interview");
+
+M("exim-tools","💻","Software, Compliance & Letter of Credit","The tools you use, the rules you follow and the bank guarantee that protects payment.",[
+T("software","Are you familiar with any EXIM or logistics management software?",
+"Yes: Tally ERP for invoicing and inventory, and CargoWise and SAP for shipment tracking.",
+["Yes, I am proficient in using Tally ERP for invoicing and inventory management, as well as CargoWise and SAP for shipment tracking.","These tools help streamline operations and provide real-time updates on shipment status."],
+"Interviewers want to know you can work on **real systems**. Name each tool with its purpose: **Tally ERP** for invoicing and stock, **CargoWise** and **SAP** for tracking shipments. Then explain the benefit: **streamlined operations and real-time shipment status**.",
+"An exporter creates the invoice and updates stock in Tally. The freight forwarder books the container in CargoWise and shares the status. The company's SAP shows the same shipment status to the sales team.",
+[["🧾","Tally","Prepare invoice and update stock."],["📦","CargoWise","Forwarder records the booking."],["📍","Track","Status updates at every milestone."],["🔄","Share","Exporter and customer see the status."],["✅","Delivered","Shipment closes in the system."]],
+["Tally = invoicing and inventory.","CargoWise and SAP = shipment tracking.","Benefit: streamlined work and real-time status."],
+"tally erp cargowise sap software tools tracking invoicing inventory",
+{it:[["Tally ERP","Accounting, invoicing and inventory management, popular with small and medium businesses."],["CargoWise","Platform used by freight forwarders to manage bookings, customs and tracking."],["SAP","Company-wide ERP; holds purchasing, stock, sales, transport and finance in one system and supports shipment tracking."]],tip:"Only claim the software you really know. If you know basic SAP, say 'working knowledge' rather than 'expert'."}),
+T("compliance","How do you ensure compliance with international trade laws?",
+"Stay updated on trade policies, verify licenses, follow customs procedures and check FTP and anti-dumping rules.",
+["I stay updated with the latest trade policies and regulations, both domestic and international.","For instance, I verify export-import licenses and adhere to customs procedures.","Additionally, I ensure that all shipments comply with regulations such as the Foreign Trade Policy (FTP) and anti-dumping measures."],
+"Every country regulates trade, and rules keep changing. Compliance means following all the laws on how goods can be exported and imported. Breaking them can cause **fines, seized goods and delays**. The answer has three habits: **stay updated**, **verify licenses and follow customs procedure**, and **check FTP and anti-dumping measures**.",
+"Before importing steel, a company checks whether an anti-dumping duty applies, confirms the required license is valid and follows customs procedure, so the cargo is not stopped at the port.",
+[["📰","Stay updated","Follow domestic and international policy changes."],["🪪","Verify licenses","Check export-import licenses are valid."],["📝","Follow customs steps","File the right declarations."],["⚖️","Check FTP & duties","Check Foreign Trade Policy and anti-dumping duty."],["🚢","Ship safely","Shipment moves without penalties."]],
+["Trade rules change, so keep learning.","Verify licenses before shipping.","FTP and anti-dumping measures are key regulations."],
+"compliance ftp foreign trade policy anti-dumping license customs procedure",
+{it:[["Foreign Trade Policy (FTP)","The government's rulebook for exports and imports, including incentives and restrictions."],["Licenses","Permissions needed for certain goods. Verify them before shipping."],["Customs procedures","Step-by-step rules for declaring and clearing goods."],["Anti-dumping measures","Extra duties applied when foreign goods are sold at unfairly low prices."]],tip:"Mention one real habit, such as checking DGFT notifications regularly, to make the answer believable."}),
+T("lc","What is your understanding of a Letter of Credit?",
+"An LC is a bank's payment guarantee to the seller, provided the LC's terms are met. Types: Irrevocable, Confirmed, Revolving.",
+["A Letter of Credit (LC) is a payment guarantee issued by a bank on behalf of a buyer to ensure that the seller receives payment, provided the terms of the LC are met.","It minimizes payment risks in international transactions.","Types include Irrevocable LC, Confirmed LC, and Revolving LC."],
+"International buyers and sellers often do not know each other. The seller fears not being paid, and the buyer fears paying for goods that never arrive. A bank solves this: it issues an LC for the buyer, guaranteeing payment **provided the terms are met**. That is why it **minimizes payment risk**.",
+"A Dubai importer asks his bank for an LC for a shipment from Chennai. The seller ships, submits the exact documents the LC asks for, and the bank pays him, even before the buyer sells the goods.",
+[["🤝","Sales contract","Buyer and seller agree to use an LC."],["🏦","Bank issues LC","Buyer's bank guarantees payment."],["📨","Seller informed","Seller's bank confirms the LC."],["🚢","Seller ships","Goods shipped as the LC requires."],["📑","Documents presented","Seller submits required documents."],["💰","Payment","Bank pays once terms are met."]],
+["LC = bank guarantee of payment.","Payment only if LC terms are met.","Types: Irrevocable, Confirmed, Revolving."],
+"letter of credit lc bank guarantee irrevocable confirmed revolving payment risk",
+{it:[["Irrevocable LC","Cannot be cancelled or changed unless all parties agree. Strong security for the seller."],["Confirmed LC","A second bank (usually in the seller's country) adds its own guarantee for extra safety."],["Revolving LC","Can be used again and again for repeated shipments up to an agreed limit."]],tip:"Say the definition first, then name all three types. Documents must match the LC exactly, so mention that if you get a follow-up."})
+],"EXIM Interview");
+
+M("exim-finance","💰","Financial & Negotiation Skills","How to keep shipping costs low and get money back through duty drawback.",[
+T("cost","How do you manage costs in the shipping process?",
+"Negotiate rates, choose the right Incoterms, optimize container space, watch exchange rates and claim export incentives.",
+["Cost management involves negotiating with freight forwarders for competitive rates, choosing the right Incoterms to distribute responsibilities, and optimizing container space.","Additionally, I monitor exchange rates to minimize currency risks and claim export incentives such as duty drawbacks."],
+"Shipping cost is not only freight. Five levers keep it under control: **negotiate** rates, pick the right **Incoterms**, **optimize container space**, monitor **exchange rates**, and claim **export incentives** like duty drawback. Together they cut cost without harming quality or delivery time.",
+"A company compares three forwarders' quotes, negotiates the best rate, loads its container fully, sells in a stable currency and claims duty drawback after export.",
+[["💬","Get quotes","Ask several forwarders for rates."],["🤝","Negotiate","Bargain for a competitive price."],["📜","Pick Incoterms","Divide cost and risk fairly."],["📦","Fill containers","Optimize container space."],["💱","Watch currency","Monitor exchange rates."],["💸","Claim incentives","File for duty drawback."]],
+["Five levers: rates, Incoterms, container space, exchange rate, incentives.","Duty drawback returns money.","Currency movements can change profit."],
+"cost management negotiate forwarders exchange rate currency container space incentives",
+{it:[["Negotiate rates","Ask several forwarders and bargain for a competitive rate."],["Right Incoterms","Decide who pays for which part of the journey."],["Container space","Fill containers efficiently. FCL = one shipper, LCL = shared container. (added)"],["Exchange rates","Currency movements change the real price; monitor them to reduce risk."],["Export incentives","Claim benefits such as duty drawback."]],tip:"Memorise the five levers as a list. Interviewers love structured answers."}),
+T("drawback","Can you explain the duty drawback process?",
+"Duty drawback refunds customs duty paid on imported inputs used to make exported goods, claimed with the EGM and proof of payment.",
+["Duty drawback is a refund of customs duties paid on imported inputs used in the production of exported goods.","I ensure that all required documents, such as the Export General Manifest (EGM) and proof of payment, are filed correctly to claim the refund promptly."],
+"Governments do not want to tax what leaves the country. If a factory imports raw material, pays duty, makes a product and **exports** it, the duty is refunded. To get it quickly, file the **Export General Manifest (EGM)** and **proof of payment** correctly. Mistakes in documents delay the refund.",
+"A garment maker imports special buttons and pays import duty. The shirts are exported to Italy. After filing the EGM and payment proof, the company gets the duty on those buttons back.",
+[["📥","Import inputs","Raw materials imported, duty paid."],["🏭","Make product","Inputs used to produce goods."],["🚢","Export goods","Finished goods are exported."],["📑","File EGM & proof","Submit EGM and proof of payment."],["💸","Refund received","Duty on inputs is returned."]],
+["Refund of duty paid on imported inputs.","Only for goods that are exported.","EGM and proof of payment must be filed correctly."],
+"duty drawback refund egm export general manifest proof of payment export incentive",
+{tip:"Define it in one line, then state the two documents (EGM and proof of payment) and that you file them correctly for a prompt refund."})
+],"EXIM Interview");
+
+M("exim-situ","🧭","Behavioral, Situational & Industry Awareness","Real stories and current trends: how you solve problems and what is changing in trade.",[
+T("critical-issue","Tell us about a time you resolved a critical issue in the export process",
+"A missing Certificate of Origin delayed a shipment. I got the Chamber of Commerce to expedite it and reached customs before the deadline.",
+["In a previous role, a shipment was delayed due to a missing Certificate of Origin.","I quickly coordinated with the Chamber of Commerce to expedite the document and ensured it reached customs before the deadline.","This prevented penalties and maintained client satisfaction."],
+"This is a **STAR-style story**: Situation (shipment delayed), Task (get the missing certificate), Action (contact the Chamber of Commerce, expedite), Result (no penalty, happy client). The key is to know **which authority issues each document** and to act fast.",
+"A shipment is stuck because the Certificate of Origin is missing. The exporter contacts the Chamber of Commerce, which issues it quickly, and it reaches customs before the deadline. No penalty is charged and the client stays satisfied.",
+[["⚠️","Problem found","Shipment delayed: Certificate of Origin missing."],["📞","Contact authority","Chamber of Commerce issues the certificate."],["⚡","Expedite","Request urgent issue."],["🛃","Submit to customs","Deliver before the deadline."],["😊","Result","No penalty; client satisfied."]],
+["Know the issuing authority of each document.","Act fast and coordinate.","Meeting the deadline avoids penalties."],
+"critical issue missing certificate of origin chamber of commerce penalty story star",
+{x:1,tip:"Use Situation, Action, Result in order and always end with the result. Say 'prevented penalties and kept the client satisfied'."}),
+T("delays","How do you handle delays in the supply chain?",
+"Communicate proactively with suppliers, forwarders and customers and find immediate solutions like rerouting or alternative ports.",
+["I communicate proactively with all stakeholders, including suppliers, freight forwarders, and customers, to find immediate solutions.","For example, in case of port congestion, I liaise with the forwarder to reroute shipments or explore alternative ports."],
+"Delays come from port congestion, weather, missing documents or breakdowns. The best response is **proactive communication**: tell suppliers, forwarders and customers at once so everyone can adjust. Then work with the forwarder to **reroute** or use an **alternative port**. Silence makes a delay worse.",
+"Your shipment is stuck because the destination port is overcrowded. You call the forwarder the same day, they move the cargo to a nearby port with free berths, and you give the customer the new date before they ask.",
+[["🔔","Spot the delay","Track shipments to notice problems early."],["📣","Inform everyone","Suppliers, forwarders, customers."],["🤝","Work with forwarder","Discuss all options."],["🗺️","Reroute","Another route or alternative port."],["✅","Update","Share the new delivery date."]],
+["Communicate early with everyone.","Port congestion: reroute or alternative port.","The forwarder is your key partner."],
+"delays port congestion reroute alternative ports stakeholders proactive communication",
+{v:"route",x:1,tip:"Give the principle (communicate early) and then the port congestion example."}),
+T("trends","What trends are impacting the export-import industry?",
+"Digitalization (like blockchain), sustainability (lower carbon footprint) and geopolitics (tariffs, free trade agreements).",
+["Digitalization, like blockchain for tracking shipments, is transforming EXIM operations.","Additionally, sustainability is becoming a focus, with companies reducing their carbon footprint in transportation.","Geopolitical factors, such as changes in tariffs or free trade agreements, also influence trade dynamics."],
+"Three trends are changing how goods move. **Digitalization** gives visibility and trust. **Sustainability** pushes companies to cut emissions in transport. **Geopolitical factors** like tariffs and free trade agreements change cost and routes.",
+"A company tracks containers on a shared digital ledger, shifts some cargo from air to lower-emission sea freight and chooses a supplier country with a free trade agreement to avoid import duty.",
+[["📄","Paper era","Manual files and phone calls."],["💻","Digital systems","Software tracks shipments."],["🔗","Blockchain","Trusted shared record."],["🌿","Greener transport","Lower-carbon routes."],["🌐","Policy-aware planning","Plans change with tariffs."]],
+["Digitalization = visibility and trust.","Sustainability = lower carbon footprint.","Tariffs and trade agreements shape decisions."],
+"trends blockchain digitalization sustainability carbon footprint tariffs free trade agreements geopolitics",
+{it:[["Digitalization","Technology such as blockchain gives a secure shared record of where a shipment is and who handled it."],["Sustainability","Cleaner transport and better loading so each shipment produces less carbon emission."],["Geopolitics","Tariffs (import taxes) and free trade agreements can make one route or country cheaper than another."]],tip:"Name all three trends and give one line on each."})
+],"EXIM Interview");
+
+/* ===================== PART B: 100 LOGISTICS QUESTIONS ===================== */
+M("l-basic","🔗","Basic Logistics & Supply Chain (Q1–20)","Core vocabulary of logistics: supply chain, procurement, distribution, lead time, last mile and more.",[
+T("q1","Q1. What is Supply Chain?","Supply Chain is the process of moving goods from supplier to customer through manufacturing, storage, and transportation.",["Supply Chain is the process of moving goods from supplier to customer through manufacturing, storage, and transportation."],
+"A supply chain is the **whole journey** of a product: raw material, factory, storage, transport and finally the customer. Every person and company on the way is a link, and a delay at one link makes the customer wait.",
+"Sports shoes: rubber comes from a supplier, a factory stitches them, a warehouse stores them, a truck carries them to a mall and a shop sells them to you.",
+[["🌱","Supplier","Provides raw material."],["🏭","Manufacturing","Makes the product."],["🏬","Storage","Warehouse keeps stock."],["🚚","Transport","Moves goods onward."],["😊","Customer","Receives the product."]],
+["A supply chain is a network of links.","Each link depends on the one before.","Goal: right product, right place, right time."],"supply chain supplier customer manufacturing storage transportation"),
+T("q2","Q2. What is Logistics?","Logistics is the planning and movement of goods from origin to destination efficiently.",["Logistics is the planning and movement of goods from origin to destination efficiently."],
+"Logistics is the part of the supply chain focused on **planning, moving and storing** goods. The keyword is **efficiently**: on time, at low cost and without damage.",
+"A courier company plans routes, loads parcels, drives them to the city and delivers to doors. That whole job is logistics.",
+[["📋","Plan","Decide what moves where and when."],["📦","Prepare","Pack and load goods."],["🚚","Move","Transport to destination."],["📍","Track","Monitor progress."],["✅","Deliver","Hand over at the destination."]],
+["Logistics = planning plus movement.","Origin to destination.","Efficiency is the aim."],"logistics planning movement origin destination efficient"),
+T("q3","Q3. What are the components of Supply Chain?","Procurement, Manufacturing, Warehousing, Transportation and Distribution.",["Procurement","Manufacturing","Warehousing","Transportation","Distribution"],
+"Five components cover the full chain. **Procurement** buys materials, **manufacturing** makes the product, **warehousing** stores it, **transportation** moves it and **distribution** delivers it to customers or retailers. Tap each to read more.",
+"A biscuit company buys flour (procurement), bakes biscuits (manufacturing), stores boxes (warehousing), ships to cities (transportation) and supplies shops (distribution).",
+[["🛒","Procurement","Buy raw material."],["🏭","Manufacturing","Make the goods."],["🏬","Warehousing","Store the goods."],["🚚","Transportation","Move the goods."],["🏪","Distribution","Deliver to retailers or customers."]],
+["Five components in order.","Procurement to Distribution.","All five must work together."],"components procurement manufacturing warehousing transportation distribution",
+{it:[["Procurement","Purchasing raw materials or goods from suppliers."],["Manufacturing","Converting materials into finished products."],["Warehousing","Storing goods safely until needed."],["Transportation","Moving goods between places."],["Distribution","Delivering products to retailers or customers."]]}),
+T("q4","Q4. What is warehousing?","Warehousing is storing goods safely until they are required for distribution or production.",["Warehousing is storing goods safely until they are required for distribution or production."],
+"Warehousing is the activity of **keeping goods safe** in a planned place. Goods wait there until a factory needs them (production) or a customer orders them (distribution).",
+"A furniture maker stores finished sofas in a warehouse until shops place orders.",
+[["🚛","Receive","Goods arrive."],["🗄️","Store","Placed in planned locations."],["🛡️","Protect","Kept safe and in good condition."],["📋","Release","Sent out when needed."]],
+["Store goods safely.","Used for production or distribution.","Safety and planning matter."],"warehousing storing goods safely distribution production"),
+T("q5","Q5. What is inventory?","Inventory refers to stock of goods stored in a warehouse.",["Inventory refers to stock of goods stored in a warehouse."],
+"Inventory is all the **stock you hold**: raw materials, work in progress and finished goods. Too little means stock-outs; too much blocks money and space.",
+"A shop holds 500 shirts in stock. Those 500 shirts are its inventory.",
+[["📥","Stock in","Goods are received."],["🏷️","Record","Quantity is entered in records."],["🔢","Count","Stock is checked."],["📤","Stock out","Goods are issued for orders."]],
+["Inventory = stock held.","Too much or too little both cost money.","Keep records accurate."],"inventory stock goods warehouse"),
+T("q6","Q6. What is procurement?","Procurement is the process of purchasing raw materials or goods from suppliers.",["Procurement is the process of purchasing raw materials or goods from suppliers."],
+"Procurement is more than buying: it includes **choosing suppliers, negotiating price, placing orders and receiving goods**. Good procurement gets the right quality at the right price on time.",
+"A factory needs 500 kg of plastic granules. It selects a supplier, negotiates a price, raises a purchase order and receives the delivery.",
+[["📝","Need","Department needs materials."],["🔎","Choose supplier","Compare options."],["📄","Order","Place a purchase order."],["📦","Receive","Goods arrive and are checked."],["💳","Pay","Supplier is paid."]],
+["Procurement = purchasing from suppliers.","Quality, price and timing matter.","First step of the supply chain."],"procurement purchasing raw materials suppliers purchase order"),
+T("q7","Q7. What is distribution?","Distribution means delivering products from warehouse to customers or retailers.",["Distribution means delivering products from warehouse to customers or retailers."],
+"Distribution is the **outbound side**: getting finished goods out to the places where people buy them. Good distribution keeps shelves full and customers happy.",
+"A soft-drink company sends crates from its warehouse to 200 shops every week.",
+[["🏬","Warehouse","Goods are ready."],["📋","Plan routes","Decide trucks and routes."],["🚚","Deliver","Trucks go to retailers."],["🏪","Restock","Shops receive the goods."]],
+["Distribution = warehouse to retailer or customer.","Keeps shelves stocked.","Depends on good transport."],"distribution deliver warehouse customers retailers"),
+T("q8","Q8. What is freight?","Freight refers to goods transported by truck, ship, train, or airplane.",["Freight refers to goods transported by truck, ship, train, or airplane."],
+"The word **freight** means the cargo itself and also the charge for moving it. The four modes are **road (truck), sea (ship), rail (train) and air (airplane)**.",
+"A container of garments travelling by ship from Chennai to London is sea freight.",
+[["🚚","Road","Flexible door-to-door."],["🚢","Sea","Cheap for heavy cargo."],["🚆","Rail","Good for bulk over land."],["✈️","Air","Fastest, most expensive."]],
+["Freight = cargo being transported.","Four modes: road, sea, rail, air.","Mode depends on cost and urgency."],"freight cargo truck ship train airplane modes"),
+T("q9","Q9. What is supply chain management?","Supply Chain Management is managing the flow of goods, information, and finances from supplier to customer.",["Supply Chain Management is managing the flow of goods, information, and finances from supplier to customer."],
+"SCM manages **three flows** at once: **goods**, **information** and **money**. When all three move smoothly and everyone works from one plan, cost falls and customers get products on time.",
+"A supermarket forecasts higher ice-cream sales in summer, shares the forecast with the factory (information), orders more stock (goods) and pays suppliers on time (finances).",
+[["📊","Plan","Forecast demand."],["🛒","Source","Buy materials."],["⚙️","Make","Produce goods."],["🚚","Deliver","Store and ship."],["↩️","Return","Handle returns."]],
+["Three flows: goods, information, finances.","Good planning prevents shortages.","Information sharing is vital."],"supply chain management scm flow goods information finances"),
+T("q10","Q10. What is a logistics network?","A logistics network is the system of suppliers, warehouses, transportation, and customers connected together.",["A logistics network is the system of suppliers, warehouses, transportation, and customers connected together."],
+"Think of it as a **map of connections**: suppliers feed warehouses, transport links the warehouses, and the warehouses serve customers. A well-designed network has the right warehouses in the right places.",
+"An e-commerce company has warehouses in Delhi, Mumbai and Chennai linked by trucks to its suppliers and customers. That whole web is its logistics network.",
+[["🌱","Suppliers","Source of goods."],["🏬","Warehouses","Storage nodes."],["🚚","Transport links","Connect the nodes."],["😊","Customers","The end of the network."]],
+["Network = suppliers, warehouses, transport, customers.","Everything is connected.","Location of warehouses matters."],"logistics network suppliers warehouses transportation customers connected"),
+T("q11","Q11. What is demand forecasting?","Demand forecasting means predicting future customer demand.",["Demand forecasting means predicting future customer demand."],
+"Forecasting uses **past sales, seasons, offers and trends** to estimate how much customers will buy. Good forecasts avoid both stock-outs and extra stock.",
+"A sweet shop expects double sales before Diwali, so it orders more ingredients and hires extra staff in advance.",
+[["📚","Collect data","Past sales and trends."],["🔮","Predict","Estimate future demand."],["📦","Plan stock","Order the right quantity."],["🔄","Review","Compare forecast to reality."]],
+["Forecast = predict future demand.","Based on past data and trends.","Prevents shortage and waste."],"demand forecasting predicting future customer demand"),
+T("q12","Q12. What is reverse logistics?","Reverse logistics is returning goods from customers back to warehouse or manufacturer.",["Reverse logistics is returning goods from customers back to warehouse or manufacturer."],
+"Products come back because they are damaged, wrong, unwanted or expired. Each returned item is inspected and then **restocked, repaired, resold, recycled or disposed of**.",
+"A customer returns headphones to an online store. The warehouse tests them, repacks the good pair and sends a faulty pair back to the manufacturer.",
+[["↩️","Return request","Customer asks to return."],["🚚","Collection","Item comes back."],["🔍","Inspection","Check condition."],["⚖️","Decision","Restock, repair, recycle."],["💳","Refund","Customer is refunded or gets a replacement."]],
+["Reverse = customer back to warehouse.","Inspection decides next step.","Fast refunds build trust."],"reverse logistics returns customers back warehouse manufacturer"),
+T("q13","Q13. What is a distribution center?","A distribution center is a warehouse designed for fast order processing and delivery.",["A distribution center is a warehouse designed for fast order processing and delivery."],
+"A normal warehouse mainly stores. A **distribution center (DC)** focuses on **speed**: goods come in, orders are processed quickly and shipments go out fast to stores or customers.",
+"A retail chain's DC receives goods in bulk in the morning and sends mixed pallets to 50 stores by evening.",
+[["🚛","Receive bulk","Large inbound loads."],["🗂️","Process orders","Pick by store or customer."],["📦","Pack","Prepare shipments."],["🚚","Ship fast","Outbound trucks leave quickly."]],
+["DC = speed-focused warehouse.","Fast order processing.","Serves many stores or customers."],"distribution center dc warehouse fast order processing delivery"),
+T("q14","Q14. What is lead time?","Lead time is the time taken from placing an order until receiving the goods.",["Lead time is the time taken from placing an order until receiving the goods."],
+"Lead time starts when you **place the order** and ends when the goods **arrive**. It includes processing, production and transport. Shorter and more predictable lead time means lower stock needs.",
+"You order tyres on Monday and they arrive on Friday. The lead time is 4 days.",
+[["📝","Order placed","Clock starts."],["⚙️","Processing","Supplier prepares the order."],["🚚","Transit","Goods travel."],["📦","Goods received","Clock stops."]],
+["Lead time = order to receipt.","Shorter is better.","Predictability matters as much as speed."],"lead time order receiving goods time"),
+T("q15","Q15. What is last mile delivery?","Last mile delivery is the final step of delivering goods from warehouse to customer.",["Last mile delivery is the final step of delivering goods from warehouse to customer."],
+"The last mile is the **final stretch to the customer's door**. It is often the **most expensive and most visible** part because of traffic, many small drops and failed deliveries.",
+"A delivery partner takes 30 parcels from a city hub and delivers each to a different home.",
+[["🏢","Local hub","Parcels reach a city hub."],["🛵","Out for delivery","Rider takes parcels."],["🏠","Doorstep","Customer receives."],["📸","Proof","Delivery is confirmed."]],
+["Last mile = final step to the customer.","Costly and visible.","Customer experience depends on it."],"last mile delivery final step warehouse customer"),
+T("q16","Q16. What is inbound logistics?","Inbound logistics is receiving goods from suppliers into the warehouse.",["Inbound logistics is receiving goods from suppliers into the warehouse."],
+"Inbound covers everything **coming in**: transport from the supplier, unloading, checking and storing. Errors here (wrong count, damage) spread to every later step.",
+"A truck of raw material arrives at a factory warehouse. Workers unload, count and store it.",
+[["🚚","Supplier ships","Goods leave the supplier."],["🚛","Arrive","Truck reaches the warehouse."],["🔍","Check","Count and inspect."],["🗄️","Store","Put away."]],
+["Inbound = coming in from suppliers.","Check at receiving.","Mistakes spread downstream."],"inbound logistics receiving goods suppliers warehouse"),
+T("q17","Q17. What is outbound logistics?","Outbound logistics is shipping goods from warehouse to customers.",["Outbound logistics is shipping goods from warehouse to customers."],
+"Outbound covers everything **going out**: picking, packing, loading and delivering to customers. It is the opposite of inbound.",
+"An online store picks, packs and hands 300 orders to a courier at 6 pm.",
+[["🛒","Pick","Collect ordered items."],["📦","Pack","Prepare the order."],["🚚","Load","Load onto vehicles."],["😊","Deliver","Customer receives."]],
+["Outbound = going out to customers.","Pick, pack, load, deliver.","Accuracy and speed matter."],"outbound logistics shipping goods warehouse customers"),
+T("q18","Q18. What is a supply chain partner?","A supply chain partner can be a supplier, transporter, distributor, or retailer involved in the supply chain.",["A supply chain partner can be a supplier, transporter, distributor, or retailer involved in the supply chain."],
+"Partners are the **outside parties** who help your goods move. Strong partnerships mean shared information, trust and faster problem solving.",
+"A company works with a steel supplier, a trucking firm, a distributor and 100 retailers. All are its supply chain partners.",
+[["🌱","Supplier","Provides material."],["🚚","Transporter","Moves goods."],["🏢","Distributor","Spreads goods to markets."],["🏪","Retailer","Sells to customers."]],
+["Partners = supplier, transporter, distributor, retailer.","Trust and information sharing.","Needed for smooth flow."],"supply chain partner supplier transporter distributor retailer"),
+T("q19","Q19. What is cold chain logistics?","Cold chain logistics is transport and storage of temperature-sensitive goods like medicines and food.",["Cold chain logistics is transport and storage of temperature-sensitive goods like medicines and food."],
+"A cold chain is an **unbroken temperature-controlled chain**: cold rooms, refrigerated trucks and monitoring. If the temperature breaks even once, vaccines or fresh food can be spoiled.",
+"Vaccines travel from the manufacturer to a clinic in a refrigerated truck with a temperature logger that records every hour.",
+[["❄️","Cold storage","Goods kept at set temperature."],["🚛","Reefer truck","Refrigerated transport."],["🌡️","Monitor","Temperature is logged."],["🏥","Deliver","Reach destination still cold."]],
+["Temperature must never break.","Used for medicines and food.","Needs monitoring."],"cold chain logistics temperature sensitive medicines food reefer"),
+T("q20","Q20. Why is logistics important?","Logistics ensures products reach customers on time, safely, and at the lowest cost.",["Logistics ensures products reach customers on time, safely, and at the lowest cost."],
+"Logistics decides **whether a customer is happy**. Three promises: **on time**, **safely** and **at the lowest cost**. Good logistics also protects company profit and reputation.",
+"A customer orders a phone on Monday and gets it undamaged on Wednesday, with no extra shipping charge. That is good logistics.",
+[["⏱️","On time","Meet the promised date."],["🛡️","Safely","No damage or loss."],["💰","Low cost","Efficient routes and loads."],["😊","Happy customer","Trust and repeat orders."]],
+["Three goals: on time, safe, low cost.","Drives customer satisfaction.","Directly affects profit."],"why logistics important on time safely lowest cost")
+],"100 Logistics Questions");
+
+M("l-warehouse","🏭","Warehouse Operations (Q21–40)","Warehouse layout, picking, packing, SKU, barcodes, cross docking and WMS.",[
+T("q21","Q21. What is a warehouse?","A warehouse is a storage facility for goods before distribution.",["A warehouse is a storage facility for goods before distribution."],
+"A warehouse is an **active hub**, not just a store room: goods arrive, are checked, stored in a planned place, picked, packed and dispatched. Click the zones on the map below to explore.",
+"An online fashion company keeps 50,000 items in one warehouse. When a customer orders a T-shirt, workers find it, pack it and hand it to a courier within hours.",
+[["🚛","Receive","Trucks bring goods."],["🗄️","Store","Planned locations."],["🛒","Pick","Collect for orders."],["📦","Pack","Box the order."],["🚚","Dispatch","Send out."]],
+["Storage before distribution.","An active hub.","Speed and accuracy."],"warehouse storage facility goods distribution",{v:"warehouse"}),
+T("q22","Q22. What is warehouse layout?","Warehouse layout is the arrangement of storage areas, aisles, and equipment for efficient operations.",["Warehouse layout is the arrangement of storage areas, aisles, and equipment for efficient operations."],
+"A good layout **cuts walking time**. Fast-moving goods sit near dispatch, aisles are wide enough for forklifts and receiving and dispatch are separated to avoid congestion.",
+"A grocery warehouse places biscuits (fast sellers) near the dispatch doors and slow items at the back, saving thousands of steps a day.",
+[["📐","Plan areas","Receiving, storage, packing, dispatch."],["🛣️","Design aisles","Space for equipment."],["📍","Place fast movers","Near dispatch."],["🔄","Review","Improve based on flow."]],
+["Layout = areas, aisles, equipment.","Fast movers near dispatch.","Less walking, more efficiency."],"warehouse layout arrangement storage areas aisles equipment"),
+T("q23","Q23. What is picking?","Picking is the process of collecting items from storage to fulfill orders.",["Picking is the process of collecting items from storage to fulfill orders."],
+"Picking is often the **most time-consuming** warehouse task. A pick list tells the worker what to take and where it is; scanning confirms the right item. Accurate picking means fewer wrong deliveries.",
+"An online grocery order has 8 items. The picker follows the pick list, scans each item and places it in a tote.",
+[["📋","Pick list","Order released."],["🚶","Go to location","Walk to the bin."],["🔍","Scan","Confirm the item."],["🧺","Tote","Place in container."],["➡️","Packing","Send to pack station."]],
+["Right item, right quantity.","Scanning prevents errors.","Walking is the biggest cost."],"picking collecting items storage fulfill orders pick list"),
+T("q24","Q24. What is packing?","Packing is preparing goods safely for transportation.",["Packing is preparing goods safely for transportation."],
+"Packers check the items against the order, choose the right box, add cushioning and seal it. Good packing **prevents damage** and a right-sized box **saves shipping cost**.",
+"A glass vase is wrapped in bubble sheet, placed in a strong carton with fillers and sealed.",
+[["✅","Verify","Check items vs order."],["📏","Choose box","Right size."],["🛡️","Protect","Bubble wrap or fillers."],["🔒","Seal","Close and label."]],
+["Check, protect, seal.","Right box saves money.","Reduces damage claims."],"packing preparing goods safely transportation carton"),
+T("q25","Q25. What is dispatch?","Dispatch is the process of sending goods out of the warehouse.",["Dispatch is the process of sending goods out of the warehouse."],
+"Dispatch is the **final warehouse step**: packed and labelled orders are loaded onto trucks with the right documents and handed to the carrier.",
+"At 6 pm a courier truck arrives, packed parcels are scanned and loaded, and the driver signs the dispatch note.",
+[["📦","Packed orders ready","Orders staged."],["🔍","Check documents","Invoice, challan, e-way bill."],["🚚","Load","Load truck."],["🖊️","Handover","Driver signs and leaves."]],
+["Dispatch = goods leave the warehouse.","Documents must be ready.","Loading must be accurate."],"dispatch sending goods out warehouse load truck"),
+T("q26","Q26. What is a bin location?","A bin location is the specific place where goods are stored in the warehouse.",["A bin location is the specific place where goods are stored in the warehouse."],
+"Every storage spot has a **unique code** such as Aisle 3, Rack B, Level 2. The system links each item to its bin so workers can find it fast.",
+"Item SKU1234 is stored at bin 03-B-02. A picker scans the bin label to confirm they are in the right place.",
+[["🏷️","Assign code","Each spot gets a code."],["📍","Put item","Store goods in the bin."],["🔖","Scan","Link item to bin."],["🔎","Find fast","Pickers go directly."]],
+["Bin = exact storage spot.","Has a unique code.","Scanning keeps records right."],"bin location specific place goods stored aisle rack level"),
+T("q27","Q27. What is stock taking?","Stock taking is physically counting inventory in the warehouse.",["Stock taking is physically counting inventory in the warehouse."],
+"Mistakes happen: damage, theft, wrong entry. Counting stock and comparing it with the system finds the gaps so records can be corrected.",
+"System shows 100 boxes of soap but only 92 are on the shelf. The team investigates and corrects the record.",
+[["📋","Select stock","Decide what to count."],["🔢","Count","Count physically."],["⚖️","Compare","Match with system."],["🛠️","Adjust","Correct the records."]],
+["Physical count vs system.","Find and fix differences.","Keeps inventory accurate."],"stock taking counting inventory physical"),
+T("q28","Q28. What is cycle counting?","Cycle counting is checking inventory regularly without stopping operations.",["Cycle counting is checking inventory regularly without stopping operations."],
+"Instead of one big yearly count, a few locations are counted **every day**. Errors are found early and **work never stops**.",
+"Each morning one worker counts 50 locations. In four weeks the entire warehouse has been counted, and the cycle repeats.",
+[["🗓️","Daily list","System selects locations."],["🔢","Count","Count a few bins."],["⚖️","Compare","Match with system."],["🔄","Repeat","Next day, next set."]],
+["Small, regular counts.","No shutdown.","Finds errors early."],"cycle counting checking inventory regularly without stopping operations"),
+T("q29","Q29. What is SKU?","SKU means Stock Keeping Unit, a unique code for identifying products.",["SKU means Stock Keeping Unit, a unique code for identifying products."],
+"Each product variant gets its **own SKU**. A red shirt in size M and a red shirt in size L have different SKUs. SKUs let the system track stock exactly.",
+"SKU TSH-RED-M identifies a red T-shirt in medium size.",
+[["🆕","New product","Variant is created."],["🔤","Assign SKU","Unique code is given."],["🏷️","Label","SKU is printed on the item."],["📊","Track","System tracks stock by SKU."]],
+["SKU = Stock Keeping Unit.","Unique for every variant.","Used for tracking."],"sku stock keeping unit unique code identifying products"),
+T("q30","Q30. What is barcode?","A barcode is a machine-readable code used to track products.",["A barcode is a machine-readable code used to track products."],
+"A scanner reads the black-and-white lines (or QR squares) and sends the data to the system **instantly**. Barcodes reduce typing mistakes and speed up every warehouse step.",
+"A picker scans the barcode on a shelf and on the product. If they match, the system confirms the pick.",
+[["🖨️","Print","Barcode is generated."],["🏷️","Attach","Stick on product or bin."],["📡","Scan","Scanner reads it."],["✅","Update","System updates instantly."]],
+["Machine-readable code.","Fast and accurate.","Used from receiving to dispatch."],"barcode machine readable code track products scanner"),
+T("q31","Q31. What is palletization?","Palletization means stacking goods on pallets for easy movement.",["Palletization means stacking goods on pallets for easy movement."],
+"Boxes are stacked on a pallet in a stable pattern and wrapped. Then a **forklift or pallet jack** can move many boxes in one go.",
+"A factory stacks 40 cartons on one pallet, shrink-wraps it and a forklift loads it into a truck.",
+[["📦","Stack boxes","Arrange in a stable pattern."],["🎞️","Wrap","Shrink-wrap the load."],["🏷️","Label","Add pallet label."],["🚜","Move","Forklift moves the pallet."]],
+["Many boxes, one move.","Stable stacking and wrapping.","Needs forklift or pallet jack."],"palletization stacking goods pallets easy movement"),
+T("q32","Q32. What is cross docking?","Cross docking means goods are directly transferred from inbound truck to outbound truck without storage.",["Cross docking means goods are directly transferred from inbound truck to outbound truck without storage."],
+"In normal warehousing goods stay for days. In cross docking they spend **only hours**. Mixed goods arrive from suppliers, are sorted by destination and loaded straight onto trucks. It saves storage cost and speeds delivery. Watch the animation below.",
+"A retailer receives pallets of soap, biscuits and shampoo from three suppliers. Within hours they are sorted and loaded onto trucks for Store 1, 2 and 3. Nothing goes on racks.",
+[["🚛","Incoming truck","Supplier truck arrives."],["📥","Receiving","Unload, scan, check."],["🔀","Sorting","Separate by destination."],["🚚","Outgoing truck","Load for each store."],["🏬","Destination","Stores receive goods."]],
+["No storage in between.","Faster and cheaper.","Great for fresh and fast-moving goods."],"cross docking inbound truck outbound truck without storage",{v:"crossdock"}),
+T("q33","Q33. What is warehouse management system?","WMS is software used to manage warehouse operations and inventory.",["WMS is software used to manage warehouse operations and inventory."],
+"A WMS records every item and location and tells workers **what to pick, where to go and in what order**. Scanners update stock instantly, reducing mistakes and walking time.",
+"In a pharmacy warehouse, the WMS directs a worker to Aisle 4 for paracetamol, checks the batch number and updates stock on scan.",
+[["📥","Receive","Scan inbound goods."],["📍","Putaway","WMS suggests location."],["🛒","Pick","WMS creates pick tasks."],["📦","Ship","Dispatch confirmed by scan."]],
+["WMS = software for warehouse.","Real-time stock.","Directs picking."],"wms warehouse management system software operations inventory"),
+T("q34","Q34. What is storage optimization?","Storage optimization means using warehouse space efficiently.",["Storage optimization means using warehouse space efficiently."],
+"Use **vertical space** with tall racks, keep fast movers near dispatch, avoid empty gaps and slot items by size and weight. Better use of space means lower cost per item.",
+"A warehouse adds a mezzanine and tall racks, increasing capacity by 40% without a new building.",
+[["📏","Measure space","Know what you have."],["📊","Analyse items","Size, weight, speed."],["🗄️","Choose racking","Use height well."],["🔄","Review","Improve regularly."]],
+["Use space efficiently.","Use height, not only floor.","Lower cost per unit."],"storage optimization space efficiently racking"),
+T("q35","Q35. What is order fulfillment?","Order fulfillment is receiving, picking, packing, and delivering customer orders.",["Order fulfillment is receiving, picking, packing, and delivering customer orders."],
+"It is the **complete journey of a customer order**: the order is received, items are picked, packed and delivered. Speed and accuracy decide customer satisfaction.",
+"A customer orders a book at 10 am. By 2 pm it is picked and packed, and by next evening it is at their home.",
+[["🛍️","Order received","Customer orders."],["🛒","Pick","Items collected."],["📦","Pack","Order boxed."],["🚚","Deliver","Courier delivers."]],
+["Receive, pick, pack, deliver.","Speed plus accuracy.","Customer-facing process."],"order fulfillment receiving picking packing delivering customer orders"),
+T("q36","Q36. What is put-away?","Put-away is placing received goods into storage locations.",["Put-away is placing received goods into storage locations."],
+"After goods are received, put-away moves them to the **right bin**. The system or planner chooses the location and scanning links the item to it.",
+"Pallets of rice are scanned at receiving and a forklift puts them on bottom rack level 2 in Aisle 5.",
+[["📋","Check goods","Confirm what to store."],["📍","Choose location","Select best bin."],["🚜","Move","Forklift carries."],["🔖","Scan bin","Record location."]],
+["Received goods go to a bin.","Scan to confirm.","Heavy items low."],"put-away putaway placing received goods storage locations"),
+T("q37","Q37. What is receiving?","Receiving is accepting goods from suppliers into the warehouse.",["Receiving is accepting goods from suppliers into the warehouse."],
+"At receiving, workers **unload, count, inspect and record** the goods against the purchase order. Damaged or short goods must be reported at once.",
+"A truck brings 100 cartons. Workers count 98, note 2 short on the delivery note and record the shortage.",
+[["🚛","Truck arrives","At the receiving dock."],["🔢","Count","Check quantity."],["🔍","Inspect","Check damage."],["📝","Record","GRN is created."]],
+["Unload, count, inspect, record.","Report shortage or damage.","Creates the GRN."],"receiving accepting goods suppliers warehouse"),
+T("q38","Q38. What is staging?","Staging is temporarily placing goods before loading or dispatch.",["Staging is temporarily placing goods before loading or dispatch."],
+"Staging is a **waiting area** near the dock where goods are grouped by truck or route so loading is quick and ordered.",
+"Orders for Truck 5 are placed in staging lane 5 until the truck arrives.",
+[["📦","Orders ready","Packed orders."],["🗂️","Group","By truck or route."],["⏳","Wait","Stay in the staging lane."],["🚚","Load","Quick loading on arrival."]],
+["Temporary placement.","Grouped by truck or route.","Speeds up loading."],"staging temporarily placing goods loading dispatch"),
+T("q39","Q39. What is batch picking?","Batch picking means picking items for multiple orders at once.",["Batch picking means picking items for multiple orders at once."],
+"Orders with common items are grouped. The picker takes the **total quantity once** and the items are separated into orders later. This **reduces walking**.",
+"Ten orders each contain a phone charger. The picker takes 10 chargers in one trip and sorts them at packing.",
+[["🗂️","Group orders","Common items together."],["🚶","One trip","Pick the total quantity."],["🔀","Sort","Split into orders."],["📦","Pack","Pack each order."]],
+["Several orders, one trip.","Needs a sorting step.","Saves walking time."],"batch picking multiple orders at once"),
+T("q40","Q40. What is zone picking?","Zone picking means workers pick items only from their assigned warehouse area.",["Zone picking means workers pick items only from their assigned warehouse area."],
+"The warehouse is divided into zones. Each picker stays in one zone, learns it well and walks less. Partial picks are combined at the end. Good for **large warehouses**.",
+"A pharmacy warehouse has Zone A (tablets), Zone B (syrups) and Zone C (devices). Each team picks only its zone.",
+[["🗺️","Divide","Create zones."],["📋","Split order","Lines go to zones."],["🧺","Pick in zone","Each picker works own area."],["🔗","Combine","Merge partial picks."]],
+["Picker owns a zone.","Less walking, more expertise.","Orders merged afterwards."],"zone picking workers assigned warehouse area")
+],"100 Logistics Questions");
+
+M("l-mhe","🚜","Material Handling & Equipment (Q41–50)","Forklifts, pallets, conveyors and the equipment that moves goods safely.",[
+T("q41","Q41. What is material handling?","Material handling is moving, storing, and controlling materials in a warehouse.",["Material handling is moving, storing, and controlling materials in a warehouse."],
+"Three actions: **move**, **store** and **control** materials. Good handling reduces damage, saves effort and keeps workers safe.",
+"A forklift moves a pallet, racks store it and a scanner controls the record. That whole chain is material handling.",
+[["🚜","Move","Transport within the site."],["🗄️","Store","Place in racks."],["🛡️","Protect","Avoid damage."],["📡","Control","Track with systems."]],
+["Move, store, control.","Reduces damage.","Needs the right equipment."],"material handling moving storing controlling materials"),
+T("q42","Q42. What is MHE?","MHE means Material Handling Equipment used for moving goods.",["MHE means Material Handling Equipment used for moving goods."],
+"MHE is any equipment that **moves or lifts goods**, from simple trolleys to automated conveyors. The right MHE depends on load size and distance.",
+"A warehouse uses a forklift for pallets, a hand trolley for cartons and a conveyor for parcels.",
+[["📦","Check load","Weight and size."],["⚖️","Select MHE","Choose the right equipment."],["🚜","Operate","Trained operator uses it."],["🔧","Maintain","Regular servicing."]],
+["MHE = Material Handling Equipment.","Choose by load and distance.","Operators must be trained."],"mhe material handling equipment moving goods"),
+T("q43","Q43. Give examples of MHE.","Forklift, pallet jack, conveyor, hand trolley and reach truck.",["Forklift","Pallet jack","Conveyor","Hand trolley","Reach truck"],
+"Each MHE has a job. Tap each to read where it is used.",
+"A warehouse uses a reach truck for high racks, a pallet jack for short moves and a conveyor to carry parcels to the packing area.",
+[["🚜","Forklift","Lifts pallets."],["🛒","Pallet jack","Short pallet moves."],["➰","Conveyor","Automatic movement."],["🛻","Hand trolley","Manual cartons."],["🏗️","Reach truck","High-rack storage."]],
+["Five common MHE.","Match equipment to task.","Safety training needed for all."],"mhe examples forklift pallet jack conveyor hand trolley reach truck",
+{it:[["Forklift","A vehicle with forks to lift and move pallets, including loading trucks."],["Pallet jack","A manual or electric tool to move pallets over short distances."],["Conveyor","A belt or roller system that moves goods automatically."],["Hand trolley","A two-wheel cart to move boxes by hand."],["Reach truck","A narrow-aisle forklift that reaches pallets on very high racks. (added)"]]}),
+T("q44","Q44. What is a forklift?","A forklift is a vehicle used to lift and move pallets.",["A forklift is a vehicle used to lift and move pallets."],
+"A forklift has two **forks** that slide under a pallet and lift it. Only **trained and authorised** operators should drive it, and the load capacity must never be exceeded.",
+"A forklift picks up a pallet from the receiving dock and places it on a rack at level 3.",
+[["🔍","Inspect","Check before use."],["🚜","Approach","Drive to the pallet."],["⬆️","Lift","Raise the forks."],["📍","Place","Put on rack or truck."]],
+["Lifts and moves pallets.","Operator must be trained.","Never exceed load capacity."],"forklift vehicle lift move pallets"),
+T("q45","Q45. What is a pallet?","A pallet is a flat platform used to stack and transport goods.",["A pallet is a flat platform used to stack and transport goods."],
+"Pallets are usually made of wood or plastic, with gaps so forks can enter. They let you move **many boxes as one unit**.",
+"Forty cartons of juice are stacked on one wooden pallet and wrapped.",
+[["📦","Stack","Place boxes on pallet."],["🎞️","Wrap","Secure the load."],["🚜","Lift","Forklift lifts."],["🚚","Transport","Load in a truck."]],
+["Flat platform for goods.","Wood or plastic.","Many boxes, one unit."],"pallet flat platform stack transport goods"),
+T("q46","Q46. What is a conveyor?","A conveyor is a system used to move goods automatically.",["A conveyor is a system used to move goods automatically."],
+"Belts or rollers carry goods between areas without workers walking. It saves **labour and time** and is common in parcel sorting.",
+"Packed parcels travel on a conveyor to the dispatch area where they are scanned and sorted.",
+[["📦","Place goods","On the belt."],["➰","Move","Belt carries automatically."],["📡","Scan","Barcode scan on the way."],["🔀","Sort","Diverted to the right lane."]],
+["Moves goods automatically.","Saves labour.","Common in sorting."],"conveyor system move goods automatically belt"),
+T("q47","Q47. What is a pallet jack?","A pallet jack is used to move pallets short distances.",["A pallet jack is used to move pallets short distances."],
+"A pallet jack lifts a pallet only a few centimetres off the ground and moves it. It is **cheaper and simpler than a forklift**, good for short, flat movement.",
+"A worker uses a manual pallet jack to move a pallet from the dock to a staging lane.",
+[["🛒","Insert forks","Slide under pallet."],["⬆️","Pump lift","Raise slightly."],["➡️","Move","Pull or drive."],["⬇️","Lower","Place pallet down."]],
+["Short-distance pallet moves.","Manual or electric.","Cheaper than a forklift."],"pallet jack move pallets short distances"),
+T("q48","Q48. Why is MHE important?","It improves efficiency, safety, and productivity.",["It improves efficiency, safety, and productivity."],
+"Right equipment means **less manual lifting** (safety), **faster movement** (efficiency) and **more work per person** (productivity).",
+"A warehouse replaces manual carrying with trolleys and conveyors. Back injuries fall and daily output rises.",
+[["💪","Less strain","Workers lift less."],["⚡","Faster","Quicker movement."],["📈","More output","Higher productivity."],["🛡️","Safer","Fewer accidents."]],
+["Efficiency, safety, productivity.","Reduces injuries.","Increases output."],"why mhe important efficiency safety productivity"),
+T("q49","Q49. What is load capacity?","Load capacity is the maximum weight equipment can safely carry.",["Load capacity is the maximum weight equipment can safely carry."],
+"Every forklift, rack and trolley has a **rated limit**. Going over it can cause tipping, rack collapse and serious injury. Always read the capacity plate.",
+"A forklift with a 2-tonne capacity must never lift a 3-tonne load.",
+[["🏷️","Read plate","Find the rated limit."],["⚖️","Weigh load","Know the weight."],["✅","Compare","Load must be below limit."],["🚜","Proceed","Lift safely."]],
+["Maximum safe weight.","Never exceed it.","Check the capacity plate."],"load capacity maximum weight equipment safely carry"),
+T("q50","Q50. What is preventive maintenance?","Preventive maintenance means regular servicing of equipment to avoid breakdown.",["Preventive maintenance means regular servicing of equipment to avoid breakdown."],
+"Do not wait for a failure. Service equipment **on a schedule**: check brakes, oil, batteries and tyres. It reduces sudden breakdowns and repair cost.",
+"A forklift is serviced every 250 working hours, so it rarely breaks down during peak season.",
+[["📅","Schedule","Set service dates."],["🔧","Inspect and service","Check and replace parts."],["📝","Record","Log what was done."],["🔄","Repeat","Follow the schedule."]],
+["Service before it fails.","Follow a schedule.","Lower breakdown and repair cost."],"preventive maintenance regular servicing equipment breakdown")
+],"100 Logistics Questions");
+
+M("l-safety","🦺","Safety & Warehouse Practices (Q51–60)","PPE, 5S, hazards, accident response and fire safety.",[
+T("q51","Q51. What is PPE?","PPE means Personal Protective Equipment.",["PPE means Personal Protective Equipment."],
+"PPE is the **gear workers wear** to protect themselves from injury. It is the last line of defence when hazards cannot be fully removed.",
+"A worker entering the warehouse floor wears a helmet, safety shoes and a reflective jacket.",
+[["⚠️","Identify hazard","Know the danger."],["🦺","Select PPE","Choose proper gear."],["👷","Wear","Put it on correctly."],["🔍","Check","Replace if damaged."]],
+["PPE = Personal Protective Equipment.","Worn by workers.","Must be in good condition."],"ppe personal protective equipment"),
+T("q52","Q52. Give examples of PPE.","Helmet, safety shoes, gloves and reflective jackets.",["Helmet","Safety shoes","Gloves","Reflective jackets"],
+"Each PPE item protects a different part of the body. Tap each to see what it protects against.",
+"A forklift area needs reflective jackets so drivers can see people, and safety shoes in case a box falls.",
+[["⛑️","Helmet","Protects the head."],["👞","Safety shoes","Protect the feet."],["🧤","Gloves","Protect the hands."],["🦺","Reflective jacket","Makes you visible."]],
+["Four common PPE.","Each protects a body part.","Wear the right one for the task."],"ppe examples helmet safety shoes gloves reflective jackets",
+{it:[["Helmet","Protects the head from falling objects and bumps."],["Safety shoes","Steel-toe shoes protect feet from heavy falling items and slips."],["Gloves","Protect hands from cuts, heat and chemicals."],["Reflective jackets","High-visibility jackets keep workers visible to forklift and truck drivers."]]}),
+T("q53","Q53. Why is PPE important?","PPE protects workers from injuries and accidents.",["PPE protects workers from injuries and accidents."],
+"Warehouses have moving vehicles, heavy loads and sharp edges. PPE **reduces the severity of injuries** and many companies require it by rule.",
+"A carton falls from a rack onto a worker wearing a helmet. The helmet prevents a serious head injury.",
+[["⚠️","Hazard exists","Falling load or moving vehicle."],["🦺","PPE worn","Gear is on."],["🛡️","Protection","Injury is prevented or reduced."],["✅","Safe work","Job continues."]],
+["Protects from injury.","Required in work areas.","Last line of defence."],"why ppe important protects workers injuries accidents"),
+T("q54","Q54. What is the 5S concept?","5S: Sort, Set in order, Shine, Standardize, Sustain.",["1. Sort","2. Set in order","3. Shine","4. Standardize","5. Sustain"],
+"5S is a **workplace organisation method** from Japan. It keeps the area tidy, safe and efficient. Tap each step to see its meaning.",
+"A warehouse removes broken pallets (Sort), marks places for tools (Set in order), cleans daily (Shine), writes rules (Standardize) and audits weekly (Sustain).",
+[["🗑️","Sort","Remove what is not needed."],["📍","Set in order","A place for everything."],["✨","Shine","Clean the workplace."],["📋","Standardize","Make rules and labels."],["🔁","Sustain","Keep it as a habit."]],
+["Sort, Set in order, Shine, Standardize, Sustain.","Keeps workplace tidy and safe.","Sustain makes it permanent."],"5s concept sort set in order shine standardize sustain",
+{it:[["1. Sort","Separate needed items from unneeded ones and remove the unneeded."],["2. Set in order","Arrange needed items so they are easy to find and use."],["3. Shine","Clean the area and equipment regularly."],["4. Standardize","Create clear rules, labels and procedures for 1 to 3."],["5. Sustain","Make it a habit through training and audits."]]}),
+T("q55","Q55. What is workplace safety?","Workplace safety means following procedures to prevent accidents.",["Workplace safety means following procedures to prevent accidents."],
+"Safety is a **daily habit**: follow rules, wear PPE, keep aisles clear, use equipment correctly and report hazards. Prevention is cheaper than treatment.",
+"Before shift start the supervisor holds a 5-minute safety talk and checks that all workers wear PPE.",
+[["📢","Brief","Safety talk."],["🦺","PPE","Wear gear."],["🚧","Keep clear","Aisles and exits free."],["📝","Report","Report any hazard."]],
+["Follow procedures.","Prevent accidents.","Report hazards early."],"workplace safety procedures prevent accidents"),
+T("q56","Q56. What is hazard?","A hazard is anything that can cause harm or injury.",["A hazard is anything that can cause harm or injury."],
+"A hazard is the **source of danger**: a wet floor, an overloaded rack, a damaged cable. Finding hazards early is the first step in safety.",
+"Spilled oil on the floor is a hazard because someone could slip.",
+[["👀","Spot","Notice the danger."],["📢","Report","Tell the supervisor."],["🚧","Mark","Barrier or sign."],["🧹","Fix","Remove the hazard."]],
+["Hazard = source of possible harm.","Find early.","Report and remove."],"hazard anything cause harm injury"),
+T("q57","Q57. What is risk?","Risk is the chance of a hazard causing damage.",["Risk is the chance of a hazard causing damage."],
+"Hazard is the danger, **risk is how likely and how serious** the harm is. A busy aisle with a spill has high risk; a spill in an unused corner has low risk.",
+"A wet floor in a busy aisle: hazard = wet floor, risk = high chance of someone slipping.",
+[["⚠️","Hazard","Wet floor."],["📊","Assess","How likely? How serious?"],["🎯","Risk level","High, medium or low."],["🛠️","Control","Reduce the risk."]],
+["Risk = chance of harm.","Hazard is the cause; risk is the likelihood.","Control high risks first."],"risk chance hazard causing damage"),
+T("q58","Q58. What should you do during an accident?","Inform supervisor, provide first aid, stop operation and report the incident.",["Inform supervisor","Provide first aid","Stop operation","Report incident"],
+"Stay calm and follow the steps in order. Tap each step to see why it matters.",
+"A worker slips and is hurt. A colleague informs the supervisor, gives first aid, the area is stopped and an incident report is filed.",
+[["📢","Inform supervisor","Raise the alarm."],["🩹","First aid","Help the injured."],["⛔","Stop operation","Prevent further harm."],["📝","Report incident","Write what happened."]],
+["Four steps: inform, first aid, stop, report.","Stay calm.","Reporting prevents repeats."],"accident inform supervisor first aid stop operation report incident",
+{it:[["Inform supervisor","Tell the supervisor immediately so help is organised."],["Provide first aid","Give basic first aid or call medical help for the injured."],["Stop operation","Halt work in the area so no one else is hurt."],["Report incident","Record details to find the cause and prevent it happening again."]]}),
+T("q59","Q59. What are safety signs?","Safety signs are visual symbols used to warn workers about dangers.",["Safety signs are visual symbols used to warn workers about dangers."],
+"Signs use **colour and symbols** so that everyone understands quickly, even without reading: red for stop or fire, yellow for caution, green for safe exits, blue for must-do instructions.",
+"A yellow 'Wet Floor' sign warns workers before they step on a slippery area.",
+[["👀","See sign","Notice the symbol."],["🧠","Understand","Know the message."],["🚶","Act","Follow the instruction."],["🛡️","Safe","Danger avoided."]],
+["Symbols warn of danger.","Colours have meanings.","Never ignore or remove signs."],"safety signs visual symbols warn workers dangers"),
+T("q60","Q60. What is fire safety?","Fire safety means measures taken to prevent and control fire accidents.",["Fire safety means measures taken to prevent and control fire accidents."],
+"Two parts: **prevent** fires (no smoking, safe wiring, proper storage) and **control** them (extinguishers, alarms, exits and drills).",
+"A warehouse keeps extinguishers near exits, clear escape routes and conducts a fire drill every six months.",
+[["🚭","Prevent","Remove fire causes."],["🔔","Detect","Alarms and smoke detectors."],["🧯","Control","Use extinguishers."],["🚪","Evacuate","Use clear exits."]],
+["Prevent and control fires.","Know extinguisher and exit locations.","Practise drills."],"fire safety prevent control fire accidents extinguisher")
+],"100 Logistics Questions");
+
+M("l-docs","🧾","Documentation (Q61–70)","Invoice, challan, e-way bill, packing list, GRN, gate pass, POD and why paperwork matters.",[
+T("q61","Q61. What is an invoice?","Invoice is a document showing product details, quantity, and price.",["Invoice is a document showing product details, quantity, and price."],
+"The invoice is the **seller's bill** to the buyer. It also records taxes and payment terms and is used by customs in international trade.",
+"A bakery delivers 100 cakes to a hotel and sends an invoice with the item, quantity, price, tax and due date.",
+[["🛒","Order","Buyer orders."],["📦","Delivery","Seller supplies goods."],["🧾","Invoice","Seller sends the bill."],["💳","Payment","Buyer pays."]],
+["Shows product, quantity, price.","Seller's bill.","Basis for payment."],"invoice document product details quantity price"),
+T("q62","Q62. What is a delivery challan?","Delivery challan is used when goods are transported without sale.",["Delivery challan is used when goods are transported without sale."],
+"Sometimes goods move but are **not sold**: samples, job work, returns or transfer between branches. Since there is no invoice, a **delivery challan** travels with the goods as proof.",
+"A company sends 50 units to a job-work vendor for painting. A delivery challan goes with the truck, not an invoice.",
+[["🚚","Goods move","No sale involved."],["📝","Challan issued","Details of goods listed."],["🚛","Travels with goods","Shown if checked."],["📥","Receiver signs","Acknowledges receipt."]],
+["Used when there is no sale.","Samples, job work, branch transfer.","Travels with the goods."],"delivery challan transported without sale"),
+T("q63","Q63. What is an E-Way Bill?","E-Way Bill is a GST document required for goods transport in India.",["E-Way Bill is a GST document required for goods transport in India."],
+"For movement of goods above a prescribed value, an **electronic bill** must be generated on the GST portal before the goods move. The driver carries the e-way bill number.",
+"Before a truck leaves with 200 cartons worth lakhs of rupees, the seller generates an e-way bill online and shares the number with the driver.",
+[["🧾","Invoice ready","Goods and value known."],["💻","Generate online","On the GST portal."],["🔢","Get number","E-way bill number issued."],["🚚","Transport","Driver carries it for checking."]],
+["GST document for goods transport in India.","Generated online.","Required before goods move."],"e-way bill eway gst goods transport india"),
+T("q64","Q64. What is a packing list?","Packing list shows items packed in the shipment.",["Packing list shows items packed in the shipment."],
+"It lists **what is in each box**: quantity, weight and size. It helps the receiver check the shipment and is used by customs and carriers.",
+"A box of garments lists 20 shirts and 10 trousers, with weight and carton number.",
+[["📦","Pack","Goods are boxed."],["📝","List","Each box is detailed."],["🚚","Ship","List travels with cargo."],["✅","Check","Receiver matches items."]],
+["Lists contents of each package.","Helps verify shipment.","Used by customs."],"packing list items packed shipment"),
+T("q65","Q65. What is GRN?","GRN means Goods Receipt Note used when goods are received.",["GRN means Goods Receipt Note used when goods are received."],
+"The GRN is **proof that goods arrived** and in what condition. It is matched with the purchase order and invoice before the supplier is paid.",
+"A store receives 98 of 100 ordered cartons. The GRN records 98 received and 2 short.",
+[["🚛","Goods arrive","At receiving."],["🔢","Count and check","Quantity and condition."],["📝","GRN created","Record is made."],["💳","Payment support","Used to verify invoice."]],
+["GRN = Goods Receipt Note.","Proof of receipt.","Used before paying the supplier."],"grn goods receipt note goods received"),
+T("q66","Q66. What is gate pass?","Gate pass allows movement of goods in or out of warehouse.",["Gate pass allows movement of goods in or out of warehouse."],
+"Security checks the gate pass before allowing goods to **enter or leave** the premises. It prevents theft and unauthorised movement.",
+"A truck loaded with dispatch goods shows its gate pass to the security guard before leaving.",
+[["📝","Gate pass issued","Authorised by the warehouse."],["🚚","Truck at gate","Driver shows it."],["👮","Security checks","Verify against goods."],["🚪","Exit or entry","Gate opens."]],
+["Permission for goods in or out.","Checked by security.","Prevents theft."],"gate pass movement goods in out warehouse"),
+T("q67","Q67. What is shipment tracking?","Shipment tracking means monitoring goods during transportation.",["Shipment tracking means monitoring goods during transportation."],
+"Using **GPS and scanning**, you can see where a shipment is at any time. Tracking helps spot delays early and inform customers.",
+"A customer opens a tracking link and sees: picked up, at hub, out for delivery.",
+[["📦","Pickup scan","Shipment collected."],["📡","GPS updates","Location sent."],["🏢","Hub scans","Status updated."],["✅","Delivered","Proof recorded."]],
+["Monitor goods in transit.","GPS and scans give data.","Early alerts solve delays."],"shipment tracking monitoring goods transportation gps"),
+T("q68","Q68. What is dispatch note?","Dispatch note confirms goods sent from warehouse.",["Dispatch note confirms goods sent from warehouse."],
+"The dispatch note is the **warehouse's record** of what left, when, on which vehicle and for whom. The receiver compares it with what actually arrives.",
+"A dispatch note lists 30 cartons sent to Store 4 on truck TN-09-1234.",
+[["📦","Orders loaded","Goods on truck."],["📝","Note prepared","Items, vehicle, time."],["🚚","Goes with truck","Copy travels along."],["📥","Receiver compares","Checks on arrival."]],
+["Confirms goods left the warehouse.","Lists items and vehicle.","Used for comparison at delivery."],"dispatch note confirms goods sent warehouse"),
+T("q69","Q69. What is POD?","POD means Proof of Delivery signed by the customer.",["POD means Proof of Delivery signed by the customer."],
+"The POD is **evidence that the customer received the goods**. It carries a signature, stamp or digital confirmation, and is often needed before final payment.",
+"A delivery person gets the customer's signature on the POD copy and uploads a photo of it.",
+[["🚚","Reach customer","Deliver goods."],["🔍","Customer checks","Count and condition."],["✍️","Sign","Customer signs the POD."],["☁️","Upload","Record is stored."]],
+["POD = Proof of Delivery.","Signed by the customer.","Protects against disputes."],"pod proof of delivery signed customer"),
+T("q70","Q70. Why is documentation important?","Documentation ensures legal compliance and accurate record keeping.",["Documentation ensures legal compliance and accurate record keeping."],
+"Correct documents **prove what happened**, meet legal rules, support payments and resolve disputes. Missing or wrong papers can stop goods at checkpoints.",
+"A truck without a proper e-way bill is stopped at a checkpoint and the goods are detained until the problem is fixed.",
+[["📝","Create","Right documents are made."],["⚖️","Comply","Meet legal requirements."],["🗂️","Record","Keep for audit."],["🛡️","Protect","Solve disputes quickly."]],
+["Legal compliance.","Accurate records.","Prevents delays and disputes."],"why documentation important legal compliance accurate record keeping")
+],"100 Logistics Questions");
+
+M("l-transport","🚛","Transport & Route Planning (Q71–80)","Routes, fleets, GPS, scheduling, load optimization, TMS and freight cost.",[
+T("q71","Q71. What is route planning?","Route planning means choosing the best route for delivery.",["Route planning means choosing the best route for delivery."],
+"Planners consider **distance, traffic, delivery windows and vehicle capacity**. Software can plan many stops at once so each vehicle does more deliveries with fewer kilometres.",
+"A driver must deliver to 12 shops. Route software orders the stops in one smooth loop instead of crossing the city three times.",
+[["📍","List stops","Delivery addresses."],["⚖️","Add limits","Capacity, windows, traffic."],["🧮","Optimize","Best order of stops."],["🛣️","Drive","Follow the plan."]],
+["Choose the best route.","Consider time windows and capacity.","Plans can change in real time."],"route planning best route delivery"),
+T("q72","Q72. Why is route planning important?","It reduces fuel cost and delivery time.",["It reduces fuel cost and delivery time."],
+"Fewer kilometres means **less fuel, less driver time and fewer vehicles**, and customers receive goods sooner.",
+"After optimizing routes a company cuts 15% of its fuel bill and delivers an hour earlier.",
+[["🛣️","Shorter route","Less distance."],["⛽","Less fuel","Lower cost."],["⏱️","Faster","Quicker delivery."],["😊","Happier customer","On-time delivery."]],
+["Lower fuel cost.","Shorter delivery time.","Better customer service."],"why route planning important fuel cost delivery time"),
+T("q73","Q73. What is fleet management?","Fleet management means managing company vehicles and drivers.",["Fleet management means managing company vehicles and drivers."],
+"It includes **maintenance, driver management, fuel control, tracking and legal papers**. A well-managed fleet has fewer breakdowns and lower costs.",
+"A courier company with 200 vans services each van every 10,000 km and tracks fuel use through software.",
+[["🚐","Vehicles","Right vehicles for the job."],["👨‍✈️","Drivers","Assign and train."],["🔧","Maintain","Service on schedule."],["📈","Review","Improve using reports."]],
+["Fleet = company vehicles and drivers.","Preventive maintenance.","Tracking fuel and drivers saves money."],"fleet management company vehicles drivers"),
+T("q74","Q74. What is GPS tracking?","GPS tracking helps monitor vehicle location in real time.",["GPS tracking helps monitor vehicle location in real time."],
+"A GPS device in the vehicle sends its location constantly. Managers see it on a map, estimate arrival times and spot delays or route deviation.",
+"A manager sees on screen that a truck has been stationary for 40 minutes and calls the driver.",
+[["📡","Device sends location","Continuous data."],["🗺️","Map shows vehicle","Live position."],["🔔","Alerts","Delay or deviation."],["📞","Action","Contact driver or customer."]],
+["Real-time vehicle location.","Helps estimate arrival.","Spots delays quickly."],"gps tracking monitor vehicle location real time"),
+T("q75","Q75. What is transport scheduling?","Transport scheduling means planning vehicle dispatch timings.",["Transport scheduling means planning vehicle dispatch timings."],
+"Scheduling decides **which vehicle leaves when**, matching dispatch times with orders, driver hours and customer delivery windows.",
+"Trucks for the north route leave at 6 am and for the south route at 9 am so that deliveries arrive in each shop's time window.",
+[["📋","Orders","What must be delivered."],["🕐","Set timings","Dispatch times."],["🚚","Assign vehicles","Match vehicle and driver."],["✅","Dispatch","Vehicles leave on time."]],
+["Plan when vehicles leave.","Match orders, drivers and windows.","On-time dispatch means on-time delivery."],"transport scheduling planning vehicle dispatch timings"),
+T("q76","Q76. What is load optimization?","Load optimization means using vehicle capacity efficiently.",["Load optimization means using vehicle capacity efficiently."],
+"A half-empty truck wastes money. Optimization fills the vehicle by **weight and volume**, loading in delivery order so unloading is easy.",
+"Instead of two half-full trucks, the planner combines orders into one full truck and saves the second trip.",
+[["⚖️","Measure","Weight and volume."],["🧩","Plan loading","Fit orders together."],["🚚","Load","In delivery order."],["💰","Save","Fewer trips."]],
+["Fill the vehicle efficiently.","Consider weight and volume.","Fewer trips, lower cost."],"load optimization using vehicle capacity efficiently"),
+T("q77","Q77. What is transport management system?","TMS is software used to manage transport operations.",["TMS is software used to manage transport operations."],
+"A TMS helps choose the best carrier and route, books the shipment, tracks it and checks freight bills. It saves money by **combining loads**.",
+"A beverage company has 40 orders to one city. The TMS combines them into three trucks, picks the cheapest carrier and sends tracking links.",
+[["📋","Orders","Shipments listed."],["🧮","Plan","Choose load, mode, route."],["🚛","Book carrier","Assign and schedule."],["📍","Track and audit","Monitor, then check the bill."]],
+["TMS = software for transport.","Plans, books and tracks.","Gives cost visibility."],"tms transport management system software"),
+T("q78","Q78. What is delivery lead time?","Delivery lead time is the time taken to deliver goods to customers.",["Delivery lead time is the time taken to deliver goods to customers."],
+"It measures the time **from order or dispatch until the customer receives the goods**. Shorter, reliable delivery lead time improves satisfaction.",
+"A customer orders on Monday morning and receives the parcel on Tuesday evening. The delivery lead time is about 1.5 days.",
+[["🛍️","Order","Customer orders."],["📦","Process","Pick and pack."],["🚚","Transit","On the road."],["🏠","Delivered","Clock stops."]],
+["Time to deliver to the customer.","Shorter is better.","Consistency matters."],"delivery lead time delivering goods customers"),
+T("q79","Q79. What is freight cost?","Freight cost is the expense of transporting goods.",["Freight cost is the expense of transporting goods."],
+"Freight cost depends on **distance, weight or volume, mode of transport, fuel and speed**. Comparing carriers and loading efficiently reduces it.",
+"Sending 1 tonne by road may cost less than by air but takes longer. Freight cost changes with the mode chosen.",
+[["📏","Distance","Longer costs more."],["⚖️","Weight/volume","Heavier or bulkier costs more."],["🚚","Mode","Air costs more than sea."],["💬","Compare","Get several quotes."]],
+["Cost of moving goods.","Depends on distance, weight and mode.","Compare quotes and optimize loads."],"freight cost expense transporting goods"),
+T("q80","Q80. What is vendor coordination?","Vendor coordination means working with suppliers and transport partners.",["Vendor coordination means working with suppliers and transport partners."],
+"It means **clear, regular communication**: confirm delivery dates, share forecasts, solve issues quickly and keep partners aligned.",
+"A coordinator calls the supplier and transporter every morning to confirm that the inbound truck will arrive at 10 am as planned.",
+[["📞","Communicate","Regular contact."],["📅","Confirm schedules","Dates and quantities."],["🛠️","Solve issues","Fix delays together."],["🤝","Build trust","Long-term relationship."]],
+["Work with suppliers and transporters.","Communicate early.","Good relationships help in emergencies."],"vendor coordination working suppliers transport partners")
+],"100 Logistics Questions");
+
+M("l-behavioral","🎤","Behavioral Interview Questions (Q96–100)","Sample answers for fresher interviews: motivation, pressure, damaged goods, teamwork and strengths.",[
+T("q96","Q96. Why do you want to work in logistics?","Sample answer: I am interested in logistics because it plays a major role in supply chain operations.",["\"I am interested in logistics because it plays a major role in supply chain operations. I want to develop my skills in warehouse management and logistics coordination.\""],
+"Interviewers check whether you chose logistics **on purpose**. Show you understand its importance and name the **skills you want to build**.",
+"You might add: 'I enjoy solving practical problems like getting an order out on time.' Keep it genuine.",
+[["💡","Interest","Logistics matters in supply chains."],["🎯","Skills","Warehouse management and coordination."],["📈","Growth","Want to learn and grow."],["🙂","Close","Sound positive and sincere."]],
+["Show real interest.","Name skills you want to develop.","Be sincere."],"why work in logistics motivation sample answer",{x:1,tip:"Do not memorise word for word. Use your own reason so you can answer follow-ups naturally."}),
+T("q97","Q97. How will you handle work pressure?","Sample answer: I will prioritize tasks, stay calm, and coordinate with my team.",["\"I will prioritize tasks, stay calm, and coordinate with my team to complete work efficiently.\""],
+"Logistics has deadlines, truck cut-off times and peak days. The answer has three tools: **prioritize**, **stay calm** and **coordinate**.",
+"On a festival sale day, you list urgent orders first, keep calm when trucks arrive together and ask teammates to share tasks.",
+[["📋","Prioritize","Urgent first."],["😌","Stay calm","Think clearly."],["🤝","Coordinate","Share work with the team."],["✅","Deliver","Complete efficiently."]],
+["Prioritize, stay calm, coordinate.","Pressure is normal in logistics.","Teamwork reduces stress."],"work pressure prioritize calm coordinate team",{x:1,tip:"If you have a real example, such as exam time or a busy internship, add it in one sentence."}),
+T("q98","Q98. How will you handle damaged goods?","Sample answer: Report to supervisor, separate damaged goods, record the incident and follow company procedures.",["\"I will report the issue to my supervisor, separate damaged goods, record the incident, and follow company procedures.\""],
+"Four actions: **report**, **separate**, **record** and **follow procedure**. Separating stops damaged goods from being shipped by mistake; recording supports claims.",
+"At receiving you notice 3 cartons crushed. You tell your supervisor, move them to a hold area, note it on the GRN with photos and follow the supplier-claim process.",
+[["📢","Report","Tell supervisor."],["🚧","Separate","Move to hold area."],["📝","Record","Note and photograph."],["📜","Follow procedure","Claim, return or dispose."]],
+["Report, separate, record, follow procedure.","Never ship damaged goods.","Records support insurance or claims."],"damaged goods report supervisor separate record incident procedures",{x:1,tip:"This is a mini process question. Say the four steps in order."}),
+T("q99","Q99. How do you work in a team?","Sample answer: I communicate clearly, support teammates when needed and ensure work is completed on time.",["\"I communicate clearly with team members, support them when needed, and ensure work is completed on time.\""],
+"Warehouses run on teamwork: pickers, packers, drivers and supervisors depend on each other. The answer shows **communication, support and reliability**.",
+"When the packing team is overloaded, you finish your picks early and help them pack so the truck leaves on time.",
+[["🗣️","Communicate","Clear updates."],["🤝","Support","Help when needed."],["⏱️","Reliable","Finish on time."],["🏆","Team result","Goals are met together."]],
+["Communicate clearly.","Support teammates.","Complete work on time."],"work in a team communicate support teammates on time",{x:1,tip:"Give a short real example of helping a teammate."}),
+T("q100","Q100. What are your strengths?","Sample answer: Teamwork, discipline, willingness to learn and the ability to work under pressure.",["\"My strengths are teamwork, discipline, willingness to learn, and the ability to work under pressure.\""],
+"Choose strengths that **fit the job**. Logistics values **teamwork, discipline (following procedures), learning attitude and calm under pressure**. Be ready to prove each one with an example.",
+"If you say discipline, be ready to say: 'I always follow safety rules and double-check labels before dispatch.'",
+[["🤝","Teamwork","Works well with others."],["📏","Discipline","Follows procedures."],["📚","Willing to learn","Quick to pick up new skills."],["💪","Under pressure","Stays effective."]],
+["Four strengths: teamwork, discipline, learning, pressure.","Be ready with an example for each.","Match strengths to the job."],"strengths teamwork discipline willingness to learn work under pressure",{x:1,tip:"Never claim a strength you cannot back up with a short example."})
+],"100 Logistics Questions");
+
+/* ================= ENGINE ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<mark class="kw">$1</mark>');
+const KEY="lip_progress_v1";
+let S={done:{},recent:[],last:null,theme:null};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==="object")S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const MOD={},TOP={},ALL=[];
+MODS.forEach((m,mi)=>{MOD[m.id]=m;m.idx=mi;m.topics.forEach((t,ti)=>{t.m=m;t.ti=ti;TOP[t.id]=t;ALL.push(t);
+  t._h=(t.n+" "+t.s+" "+t.d+" "+(t.kw||"")+" "+m.t+" "+(t.df||[]).join(" ")+" "+(t.it||[]).map(i=>i[0]+" "+i[1]).join(" ")).toLowerCase()})});
+
+const app=$("#app");
+const timers=new Map();
+const stopAll=()=>{timers.forEach(v=>clearInterval(v));timers.clear()};
+const doneCount=m=>m.topics.filter(t=>S.done[t.id]).length;
+const totalDone=()=>ALL.filter(t=>S.done[t.id]).length;
+const pct=()=>Math.round(totalDone()/ALL.length*100);
+const view=id=>{S.last=id;S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,8);save()};
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2600)}
+function updGP(){$("#gp").textContent=pct()+"% done"}
+
+function setTheme(t){S.theme=t;document.documentElement.setAttribute("data-theme",t);$("#theme").textContent=t==="dark"?"☀️":"🌙";save()}
+setTheme(S.theme||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("#theme").onclick=()=>setTheme(S.theme==="dark"?"light":"dark");
+
+/* ================= SVG VISUALS ================= */
+const HERO=`<svg viewBox="0 0 520 300" role="img" aria-label="A delivery truck driving past a warehouse">
+<g class="cloud" fill="#fff" opacity=".13"><ellipse cx="110" cy="48" rx="46" ry="14"/><ellipse cx="140" cy="40" rx="30" ry="12"/></g>
+<g class="cloud" fill="#fff" opacity=".1" style="animation-duration:12s"><ellipse cx="400" cy="70" rx="50" ry="14"/><ellipse cx="425" cy="60" rx="30" ry="12"/></g>
+<text font-size="26" y="40"><animateMotion dur="14s" repeatCount="indefinite" path="M-30,40 L560,20"/>✈️</text>
+<polygon points="30,130 140,95 250,130" fill="#0e2a4f"/>
+<rect x="40" y="130" width="200" height="100" fill="#1d4f8c"/>
+<rect x="40" y="130" width="200" height="12" fill="#14b8a6"/>
+<text x="140" y="124" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="sans-serif" letter-spacing="2" transform="translate(0,-14)">WAREHOUSE</text>
+<g fill="#0b1f3a"><rect x="58" y="168" width="44" height="62" rx="3"/><rect x="118" y="168" width="44" height="62" rx="3"/><rect x="178" y="168" width="44" height="62" rx="3"/></g>
+<g stroke="#2f6cb5" stroke-width="3"><line x1="58" y1="182" x2="102" y2="182"/><line x1="58" y1="196" x2="102" y2="196"/><line x1="118" y1="182" x2="162" y2="182"/><line x1="118" y1="196" x2="162" y2="196"/><line x1="178" y1="182" x2="222" y2="182"/><line x1="178" y1="196" x2="222" y2="196"/></g>
+<g><rect x="300" y="190" width="56" height="40" fill="#f59e0b"/><rect x="360" y="190" width="56" height="40" fill="#38bdf8"/><rect x="330" y="150" width="56" height="40" fill="#14b8a6"/><rect x="420" y="200" width="50" height="30" fill="#ef4444"/>
+<g stroke="rgba(0,0,0,.25)" stroke-width="2"><path d="M300 200h56M300 210h56M300 220h56M360 200h56M360 210h56M360 220h56M330 160h56M330 170h56M330 180h56"/></g></g>
+<rect x="0" y="230" width="520" height="70" fill="#0a1a33"/>
+<line class="road" x1="0" y1="268" x2="520" y2="268" stroke="#5eead4" stroke-width="3" stroke-dasharray="18 22" opacity=".8"/>
+<g><animateTransform attributeName="transform" type="translate" from="-160 0" to="560 0" dur="9s" repeatCount="indefinite"/>
+<rect x="0" y="212" width="92" height="44" rx="5" fill="#14b8a6"/><text x="46" y="239" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="sans-serif">📦 FAST</text>
+<path d="M96 226h22l12 14v16H96z" fill="#e6f1ff"/><path d="M102 230h14l8 9h-22z" fill="#38bdf8"/>
+<g fill="#0b1f3a" stroke="#fff" stroke-width="2"><circle cx="20" cy="258" r="10"/><circle cx="64" cy="258" r="10"/><circle cx="112" cy="258" r="10"/></g></g>
+</svg>`;
+
+const WZ={
+rec:{n:"Receiving Dock",e:"🚛",t:"Trucks arrive here. Workers unload, count and inspect the goods and record them (GRN).",g:"q37"},
+sto:{n:"Storage Racks",e:"🗄️",t:"Put-away places goods in planned bin locations (aisle, rack, level). Fast movers sit closer to dispatch.",g:"q36"},
+pic:{n:"Picking Zone",e:"🛒",t:"Workers collect the exact items and quantities for customer orders using a pick list and scanner.",g:"q23"},
+kit:{n:"Staging Area",e:"🗂️",t:"Packed orders wait here, grouped by truck or route, before loading.",g:"q38"},
+pac:{n:"Packing Station",e:"📦",t:"Items are checked, protected with fillers, placed in the right box and sealed.",g:"q24"},
+lab:{n:"Barcode / Labeling",e:"🏷️",t:"Labels with barcodes and addresses are attached so parcels can be scanned and tracked.",g:"q30"},
+cnt:{n:"Stock Taking",e:"🔢",t:"Staff count stock and compare it with the system to keep records accurate.",g:"q27"},
+dis:{n:"Dispatch Dock",e:"🚚",t:"Packed and labelled orders are loaded onto outgoing trucks and handed to the carrier.",g:"q25"}};
+const zone=(k,x,y,w,h,cls,extra="")=>`<g class="zone" data-z="${k}"><rect class="zr ${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/>${extra}<text class="em" x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle">${WZ[k].e}</text><text x="${x+w/2}" y="${y+h/2+20}" text-anchor="middle">${WZ[k].n}</text></g>`;
+function whSVG(){
+ const racks=[...Array(5)].map((_,i)=>`<rect x="${150+i*44}" y="50" width="26" height="42" rx="3" fill="rgba(100,130,180,.35)"/>`).join("");
+ return `<style>.z1{fill:rgba(20,184,166,.18);stroke:#14b8a6}.z2{fill:rgba(59,130,246,.16);stroke:#3b82f6}.z3{fill:rgba(245,158,11,.18);stroke:#f59e0b}.z4{fill:rgba(168,85,247,.16);stroke:#a855f7}.z5{fill:rgba(239,68,68,.15);stroke:#ef4444}</style>
+<svg viewBox="0 0 640 292" role="img" aria-label="Warehouse floor plan with clickable zones"><rect x="2" y="2" width="636" height="286" rx="18" fill="none" stroke="var(--line)" stroke-width="3"/>
+<path id="wp" d="M68,150 L250,120 L440,74 L570,74 L570,154 L500,222" fill="none" stroke="#14b8a6" stroke-width="3" stroke-dasharray="7 7" opacity=".6"/>
+${zone("rec",12,38,112,208,"z1")}
+${zone("sto",136,38,232,150,"z2",racks)}
+${zone("pic",380,38,120,72,"z3")}${zone("kit",380,118,120,70,"z4")}
+${zone("pac",512,38,116,72,"z1")}${zone("lab",512,118,116,70,"z2")}
+${zone("cnt",136,198,232,48,"z5")}${zone("dis",380,198,248,48,"z3")}
+<text x="14" y="26" font-size="12" font-weight="700" fill="var(--muted)" font-family="sans-serif">⬇ GOODS IN</text><text x="626" y="272" text-anchor="end" font-size="12" font-weight="700" fill="var(--muted)" font-family="sans-serif">GOODS OUT ⬆</text>
+<text x="30" y="276" font-size="22">🚛</text><text x="440" y="276" font-size="22">🚚</text>
+<g><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#f59e0b" stroke="#fff" stroke-width="2"/><animateMotion dur="9s" repeatCount="indefinite" rotate="0"><mpath href="#wp"/></animateMotion></g>
+</svg>`}
+function cdSVG(){
+ const truck=(x,y,flip,col,label)=>`<g transform="translate(${x},${y})${flip?` translate(86,0) scale(-1,1)`:""}"><rect x="0" y="0" width="58" height="34" rx="4" fill="${col}"/><path d="M60 8h16l10 12v14H60z" fill="#e8f1ff" stroke="#1e3a64" stroke-width="1.5"/><path d="M65 12h9l6 8H65z" fill="#7dd3fc"/><circle cx="14" cy="36" r="7" fill="#0b1f3a" stroke="#fff" stroke-width="2"/><circle cx="46" cy="36" r="7" fill="#0b1f3a" stroke="#fff" stroke-width="2"/><circle cx="76" cy="36" r="7" fill="#0b1f3a" stroke="#fff" stroke-width="2"/></g><text x="${x+(flip?43:29)}" y="${y+22}" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="sans-serif">${label}</text>`;
+ const ys=[44,112,180],yo=[44,112,180];
+ const paths=[["M118,61 L215,61 L320,130 L430,129 L530,129","#f59e0b",0],["M118,61 L215,61 L320,130 L430,197 L530,197","#a855f7",1.5],["M118,129 L215,129 L320,130 L430,61 L530,61","#38bdf8",3],["M118,197 L215,197 L320,130 L430,129 L530,129","#ef4444",4.5],["M118,197 L215,197 L320,130 L430,61 L530,61","#22c55e",6],["M118,129 L215,129 L320,130 L430,197 L530,197","#f59e0b",7.5]];
+ return `<svg viewBox="0 0 660 270" role="img" aria-label="Cross docking animation: boxes move from incoming trucks, through sorting, to outgoing trucks">
+<rect x="130" y="20" width="400" height="220" rx="14" fill="var(--soft2)" stroke="var(--line)" stroke-width="3"/>
+<rect x="130" y="20" width="110" height="220" fill="rgba(20,184,166,.12)"/><rect x="240" y="20" width="180" height="220" fill="rgba(59,130,246,.1)"/><rect x="420" y="20" width="110" height="220" fill="rgba(245,158,11,.12)"/>
+<g font-size="13" font-weight="800" font-family="sans-serif" fill="var(--ink)" text-anchor="middle"><text x="185" y="42">📥 Receiving</text><text x="330" y="42">🔀 Sorting</text><text x="475" y="42">📤 Staging</text></g>
+${[0,1,2].map(i=>`<text x="12" y="${ys[i]-4}" font-size="11" font-weight="700" fill="var(--muted)" font-family="sans-serif">Supplier ${"ABC"[i]}</text>`).join("")}
+${[0,1,2].map(i=>`<text x="548" y="${yo[i]-4}" font-size="11" font-weight="700" fill="var(--muted)" font-family="sans-serif">Store ${i+1}</text>`).join("")}
+${truck(20,ys[0],1,"#2f6cb5","A")}${truck(20,ys[1],1,"#2f6cb5","B")}${truck(20,ys[2],1,"#2f6cb5","C")}
+${truck(548,yo[0],0,"#0d9488","S1")}${truck(548,yo[1],0,"#0d9488","S2")}${truck(548,yo[2],0,"#0d9488","S3")}
+<g stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6" fill="none"><path d="M118,61 L215,61 L320,130 L430,61 L530,61"/><path d="M118,129 L215,129 L320,130 L430,129 L530,129"/><path d="M118,197 L215,197 L320,130 L430,197 L530,197"/></g>
+${paths.map(p=>`<g><rect x="-8" y="-8" width="16" height="16" rx="3" fill="${p[1]}" stroke="#fff" stroke-width="2"/><animateMotion dur="7s" begin="${p[2]}s" repeatCount="indefinite" path="${p[0]}"/></g>`).join("")}
+</svg>`}
+function routeSVG(){
+ const pts=[[50,"🏭","Exporter"],[145,"🚚","Truck"],[240,"⚓","Export port"],[460,"⚓","Import port"],[555,"🚛","Truck"],[650,"🏬","Importer"]];
+ return `<svg viewBox="0 0 700 190" role="img" aria-label="Goods travelling from exporter to importer">
+<rect x="240" y="95" width="220" height="60" fill="rgba(59,130,246,.18)"/>
+<path d="M240,110 q14,-9 27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0" fill="none" stroke="#3b82f6" stroke-width="3" opacity=".6"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M240,110 q14,-9 27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0;M240,110 q14,9 27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0;M240,110 q14,-9 27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0"/></path>
+<path id="rp" d="M50,70 L240,70 L460,70 L650,70" fill="none" stroke="#14b8a6" stroke-width="4" stroke-dasharray="9 8" opacity=".7"/>
+${pts.map(p=>`<text x="${p[0]}" y="78" font-size="34" text-anchor="middle">${p[1]}</text><text x="${p[0]}" y="125" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)" font-family="sans-serif">${p[2]}</text>`).join("")}
+<text x="350" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="var(--muted)" font-family="sans-serif">🌊 International sea freight</text>
+<text x="340" y="52" font-size="30">🚢<animate attributeName="y" values="52;46;52" dur="2.4s" repeatCount="indefinite"/></text>
+<g><text font-size="22" y="-6" x="-11">📦</text><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#rp"/></animateMotion></g>
+<text x="50" y="175" font-size="12" fill="var(--muted)" font-family="sans-serif">Documents · Customs · Transport · Delivery</text>
+</svg>`}
+
+/* ================= FLOW ================= */
+function flowHTML(t){
+ const n=t.w.length;
+ return `<div class="flow" data-t="${t.id}" data-i="0"><div class="track"><div class="tin" style="min-width:${n*94}px"><span class="pkg" style="left:${50/n}%">📦</span><div class="line" style="left:${50/n}%;right:${50/n}%"><i></i></div><div class="nodes">${t.w.map((s,i)=>`<button class="node${i?"":" on"}" data-i="${i}" aria-label="Step ${i+1}: ${esc(s[1])}"><span class="ic">${s[0]}</span><small>${esc(s[1])}</small></button>`).join("")}</div></div></div><div class="fpanel re">${panel(t,0)}</div><div class="fctl"><button class="fb" data-act="prev">◀ Back</button><button class="fb pri" data-act="play">▶ Play animation</button><button class="fb" data-act="next">Next ▶</button></div></div>`}
+const panel=(t,i)=>`<div><span class="no">Step ${i+1} of ${t.w.length}</span><h5>${t.w[i][0]} ${esc(t.w[i][1])}</h5><p>${esc(t.w[i][2])}</p></div>`;
+function setStep(f,i){
+ const t=TOP[f.dataset.t],n=t.w.length;i=Math.max(0,Math.min(n-1,i));f.dataset.i=i;
+ $$(".node",f).forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("past",j<i)});
+ $(".line i",f).style.width=(n>1?i/(n-1)*100:0)+"%";
+ $(".pkg",f).style.left=((i+.5)/n*100)+"%";
+ const p=$(".fpanel",f);p.innerHTML=panel(t,i);p.classList.remove("re");void p.offsetWidth;p.classList.add("re");
+ const tr=$(".track",f),nd=$$(".node",f)[i];tr.scrollTo({left:nd.offsetLeft-tr.clientWidth/2+nd.offsetWidth/2,behavior:"smooth"});
+}
+function playFlow(f,btn){
+ if(timers.has(f)){clearInterval(timers.get(f));timers.delete(f);btn.textContent="▶ Play animation";return}
+ const n=TOP[f.dataset.t].w.length;btn.textContent="⏸ Pause";
+ if(+f.dataset.i>=n-1)setStep(f,0);
+ timers.set(f,setInterval(()=>{const i=+f.dataset.i;if(i>=n-1){clearInterval(timers.get(f));timers.delete(f);btn.textContent="↻ Replay";return}setStep(f,i+1)},2000));
+}
+
+/* ================= TOPIC CARD ================= */
+function bodyHTML(t){
+ let h="";
+ h+=`<div class="docbox"><b>📄 Answer from your PDF</b><ul>${t.df.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></div>`;
+ h+=`<div class="blk"><h4><i>📖</i>Detailed Explanation</h4><p>${fmt(t.d)}</p></div>`;
+ if(t.it)h+=`<div class="blk"><h4><i>👆</i>Tap to explore each part</h4><div class="chips" data-t="${t.id}">${t.it.map((x,i)=>`<button class="chip" data-i="${i}">${esc(x[0])}</button>`).join("")}</div><div class="chipd" data-t="${t.id}"><span style="color:var(--muted)">Select an item above to read about it.</span></div></div>`;
+ h+=`<div class="blk"><h4><i>🏭</i>Real-Life Example</h4><div class="ex"><span class="lab">✨ Illustrative example (added to help you learn)</span><p>${fmt(t.e)}</p></div></div>`;
+ let vis="";
+ if(t.v==="warehouse")vis=`<div class="vis">${whSVG()}<div class="vcap">👆 Click any zone to see what happens there</div><div class="zinfo" data-zi>Click a zone on the map.</div></div>`;
+ if(t.v==="crossdock")vis=`<div class="vis">${cdSVG()}<div class="vcap">Watch the coloured boxes move from incoming trucks, through sorting, to the right outgoing truck.</div></div>`;
+ if(t.v==="route")vis=`<div class="vis">${routeSVG()}</div>`;
+ h+=`<div class="blk"><h4><i>⚙️</i>How It Works · Visual Learning</h4>${vis}${flowHTML(t)}</div>`;
+ if(t.tip)h+=`<div class="blk"><h4><i>🎤</i>Interview Tip</h4><div class="tip"><span class="lab">✨ Added to help you answer well</span><p>${fmt(t.tip)}</p></div></div>`;
+ h+=`<div class="blk"><h4><i>⭐</i>Key Takeaways</h4><ul class="k">${t.k.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></div>`;
+ const nx=nextTopic(t);
+ h+=`<div class="foot"><button class="dn ${S.done[t.id]?"ok":""}" data-done="${t.id}">${S.done[t.id]?"✓ Understood (tap to undo)":"✓ Mark as understood"}</button>${nx?`<button class="nx" data-next="${nx.id}">Next: ${esc(nx.n)} →</button>`:""}</div>`;
+ return h}
+function nextTopic(t){const m=t.m;if(t.ti<m.topics.length-1)return m.topics[t.ti+1];return null}
+function cardHTML(t,i){
+ return `<article class="topic reveal${S.done[t.id]?" ok":""}" id="t-${t.id}" data-id="${t.id}"><div class="th" data-toggle="${t.id}" role="button" tabindex="0" aria-expanded="false"><div class="num">${String(i+1).padStart(2,"0")}</div><div style="flex:1"><h3>${esc(t.n)}</h3><span class="badge doc">📄 Answer from your PDF</span> <span class="badge add">✨ + Explanation</span></div><span class="chev">⌄</span></div><p class="simple"><b>Short answer</b>${fmt(t.s)}</p><div class="body"></div></article>`}
+function openCard(id,open=true){
+ const el=$("#t-"+id);if(!el)return;
+ const isOpen=el.classList.contains("open");
+ if(open&&!isOpen){const b=$(".body",el);if(!b.innerHTML)b.innerHTML=bodyHTML(TOP[id]);el.classList.add("open");$(".th",el).setAttribute("aria-expanded","true");view(id)}
+ else if(!open&&isOpen){el.classList.remove("open");$(".th",el).setAttribute("aria-expanded","false");$$(".flow",el).forEach(f=>{if(timers.has(f)){clearInterval(timers.get(f));timers.delete(f)}})}
+}
+function markNav(id){$$(".nt").forEach(b=>b.classList.toggle("act",b.dataset.nt===id))}
+function goTopic(id,scroll=true){
+ openCard(id,true);markNav(id);
+ try{history.replaceState(null,"","#/m/"+TOP[id].m.id+"/"+id)}catch(e){}
+ if(scroll){const el=$("#t-"+id);setTimeout(()=>el&&el.scrollIntoView({behavior:"smooth",block:"start"}),60)}
+}
+function refreshModuleUI(){
+ const mid=app.dataset.mod;if(!mid)return;const m=MOD[mid];
+ m.topics.forEach(t=>{const ok=!!S.done[t.id];const nt=$(`.nt[data-nt="${t.id}"]`);if(nt){nt.classList.toggle("ok",ok);$(".nck",nt).textContent=ok?"✓":""}
+  const c=$("#t-"+t.id);if(c){c.classList.toggle("ok",ok);const b=$("[data-done]",c);if(b){b.classList.toggle("ok",ok);b.textContent=ok?"✓ Understood (tap to undo)":"✓ Mark as understood"}}});
+ const d=doneCount(m);$("#mbar").style.width=(d/m.topics.length*100)+"%";$("#mlab").textContent=`${d} of ${m.topics.length} topics understood`;
+}
+
+/* ================= PAGES ================= */
+function home(){
+ app.dataset.mod="";
+ const total=ALL.length,done=totalDone(),p=pct(),C=2*Math.PI*26;
+ const last=S.last&&TOP[S.last];
+ let cont=last&&!S.done[last.id]?last:(ALL.find(t=>!S.done[t.id])||last||ALL[0]);
+ const started=!!S.last||done>0;
+ const rec=S.recent.filter(id=>TOP[id]).slice(0,5);
+ let lastPart="";
+ const cards=MODS.map((m,i)=>{const d=doneCount(m);let ph="";if(m.part!==lastPart){lastPart=m.part;ph=`<div class="part" style="grid-column:1/-1">${esc(m.part)}</div>`}
+  return ph+`<a class="mcard reveal" href="#/m/${m.id}"><div class="top"><span class="mn">MODULE ${String(i+1).padStart(2,"0")}</span><span class="mi">${m.i}</span></div><div class="bd"><h3>${esc(m.t)}</h3><p>${esc(m.b)}</p><div class="pbar"><i style="width:${d/m.topics.length*100}%"></i></div><div class="meta"><span>${m.topics.length} questions</span><span>${d===m.topics.length?"✓ Complete":d+" / "+m.topics.length+" done"}</span></div></div></a>`}).join("");
+ const pop=["intro|intro","docs|docs","incoterms|incoterms","letter-of-credit|lc","duty-drawback|drawback","cross-docking|q32","warehouse|q21","batch-picking|q39","cycle-counting|q28","5S|q54","SKU|q29","e-way-bill|q63"];
+ app.innerHTML=`
+<section class="hero"><div class="wrap"><div class="hero-in">
+ <div><span class="eyebrow">🎯 Interactive Interview Prep Textbook</span>
+ <h1>Crack your <span>logistics & EXIM</span> interview, one answer at a time.</h1>
+ <p class="lead">Every question from your PDF, with the answer, a simple explanation, a real-life example, an animated flow and interview tips. ${MODS.length} modules, ${total} questions.</p>
+ <div class="acts"><a class="btn pri" href="#/m/${cont.m.id}/${cont.id}">▶ ${started?"Continue learning":"Start learning"}</a><a class="btn ghost" href="#modules">Browse modules</a></div></div>
+ <div class="scene">${HERO}</div></div>
+ <div class="stats">
+  <div class="stat"><svg class="ring" viewBox="0 0 62 62"><circle class="bg" cx="31" cy="31" r="26"/><circle class="fg" cx="31" cy="31" r="26" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-p/100)}"/><text x="31" y="31">${p}%</text></svg><div><div class="sn">${done}/${total}</div><small>questions understood</small></div></div>
+  <div class="stat"><div style="font-size:30px">📘</div><div><div class="sn">${MODS.length}</div><small>learning modules</small></div></div>
+  <div class="stat"><div style="font-size:30px">🎬</div><div><div class="sn">${total}</div><small>animated step-by-step flows</small></div></div>
+ </div></div></section>
+<div class="wrap">
+ <section class="sec reveal"><div class="cont">
+  <div class="cbox"><h3>▶ CONTINUE LEARNING</h3><div class="ccard" data-go="m/${cont.m.id}/${cont.id}"><span class="big">${cont.m.i}</span><div><b>${esc(cont.n)}</b><small>${esc(cont.m.t)} · ${started?"pick up where you left off":"your first question"}</small></div></div></div>
+  <div class="cbox"><h3>🕘 RECENTLY VIEWED</h3>${rec.length?`<div class="rlist">${rec.map(id=>`<div class="ritem" data-go="m/${TOP[id].m.id}/${id}"><span>${TOP[id].m.i}</span>${esc(TOP[id].n)}<small>${S.done[id]?"✓ done":""}</small></div>`).join("")}</div>`:`<p class="empty">Questions you open will appear here.</p>`}</div>
+ </div></section>
+ <section class="sec reveal"><h2>Popular starting points</h2><p class="sub">Jump straight into a favourite question.</p><div class="tags">${pop.map(x=>{const[l,id]=x.split("|");return `<button class="tag" data-go="m/${TOP[id].m.id}/${id}">${l}</button>`}).join("")}</div></section>
+ <section class="sec" id="modules"><h2 class="reveal">Learning modules</h2><p class="sub reveal">Part 1 is the EXIM interview. Part 2 is the logistics placement question bank. Each question has the answer, explanation, example, animated flow and takeaways.</p>
+ <div class="grid">${cards}</div></section>
+ <section class="sec reveal"><h2>How every question is taught</h2><p class="sub">The same simple pattern for every answer.</p><div class="how"><div><span>❓</span>Interview question</div><div><span>💬</span>Short answer</div><div><span>📄</span>Your PDF answer</div><div><span>📖</span>Detailed explanation</div><div><span>🏭</span>Real-life example</div><div><span>🎬</span>Visual flow</div><div><span>🎤</span>Interview tip</div><div><span>⭐</span>Key takeaways</div></div>
+ <div class="legend"><span><span class="badge doc">📄 Answer from your PDF</span> the original answer, unchanged in meaning</span><span><span class="badge add">✨ + Explanation</span> extra teaching content added for you</span></div></section>
+</div>`;
+ requestAnimationFrame(()=>{const fg=$(".ring .fg");if(fg)fg.style.strokeDashoffset=fg.dataset.off});
+ observe();window.scrollTo(0,0);
+}
+function modulePage(mid,tid){
+ const m=MOD[mid],pm=MODS[m.idx-1],nm=MODS[m.idx+1];app.dataset.mod=mid;const d=doneCount(m);
+ app.innerHTML=`<section class="mhero"><div class="wrap"><div class="crumb"><a href="#/">Home</a> › ${esc(m.part)} › Module ${m.idx+1}</div><div class="mh"><span class="bigi">${m.i}</span><div><h1>${esc(m.t)}</h1><p>${esc(m.b)}</p><div class="pbar"><i id="mbar" style="width:${d/m.topics.length*100}%"></i></div><div class="pl" id="mlab">${d} of ${m.topics.length} topics understood</div></div></div></div></section>
+<div class="wrap mlayout"><aside><h4>Questions in this module</h4><div class="nl">${m.topics.map((t,i)=>`<button class="nt${S.done[t.id]?" ok":""}" data-nt="${t.id}"><span class="nck">${S.done[t.id]?"✓":""}</span>${esc(t.n)}</button>`).join("")}</div></aside><main class="tl">${m.topics.map(cardHTML).join("")}</main></div>
+<div class="wrap pn">${pm?`<a class="btn ghost" style="color:var(--ink);border-color:var(--line);background:var(--card)" href="#/m/${pm.id}">← ${esc(pm.t)}</a>`:"<span></span>"}${nm?`<a class="btn pri" href="#/m/${nm.id}">Next module: ${esc(nm.t)} →</a>`:`<a class="btn pri" href="#/">Back to dashboard</a>`}</div>`;
+ observe();spy();
+ if(tid&&TOP[tid]&&TOP[tid].m===m){window.scrollTo(0,0);goTopic(tid,true)}else window.scrollTo(0,0);
+}
+let io,spyIO;
+function observe(){if(io)io.disconnect();const els=$$(".reveal");if(!("IntersectionObserver"in window)){els.forEach(e=>e.classList.add("in"));return}
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});els.forEach(e=>io.observe(e));
+ setTimeout(()=>els.forEach(e=>e.classList.add("in")),2500)}
+function spy(){if(spyIO)spyIO.disconnect();if(!("IntersectionObserver"in window))return;
+ spyIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)markNav(e.target.dataset.id)}),{rootMargin:"-20% 0px -70% 0px"});$$(".topic").forEach(e=>spyIO.observe(e))}
+
+/* ================= ROUTER ================= */
+function route(){
+ stopAll();const h=location.hash.replace(/^#\/?/,"").split("/");
+ if(h[0]==="modules"){home();const e=$("#modules");e&&e.scrollIntoView();updGP();return}
+ if(h[0]==="m"&&MOD[h[1]])modulePage(h[1],h[2]);else home();
+ updGP();
+}
+window.addEventListener("hashchange",route);
+
+/* ================= EVENTS ================= */
+document.addEventListener("click",e=>{
+ const T=e.target.closest.bind(e.target);let el;
+ if(el=T("[data-go]")){e.preventDefault();const g="#/"+el.dataset.go;if(location.hash===g)route();else location.hash=g;$("#res").classList.remove("show");return}
+ if(el=T(".node")){const f=el.closest(".flow");if(timers.has(f)){clearInterval(timers.get(f));timers.delete(f);$("[data-act=play]",f).textContent="▶ Play animation"}setStep(f,+el.dataset.i);return}
+ if(el=T(".fb")){const f=el.closest(".flow"),a=el.dataset.act,i=+f.dataset.i;
+  if(a==="play")playFlow(f,el);else{if(timers.has(f)){clearInterval(timers.get(f));timers.delete(f);$("[data-act=play]",f).textContent="▶ Play animation"}setStep(f,a==="next"?i+1:i-1)}return}
+ if(el=T(".chip")){const c=el.parentNode,t=TOP[c.dataset.t],it=t.it[+el.dataset.i];$$(".chip",c).forEach(x=>x.classList.toggle("on",x===el));$(`.chipd[data-t="${t.id}"]`).innerHTML=`<b>${esc(it[0])}</b>${esc(it[1])}`;return}
+ if(el=T(".zone")){const z=WZ[el.dataset.z],box=el.closest(".vis");$$(".zone",box).forEach(x=>x.classList.toggle("on",x===el));const g=TOP[z.g];$("[data-zi]",box).innerHTML=`<b>${z.e} ${z.n}</b> — ${esc(z.t)} <a data-go="m/${g.m.id}/${g.id}">Learn more: ${esc(g.n)} →</a>`;return}
+ if(el=T("[data-toggle]")){const id=el.dataset.toggle;const c=$("#t-"+id);if(c.classList.contains("open"))openCard(id,false);else goTopic(id,false);return}
+ if(el=T("[data-done]")){const id=el.dataset.done;const was=!!S.done[id];if(was)delete S.done[id];else S.done[id]=1;save();refreshModuleUI();updGP();
+  if(!was){const m=TOP[id].m;toast(doneCount(m)===m.topics.length?"🎉 Module complete! Great work.":"✓ Marked as understood")}return}
+ if(el=T("[data-next]")){goTopic(el.dataset.next,true);return}
+ if(el=T(".nt")){goTopic(el.dataset.nt,true);return}
+ if(!T(".search"))$("#res").classList.remove("show");
+});
+document.addEventListener("keydown",e=>{
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".th")){e.preventDefault();e.target.click()}
+ if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();$("#q").focus()}
+});
+$("#reset").onclick=()=>{if(confirm("Reset all your learning progress?")){S.done={};S.recent=[];S.last=null;save();updGP();route();toast("Progress reset")}};
+
+/* ================= SEARCH ================= */
+let sel=-1,hits=[];
+function runSearch(q){
+ const toks=q.toLowerCase().split(/\s+/).filter(Boolean);if(!toks.length)return[];
+ return ALL.map(t=>{let sc=0;const nm=t.n.toLowerCase();for(const k of toks){if(!t._h.includes(k))return null;sc+=nm.includes(k)?10:((t.kw||"").includes(k)?4:1)}return{t,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,8).map(x=>x.t)}
+function showRes(){const q=$("#q").value.trim(),r=$("#res");if(!q){r.classList.remove("show");return}
+ hits=runSearch(q);sel=hits.length?0:-1;
+ r.innerHTML=hits.length?hits.map((t,i)=>`<a data-go="m/${t.m.id}/${t.id}" class="${i===0?"sel":""}"><span class="ri">${t.m.i}</span><span><b>${esc(t.n)}</b><small>${esc(t.m.t)} · ${esc(t.s.slice(0,90))}…</small></span></a>`).join(""):`<div class="none">No questions found for “${esc(q)}”. Try “picking”, “invoice” or “LC”.</div>`;
+ r.classList.add("show")}
+$("#q").addEventListener("input",showRes);
+$("#q").addEventListener("focus",showRes);
+$("#q").addEventListener("keydown",e=>{
+ const items=$$("#res a");
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!items.length)return;sel=(sel+(e.key==="ArrowDown"?1:-1)+items.length)%items.length;items.forEach((a,i)=>a.classList.toggle("sel",i===sel))}
+ else if(e.key==="Enter"&&items[sel]){e.preventDefault();items[sel].click();$("#q").value="";$("#q").blur()}
+ else if(e.key==="Escape"){$("#res").classList.remove("show");$("#q").blur()}
+});
+$("#res").addEventListener("click",()=>{setTimeout(()=>{$("#q").value=""},50)});
+
+route();updGP();
+</script>
+</body>
+</html>

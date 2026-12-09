@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Chain Associate Role Guide</title>
+<style>
+:root{--font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+--bg:#f3f6fb;--card:#fff;--ink:#0b1f3a;--muted:#587090;--line:#e0e8f3;--navy:#0b1f3a;--navy2:#163a6b;--teal:#14b8a6;--teal2:#0d9488;--soft:#e8f8f6;--soft2:#eef3fb;--shadow:0 8px 28px rgba(11,31,58,.09);--r:18px}
+[data-theme=dark]{--bg:#071325;--card:#0e2039;--ink:#e8f0fb;--muted:#9db3d0;--line:#1c3354;--soft:#0e3a40;--soft2:#12294a;--shadow:0 8px 28px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:16px/1.65 var(--font);background:var(--bg);color:var(--ink);transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,h5{letter-spacing:-.02em;line-height:1.2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#0b1f3a,#14345f);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 20px;box-shadow:0 2px 16px rgba(0,0,0,.28)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#14b8a6,#0ea5e9);display:grid;place-items:center;font-size:19px}
+.search{position:relative;flex:1;max-width:540px;margin-left:auto}
+.search input{width:100%;padding:10px 40px 10px 40px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:15px;outline:none;transition:.2s}
+.search input::placeholder{color:rgba(255,255,255,.6)}
+.search input:focus{background:rgba(255,255,255,.18);border-color:var(--teal)}
+.search .mag{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.8;pointer-events:none}
+.search kbd{position:absolute;right:11px;top:50%;transform:translateY(-50%);font:12px var(--font);background:rgba(255,255,255,.15);padding:1px 7px;border-radius:6px;opacity:.8}
+.results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:auto;max-height:70vh;display:none;border:1px solid var(--line)}
+.results.show{display:block}
+.results a{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.results a:last-child{border:0}
+.results a:hover,.results a.sel{background:var(--soft)}
+.results .ri{font-size:22px}
+.results b{display:block;font-size:15px}
+.results small{color:var(--muted);font-size:13px;display:block;line-height:1.35}
+.results .none{padding:18px;color:var(--muted)}
+.ib{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:18px;transition:.2s;color:#fff;flex:none}
+.ib:hover{background:rgba(255,255,255,.24)}
+.gp{font-size:13px;font-weight:700;background:rgba(20,184,166,.25);border:1px solid rgba(20,184,166,.5);padding:5px 11px;border-radius:99px;white-space:nowrap}
+
+/* hero */
+.hero{background:radial-gradient(900px 380px at 85% -10%,rgba(20,184,166,.38),transparent),radial-gradient(600px 300px at 0% 100%,rgba(14,165,233,.25),transparent),linear-gradient(135deg,#0b1f3a,#173d70);color:#fff;overflow:hidden;position:relative}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:44px 0 34px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,4.8vw,54px);font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,#5eead4,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:14px 0 22px;font-size:18px;color:#cfe0f5;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:13px;font-weight:700;transition:.2s}
+.btn.pri{background:linear-gradient(135deg,#14b8a6,#0d9488);color:#fff;box-shadow:0 10px 24px rgba(20,184,166,.4)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,184,166,.5)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn.ghost:hover{background:rgba(255,255,255,.22)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .scene svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-1px;padding-bottom:30px;position:relative}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px;backdrop-filter:blur(6px);display:flex;align-items:center;gap:14px}
+.stat .sn{font-size:26px;font-weight:800;line-height:1.1}
+.stat small{color:#cfe0f5;display:block;font-size:13px;line-height:1.3}
+.ring{width:62px;height:62px;flex:none}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:rgba(255,255,255,.2)}
+.ring .fg{stroke:#5eead4;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s ease}
+.ring text{fill:#fff;font:800 17px var(--font);text-anchor:middle;dominant-baseline:central}
+
+/* sections */
+.sec{padding:40px 0 0}
+.sec h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.sec .sub{color:var(--muted);margin-bottom:20px}
+.cont{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.cbox h3{font-size:16px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.ccard{display:flex;gap:16px;align-items:center;cursor:pointer;padding:14px;border-radius:14px;background:linear-gradient(135deg,var(--soft),var(--soft2));border:1px solid var(--line);transition:.2s}
+.ccard:hover{transform:translateY(-2px)}
+.ccard .big{font-size:38px;animation:bob 3s ease-in-out infinite}
+.ccard b{font-size:18px;display:block}
+.ccard small{color:var(--muted)}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.ritem{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--soft2);cursor:pointer;transition:.2s;font-weight:600;font-size:15px}
+.ritem:hover{background:var(--soft);transform:translateX(3px)}
+.ritem small{margin-left:auto;color:var(--muted);font-weight:500}
+.empty{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.tag:hover{background:var(--teal);color:#fff;border-color:var(--teal);transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;position:relative}
+.mcard:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(11,31,58,.18)}
+.mcard .top{padding:18px 18px 14px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:relative;overflow:hidden}
+.mcard .top:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(20,184,166,.3)}
+.mcard .mi{font-size:34px;display:inline-block;animation:bob 3.2s ease-in-out infinite;position:relative;z-index:1}
+.mcard .mn{position:absolute;right:16px;top:14px;font-weight:800;font-size:13px;opacity:.7;z-index:1}
+.mcard .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mcard h3{font-size:18px}
+.mcard p{color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+.pbar{height:8px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#38bdf8);border-radius:99px;transition:width .6s}
+.mcard .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-size:14px;font-weight:600}
+.how span{display:block;font-size:26px;margin-bottom:4px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--muted)}
+
+/* module page */
+.mhero{background:radial-gradient(700px 300px at 90% 0%,rgba(20,184,166,.35),transparent),linear-gradient(135deg,#0b1f3a,#173d70);color:#fff;padding:34px 0 30px}
+.crumb{font-size:14px;color:#a9c3e6;margin-bottom:12px}
+.crumb a:hover{color:#fff;text-decoration:underline}
+.mh{display:flex;gap:20px;align-items:center}
+.mh .bigi{font-size:58px;animation:bob 3s ease-in-out infinite;flex:none}
+.mh h1{font-size:clamp(26px,4vw,40px);font-weight:800}
+.mh p{color:#cfe0f5;margin-top:6px;max-width:640px}
+.mhero .pbar{background:rgba(255,255,255,.18);max-width:360px;margin-top:14px}
+.mhero .pl{font-size:13px;color:#cfe0f5;margin-top:6px;font-weight:600}
+.mlayout{display:grid;grid-template-columns:260px 1fr;gap:26px;padding-top:26px;padding-bottom:20px;align-items:start}
+aside{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);max-height:calc(100vh - 110px);overflow:auto}
+aside h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:2px 6px 8px}
+.nt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;padding:9px 10px;border-radius:11px;font-size:14px;font-weight:600;line-height:1.3;transition:.2s}
+.nt:hover{background:var(--soft2)}
+.nt.act{background:var(--soft);color:var(--teal2)}
+[data-theme=dark] .nt.act{color:#5eead4}
+.nck{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;color:#fff;margin-top:1px}
+.nt.ok .nck{background:var(--teal);border-color:var(--teal)}
+main.tl{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+/* topic card */
+.topic{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:border-color .3s}
+.topic.open{border-color:var(--teal)}
+.th{display:flex;gap:14px;align-items:center;padding:18px 20px 6px;cursor:pointer}
+.num{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.topic.ok .num{background:linear-gradient(135deg,var(--teal),var(--teal2))}
+.th h3{font-size:20px;flex:1}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-top:4px}
+.badge.doc{background:#dbeafe;color:#1d4ed8}
+.badge.add{background:#ccfbf1;color:#0f766e}
+[data-theme=dark] .badge.doc{background:#1e3a8a;color:#bfdbfe}
+[data-theme=dark] .badge.add{background:#134e4a;color:#99f6e4}
+.chev{font-size:20px;transition:transform .3s;color:var(--muted)}
+.topic.open .chev{transform:rotate(180deg)}
+.simple{padding:8px 20px 16px 74px;font-size:16.5px}
+.simple b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal2);margin-bottom:2px}
+.body{display:none;padding:0 20px 22px;border-top:1px dashed var(--line);margin-top:2px}
+.topic.open .body{display:block;animation:fadeUp .45s ease}
+.blk{margin-top:22px}
+.blk h4{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--navy2)}
+[data-theme=dark] .blk h4{color:#7dd3fc}
+.blk h4 i{font-style:normal;font-size:19px}
+.blk p{font-size:16px}
+mark.kw{background:linear-gradient(transparent 58%,rgba(20,184,166,.38) 58%);color:inherit;padding:0 2px;font-weight:700}
+.docbox{margin-top:20px;border:2px dashed #60a5fa;border-radius:14px;padding:14px 18px;background:rgba(59,130,246,.06)}
+.docbox b{color:#2563eb;font-size:14px}
+[data-theme=dark] .docbox b{color:#93c5fd}
+.docbox ul{margin:8px 0 0 20px;font-size:15px}
+.docbox li{margin:3px 0}
+.ex{border-left:5px solid var(--teal);background:linear-gradient(135deg,var(--soft),var(--soft2));padding:16px 18px;border-radius:0 14px 14px 0}
+.ex .lab{display:inline-block;font-size:12px;font-weight:700;color:var(--teal2);margin-bottom:6px}
+[data-theme=dark] .ex .lab{color:#5eead4}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{padding:9px 16px;border-radius:12px;background:var(--soft2);border:1.5px solid var(--line);font-weight:700;font-size:14.5px;transition:.2s}
+.chip:hover{border-color:var(--teal);transform:translateY(-2px)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.chipd{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--line);min-height:52px;animation:fadeUp .3s}
+.chipd b{display:block;margin-bottom:2px}
+
+/* flow */
+.flow{background:linear-gradient(180deg,var(--soft2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px 12px 14px}
+.track{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.tin{position:relative;padding-top:26px}
+.pkg{position:absolute;top:-2px;transform:translateX(-50%);font-size:22px;transition:left .7s cubic-bezier(.5,.1,.2,1);animation:hop 1s ease-in-out infinite;z-index:3}
+.line{position:absolute;top:calc(26px + 27px);height:5px;background:var(--line);border-radius:9px;z-index:0}
+.line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#38bdf8);border-radius:9px;transition:width .7s cubic-bezier(.5,.1,.2,1)}
+.nodes{display:flex;position:relative;z-index:1}
+.node{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 4px}
+.node .ic{width:56px;height:56px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font-size:26px;transition:.35s;box-shadow:0 4px 12px rgba(11,31,58,.1)}
+.node small{font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.25;max-width:92px;transition:.3s}
+.node:hover .ic{transform:translateY(-3px)}
+.node.past .ic{border-color:var(--teal);background:var(--soft)}
+.node.on .ic{border-color:var(--teal);background:linear-gradient(135deg,var(--teal),#38bdf8);transform:scale(1.14);animation:pulse 1.8s infinite}
+.node.on small{color:var(--ink)}
+.fpanel{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:96px}
+.fpanel .no{font-size:12px;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.08em}
+.fpanel h5{font-size:18px;margin:2px 0 4px}
+.fpanel p{font-size:15.5px;color:var(--muted)}
+.fpanel.re>div{animation:fadeUp .4s}
+.fctl{display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+.fb{padding:8px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;transition:.2s}
+.fb:hover{border-color:var(--teal)}
+.fb.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+.vis{margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;overflow:hidden}
+.vis svg{width:100%;height:auto;display:block}
+.vcap{font-size:13.5px;color:var(--muted);text-align:center;margin-top:4px}
+.zinfo{margin-top:8px;padding:12px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.zinfo b{font-size:16px}
+.zinfo a{color:var(--teal2);font-weight:700;cursor:pointer;margin-left:6px}
+.zone{cursor:pointer}
+.zone rect.zr{stroke-width:2;transition:.25s}
+.zone:hover rect.zr,.zone.on rect.zr{stroke-width:4;filter:brightness(1.08)}
+.zone text{pointer-events:none;fill:var(--ink);font:700 13px var(--font)}
+.zone text.em{font-size:22px}
+.k{list-style:none;display:grid;gap:9px}
+.k li{display:flex;gap:11px;align-items:flex-start;padding:11px 14px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15.5px}
+.k li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px;margin-top:2px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}
+.dn{padding:11px 20px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;transition:.2s}
+[data-theme=dark] .dn{background:#1e3a64}
+.dn.ok{background:var(--teal)}
+.dn:hover{transform:translateY(-2px)}
+.nx{padding:11px 20px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;margin-left:auto}
+.nx:hover{border-color:var(--teal);color:var(--teal2)}
+.pn{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;flex-wrap:wrap}
+footer{margin-top:50px;padding:28px 20px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer button{color:var(--teal2);font-weight:700;text-decoration:underline;margin-left:6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.4s;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes hop{0%,100%{margin-top:0}50%{margin-top:-5px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,184,166,.55)}70%{box-shadow:0 0 0 14px rgba(20,184,166,0)}100%{box-shadow:0 0 0 0 rgba(20,184,166,0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.cloud{animation:drift 9s ease-in-out infinite alternate}
+.road{animation:dash 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media (max-width:900px){
+.hero-in{grid-template-columns:1fr}.hero .scene{order:-1;max-width:460px;margin:0 auto}
+.cont{grid-template-columns:1fr}
+.mlayout{grid-template-columns:1fr}
+aside{position:static;max-height:none;display:block}
+aside .nl{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.nt{width:auto;white-space:nowrap;flex:none}
+.simple{padding-left:20px}
+}
+@media (max-width:600px){
+.brand span{display:none}.gp{display:none}
+.stats{grid-template-columns:1fr}
+.mh{flex-direction:column;align-items:flex-start;gap:8px}
+.th h3{font-size:18px}
+.hero p.lead{font-size:16px}
+header.top{padding:10px 12px;gap:8px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/" aria-label="Home"><div class="logo">🔗</div><span>SCA&nbsp;Role&nbsp;Guide</span></a>
+  <div class="search">
+    <span class="mag">🔍</span>
+    <input id="q" type="search" placeholder="Search any topic, e.g. skills, KPIs, hiring…" autocomplete="off" aria-label="Search topics">
+    <kbd>/</kbd>
+    <div class="results" id="res"></div>
+  </div>
+  <span class="gp" id="gp">0% done</span>
+  <button class="ib" id="theme" title="Switch dark / light mode" aria-label="Toggle dark or light mode">🌙</button>
+</header>
+<div id="app"></div>
+<footer>Topics marked <b>📄 From your document</b> keep the meaning of your original notes. Topics marked <b>✨ Added explanation</b> were written to help you learn and are not from your document.<br><button id="reset">Reset my progress</button></footer>
+<div class="toast" id="toast"></div>
+<script>
+const MODS=[];
+const M=(id,i,t,b,topics)=>MODS.push({id,i,t,b,topics});
+
+M("role","🧑‍💼","Role of a Supply Chain Associate","Start here: what the job is, what you do every day and which skills matter.",[
+{id:"what-is-role",n:"What is a Supply Chain Associate?",
+s:"A Supply Chain Associate helps a company move goods from suppliers to customers smoothly and at low cost.",
+d:"They support **logistics**, **inventory**, **transportation** and **delivery** operations so that products reach the right place at the right time. Their main job is to make sure materials and goods are available in the right quantity and reach customers without delay. They work with warehouses, transport teams, suppliers and customers, and if a problem appears, such as a delayed delivery, stock shortage or transport issue, they help find a solution quickly.",
+e:"A shipment of mobile phones is running late. The associate checks the tracking, calls the transport team, informs the warehouse and updates the customer with a new delivery date.",
+df:["Helps a company manage the movement of goods from suppliers to customers in a smooth and cost-effective way.","Supports logistics, inventory, transportation and delivery operations.","Makes sure products reach the right place at the right time."],
+w:[["🌱","Suppliers","Provide materials and goods."],["🏬","Warehouse","Stores and prepares the goods."],["🚚","Transport","Moves goods on the road, sea or air."],["😊","Customer","Receives the product on time."],["🧑‍💼","Associate","Coordinates and solves problems at every step."]],
+k:["Right place, right time, right quantity.","The associate links suppliers, warehouses, transport and customers.","Problems like delays are solved quickly."],kw:"logistics inventory transportation delivery suppliers customers"},
+
+{id:"daily-resp",n:"Simple Responsibilities for an Interview",
+s:"Ten easy points you can say in an interview to describe what a Supply Chain Associate does.",
+d:"These responsibilities cover the whole job in simple words: managing goods, **monitoring inventory**, coordinating with teams, **tracking shipments**, supporting warehouses, reducing costs, following rules, analysing data, communicating and learning new trends. Tap each point below to read it.",
+e:"Interviewer: What do you do all day? You: I track shipments, update stock records, coordinate with the warehouse and transport teams, and prepare reports on delays.",
+df:["Manage movement of goods and materials; monitor inventory and maintain records.","Coordinate with suppliers, transport teams and warehouses; track shipments and solve delivery issues.","Reduce costs, follow safety rules and regulations, analyse data, communicate and stay updated."],
+it:[["Move goods","Help manage the movement of goods and materials."],["Inventory","Monitor inventory and maintain records."],["Coordinate","Work with suppliers, transport teams and warehouses."],["Track shipments","Track shipments and solve delivery issues."],["Support logistics","Support smooth logistics and warehouse operations."],["Reduce costs","Identify ways to reduce costs and improve efficiency."],["Follow rules","Follow company rules, safety procedures and government regulations."],["Analyse data","Analyse supply chain data and prepare reports."],["Communicate","Talk with different departments for better coordination."],["Stay updated","Learn new trends and technologies in supply chain management."]],
+w:[["📦","Handle goods","Manage movement of goods and stock."],["🛰️","Track","Follow shipments and records."],["🛠️","Solve","Fix delivery issues quickly."],["📊","Analyse","Study data and prepare reports."],["💡","Improve","Cut costs and raise efficiency."]],
+k:["Ten responsibilities: movement, inventory, coordination, tracking, support, cost, rules, data, communication, learning.","Use short, simple sentences in an interview."],kw:"responsibilities interview track shipments records reports"},
+
+{id:"skills",n:"Skills You Can Mention",
+s:"Six skills that show an interviewer you are ready for a supply chain job.",
+d:"Employers look for a mix of people skills and basic technical skills. **Communication** and **teamwork** help you work with many departments, **problem-solving** and **time management** keep deliveries on schedule, **MS Office and ERP** knowledge helps with records and reports, and **coordination and planning** keep everything organised.",
+e:"A truck breaks down. Problem-solving finds another vehicle, communication informs the customer, and time management protects the delivery date.",
+df:["Communication, problem-solving, teamwork, time management.","Basic MS Office and ERP knowledge.","Coordination and planning abilities."],
+it:[["Communication","Share clear updates with suppliers, teams and customers."],["Problem-solving","Find fast solutions to delays and shortages."],["Teamwork","Work well with warehouse, transport and other teams."],["Time management","Complete tasks on time so deliveries are not delayed."],["MS Office & ERP","Use Excel, reports and ERP software to record and track data."],["Coordination & planning","Organise people, stock and shipments in advance."]],
+w:[["🗣️","Communicate","Keep everyone informed."],["🧩","Solve","Handle problems calmly."],["⏱️","Manage time","Meet deadlines."],["💻","Use tools","MS Office and ERP."],["🗓️","Plan","Organise work ahead."]],
+k:["Soft skills + basic software skills.","Give a short example for each skill in the interview."],kw:"skills communication teamwork erp ms office planning"}
+]);
+
+M("resp","✅","Core Responsibilities","Five important responsibilities explained in simple words.",[
+{id:"hiring",n:"Assisting in Hiring",
+s:"Helping the HR or management team select the right people.",
+d:"A Supply Chain Associate may help during **recruitment** by checking resumes, arranging interviews or helping evaluate candidates. Good hiring gives the warehouse and logistics teams reliable staff.",
+e:"The warehouse needs two forklift operators. The associate shortlists resumes and schedules the interviews for the manager.",
+df:["Check resumes, arrange interviews or help evaluate candidates."],
+w:[["📄","Check resumes","Shortlist suitable candidates."],["📅","Arrange interviews","Fix dates and times."],["📝","Evaluate","Help assess the candidates."]],
+k:["Supports HR and management.","Resumes, interviews, evaluation."],kw:"hiring recruitment resumes interviews"},
+{id:"cost",n:"Cost Minimization",
+s:"Helping the company save money without hurting service.",
+d:"They find **better transportation methods**, reduce **wastage** and improve **operational efficiency**, so the company spends less to deliver the same goods.",
+e:"Instead of sending two half-empty trucks, the associate combines the loads into one full truck and saves fuel.",
+df:["Find better transportation methods, reduce wastage and improve efficiency."],
+w:[["🔍","Spot waste","Find where money is lost."],["🚛","Better transport","Choose cheaper routes or modes."],["♻️","Reduce wastage","Avoid damage and excess stock."],["📈","Efficiency","Do the same work faster."]],
+k:["Lower cost, same service.","Transport, wastage, efficiency."],kw:"cost saving wastage transportation efficiency"},
+{id:"risks",n:"Managing Risks",
+s:"Spotting problems early and acting before they hurt the business.",
+d:"They identify possible problems such as **delivery delays**, **damaged goods** or **stock shortages** and take steps to avoid them, for example by keeping safety stock or arranging a backup transporter.",
+e:"Heavy rain is forecast on a highway route. The associate switches the shipment to another route before it gets stuck.",
+df:["Identify delivery delays, damaged goods or stock shortages and take steps to avoid them."],
+w:[["⚠️","Identify risk","Delays, damage, shortage."],["📊","Assess","Judge how serious it is."],["🛡️","Prevent","Backup plan or safety stock."],["👀","Monitor","Keep watching the situation."]],
+k:["Prevention is better than fixing.","Delays, damage, shortages."],kw:"risk delay damage shortage"},
+{id:"guidelines",n:"Following Guidelines",
+s:"Making sure all work follows company policy, safety rules and the law.",
+d:"They ensure operations follow **company policies**, **safety rules** and **government regulations**, which protects people, goods and the company's reputation.",
+e:"Before loading a truck, the associate checks that the load limit and required documents meet the rules.",
+df:["Follow company policies, safety rules and government regulations."],
+w:[["📘","Know the rules","Policies and laws."],["🦺","Apply safety","Protect workers and goods."],["🧾","Keep documents","Records are ready."],["✅","Check","Confirm everything complies."]],
+k:["Policy + safety + law.","Compliance protects everyone."],kw:"guidelines safety regulations policy compliance"},
+{id:"trends",n:"Dealing with New Trends",
+s:"Learning new technology and methods to work better.",
+d:"They learn about **new technologies** and modern supply chain methods, such as tracking software and automation, to improve work processes and company performance.",
+e:"The team starts using barcode scanners and the associate learns the new system so stock counts become faster.",
+df:["Learn new technologies and modern methods to improve processes and performance."],
+w:[["📰","Learn","Read about new methods."],["🧪","Try","Test a new tool."],["🤖","Adopt","Use it in daily work."],["🚀","Improve","Better performance."]],
+k:["Keep learning.","New tools improve performance."],kw:"trends technology learning automation"}
+]);
+
+M("duties","📋","Main Duties","Twelve main duties, grouped into four easy areas.",[
+{id:"plan-analyse",n:"Planning and Analysis",
+s:"Planning ways to move goods and studying data and KPIs to find problems.",
+d:"This group covers **strategy**, **shipping data** and **KPIs**. The associate helps plan better transportation, storage and delivery, checks reports for delays, and monitors KPIs such as delivery time, inventory accuracy and transport efficiency.",
+e:"Delivery reports show that Tuesday shipments are always late. The associate flags it and the team changes the pickup time.",
+df:["Developing supply chain strategy; analysing shipping and delivery data; reviewing KPIs."],
+it:[["Supply chain strategy","Help plan better ways to manage transportation, storage and delivery."],["Shipping & delivery data","Check reports to identify delays or operational problems."],["Reviewing KPIs","Monitor delivery time, inventory accuracy and transportation efficiency."]],
+w:[["🗺️","Plan","Build the strategy."],["📑","Collect data","Shipping and delivery reports."],["🔎","Analyse","Find delays."],["🎯","Review KPIs","Measure performance."]],
+k:["Plan, analyse, measure.","KPIs: delivery time, accuracy, efficiency."],kw:"strategy data kpi analysis"},
+{id:"operations",n:"Operations and Records",
+s:"Keeping logistics running and records accurate.",
+d:"The associate **monitors logistics operations** so transport and warehouse work continues without interruption, **maintains records and inventory** with accurate stock and shipment details, and **instructs and coordinates staff** in daily tasks.",
+e:"At closing time the associate updates stock counts and shipment status so the next shift starts with correct data.",
+df:["Monitoring logistics operations; maintaining records and inventory; instructing and coordinating staff."],
+it:[["Monitoring logistics","Ensure transport and warehouse activities run without interruption."],["Records & inventory","Update stock details, shipment records and inventory reports accurately."],["Coordinating staff","Support team members and coordinate daily operational tasks."]],
+w:[["👁️","Monitor","Watch daily operations."],["🗂️","Record","Update stock and shipments."],["👷","Coordinate","Guide the team."],["✅","Confirm","Everything is accurate."]],
+k:["Smooth operations need accurate records.","Coordinate people daily."],kw:"operations records inventory staff monitoring"},
+{id:"solve-cost",n:"Solving Problems and Saving Cost",
+s:"Fixing issues quickly and finding cheaper ways to work.",
+d:"They find **cost-effective solutions**, solve **operational problems** such as late deliveries, damaged products or transport breakdowns, and **negotiate with vendors and suppliers** to keep good relationships and get better pricing or service.",
+e:"A supplier's price rises. The associate negotiates a discount for a bigger order and keeps the relationship strong.",
+df:["Finding cost-effective solutions; solving operational problems; negotiating with vendors and suppliers."],
+it:[["Cost-effective solutions","Look for affordable and efficient ways to improve operations."],["Operational problems","Handle late deliveries, damaged products or breakdowns."],["Negotiating with vendors","Talk with suppliers for good relationships and better pricing or services."]],
+w:[["🚨","Problem","Late or damaged goods."],["🔧","Fix","Act quickly."],["💰","Save","Find cheaper options."],["🤝","Negotiate","Better price and service."]],
+k:["Solve fast, spend wisely.","Good supplier relations give better prices."],kw:"problems cost negotiation vendors suppliers"},
+{id:"collab-comply",n:"Collaboration, Safety and Rules",
+s:"Working with other departments while keeping everyone safe and legal.",
+d:"The associate works with **sales, warehouse, finance and procurement** teams, **ensures safety** when workers handle goods, trucks, forklifts and warehouse equipment, and makes sure all activities **follow legal and company standards**.",
+e:"Sales promises a fast delivery. The associate checks with the warehouse and finance, then confirms a date that is safe and realistic.",
+df:["Working with other departments; ensuring safety; following rules and regulations."],
+it:[["Other departments","Coordinate with sales, warehouse, finance and procurement."],["Ensuring safety","Make sure workers follow safety procedures with goods, trucks, forklifts and equipment."],["Rules & regulations","Follow legal and company standards in logistics and transport."]],
+w:[["🏢","Departments","Sales, warehouse, finance, procurement."],["🦺","Safety","Trucks, forklifts, equipment."],["⚖️","Rules","Legal and company standards."],["🏁","Delivered","Safe, legal, on time."]],
+k:["Teamwork across departments.","Safety and rules always come first."],kw:"departments safety rules regulations collaboration"}
+]);
+
+M("interview","🎤","Interview Ready","Ready-made answers you can say with confidence.",[
+{id:"interview-answer",n:"Simple Interview Answer",
+s:"A short, clear answer to the question: What does a Supply Chain Associate do?",
+d:"Say it in four parts: **what** the role is, **what** you do, **how** it helps the company, and **your skills**. Keep a calm tone and speak in simple sentences. Example: “A Supply Chain Associate supports the smooth flow of goods from suppliers to customers. The role includes inventory management, shipment tracking, coordinating with logistics teams, maintaining records, solving delivery issues and completing operations efficiently and on time. They also help reduce costs, follow safety standards and support business growth.”",
+e:"Interviewer: Tell me about this role. You: use the answer above, then add one real example, such as solving a delayed delivery.",x:1,
+df:["A Supply Chain Associate supports the smooth flow of goods from suppliers to customers.","Includes inventory management, shipment tracking, coordination, records and solving delivery issues.","Helps reduce costs, follows safety standards and supports business growth."],
+w:[["1️⃣","Define the role","Smooth flow of goods."],["2️⃣","List duties","Inventory, tracking, coordination."],["3️⃣","Show impact","Lower cost, on-time delivery."],["4️⃣","Add skills","Communication, problem-solving."]],
+k:["Define, duties, impact, skills.","Add one real example.","Keep it short and confident."],kw:"interview answer role explanation"},
+{id:"quick-revision",n:"Quick Revision",
+s:"One-minute summary of the whole role.",
+d:"Remember the chain: **goods move** from suppliers to customers, the associate **monitors**, **coordinates**, **solves** problems, **cuts costs**, **follows rules** and keeps **learning**. In an interview, link your answer to **on-time delivery** and **business growth**.",
+e:"Imagine a short answer: I help goods reach customers on time by tracking shipments, keeping accurate records and solving problems fast.",
+w:[["📦","Move goods","Supplier to customer."],["👀","Monitor","Stock and shipments."],["🤝","Coordinate","Teams and vendors."],["🛠️","Solve","Delays and damage."],["💡","Improve","Cost and efficiency."]],
+k:["Move, monitor, coordinate, solve, improve.","On time, safe, low cost.","Say it simply."],kw:"revision summary quick"}
+]);
+
+/* ================= ENGINE ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<mark class="kw">$1</mark>');
+const KEY="sca_role_progress_v1";
+let S={done:{},recent:[],last:null,theme:null};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==="object")S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const MOD={},TOP={},ALL=[];
+MODS.forEach((m,mi)=>{MOD[m.id]=m;m.idx=mi;m.topics.forEach((t,ti)=>{t.m=m;t.ti=ti;TOP[t.id]=t;ALL.push(t);
+  t._h=(t.n+" "+t.s+" "+t.d+" "+(t.kw||"")+" "+m.t+" "+(t.it||[]).map(i=>i[0]+" "+i[1]).join(" ")).toLowerCase()})});
+
+const app=$("#app");
+const timers=new Map();
+const stopAll=()=>{timers.forEach(v=>clearInterval(v));timers.clear()};
+const doneCount=m=>m.topics.filter(t=>S.done[t.id]).length;
+const totalDone=()=>ALL.filter(t=>S.done[t.id]).length;
+const pct=()=>Math.round(totalDone()/ALL.length*100);
+const view=id=>{S.last=id;S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,8);save()};
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2600)}
+function updGP(){$("#gp").textContent=pct()+"% done"}
+
+/* theme */
+function setTheme(t){S.theme=t;document.documentElement.setAttribute("data-theme",t);$("#theme").textContent=t==="dark"?"☀️":"🌙";save()}
+setTheme(S.theme||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("#theme").onclick=()=>setTheme(S.theme==="dark"?"light":"dark");
+
+/* ================= SVG VISUALS ================= */
+const HERO=`<svg viewBox="0 0 520 300" role="img" aria-label="A delivery truck driving past a warehouse">
+<g class="cloud" fill="#fff" opacity=".13"><ellipse cx="110" cy="48" rx="46" ry="14"/><ellipse cx="140" cy="40" rx="30" ry="12"/></g>
+<g class="cloud" fill="#fff" opacity=".1" style="animation-duration:12s"><ellipse cx="400" cy="70" rx="50" ry="14"/><ellipse cx="425" cy="60" rx="30" ry="12"/></g>
+<text font-size="26" y="40"><animateMotion dur="14s" repeatCount="indefinite" path="M-30,40 L560,20"/>✈️</text>
+<polygon points="30,130 140,95 250,130" fill="#0e2a4f"/>
+<rect x="40" y="130" width="200" height="100" fill="#1d4f8c"/>
+<rect x="40" y="130" width="200" height="12" fill="#14b8a6"/>
+<text x="140" y="124" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="sans-serif" letter-spacing="2" transform="translate(0,-14)">WAREHOUSE</text>
+<g fill="#0b1f3a"><rect x="58" y="168" width="44" height="62" rx="3"/><rect x="118" y="168" width="44" height="62" rx="3"/><rect x="178" y="168" width="44" height="62" rx="3"/></g>
+<g stroke="#2f6cb5" stroke-width="3"><line x1="58" y1="182" x2="102" y2="182"/><line x1="58" y1="196" x2="102" y2="196"/><line x1="118" y1="182" x2="162" y2="182"/><line x1="118" y1="196" x2="162" y2="196"/><line x1="178" y1="182" x2="222" y2="182"/><line x1="178" y1="196" x2="222" y2="196"/></g>
+<g><rect x="300" y="190" width="56" height="40" fill="#f59e0b"/><rect x="360" y="190" width="56" height="40" fill="#38bdf8"/><rect x="330" y="150" width="56" height="40" fill="#14b8a6"/><rect x="420" y="200" width="50" height="30" fill="#ef4444"/>
+<g stroke="rgba(0,0,0,.25)" stroke-width="2"><path d="M300 200h56M300 210h56M300 220h56M360 200h56M360 210h56M360 220h56M330 160h56M330 170h56M330 180h56"/></g></g>
+<rect x="0" y="230" width="520" height="70" fill="#0a1a33"/>
+<line class="road" x1="0" y1="268" x2="520" y2="268" stroke="#5eead4" stroke-width="3" stroke-dasharray="18 22" opacity=".8"/>
+<g><animateTransform attributeName="transform" type="translate" from="-160 0" to="560 0" dur="9s" repeatCount="indefinite"/>
+<rect x="0" y="212" width="92" height="44" rx="5" fill="#14b8a6"/><text x="46" y="239" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="sans-serif">📦 FAST</text>
+<path d="M96 226h22l12 14v16H96z" fill="#e6f1ff"/><path d="M102 230h14l8 9h-22z" fill="#38bdf8"/>
+<g fill="#0b1f3a" stroke="#fff" stroke-width="2"><circle cx="20" cy="258" r="10"/><circle cx="64" cy="258" r="10"/><circle cx="112" cy="258" r="10"/></g></g>
+</svg>`;
+
+const WZ={
+rec:{n:"Receiving Dock",e:"🚛",t:"Trucks arrive here. Workers unload, count the goods and check them for damage, then scan them into the system.",g:"wh-flow"},
+sto:{n:"Storage Racks",e:"🗄️",t:"Goods wait here in planned locations (aisle, rack, level). Fast-moving items are kept closer to the dispatch area.",g:"wh-storage"},
+pic:{n:"Picking Zone",e:"🛒",t:"Workers collect the exact items and quantities needed for customer orders using a pick list and scanner.",g:"picking"},
+kit:{n:"Kitting Area",e:"🎁",t:"Different items are combined into one ready-to-sell kit, such as a gift set, and checked before sealing.",g:"kitting"},
+pac:{n:"Packing Station",e:"📦",t:"Items are checked, protected with fillers, placed in the right-sized box and sealed.",g:"packing"},
+lab:{n:"Labeling Station",e:"🏷️",t:"Shipping labels with addresses and barcodes are printed and attached so the parcel can be tracked.",g:"labeling"},
+cnt:{n:"Inventory Counting",e:"🔢",t:"Staff count stock on shelves and compare it with the system to keep records accurate.",g:"count-why"},
+dis:{n:"Dispatch Dock",e:"🚚",t:"Packed and labelled orders are loaded onto outgoing trucks and handed to the carrier.",g:"wh-flow"}};
+const zone=(k,x,y,w,h,cls,extra="")=>`<g class="zone" data-z="${k}"><rect class="zr ${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/>${extra}<text class="em" x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle">${WZ[k].e}</text><text x="${x+w/2}" y="${y+h/2+20}" text-anchor="middle">${WZ[k].n}</text></g>`;
+function whSVG(){
+ const racks=[...Array(5)].map((_,i)=>`<rect x="${150+i*44}" y="50" width="26" height="42" rx="3" fill="rgba(100,130,180,.35)"/>`).join("");
+ return `<style>.z1{fill:rgba(20,184,166,.18);stroke:#14b8a6}.z2{fill:rgba(59,130,246,.16);stroke:#3b82f6}.z3{fill:rgba(245,158,11,.18);stroke:#f59e0b}.z4{fill:rgba(168,85,247,.16);stroke:#a855f7}.z5{fill:rgba(239,68,68,.15);stroke:#ef4444}</style>
+<svg viewBox="0 0 640 292" role="img" aria-label="Warehouse floor plan with clickable zones"><rect x="2" y="2" width="636" height="286" rx="18" fill="none" stroke="var(--line)" stroke-width="3"/>
+<path id="wp" d="M68,150 L250,120 L440,74 L570,74 L570,154 L500,222 L500,222" fill="none" stroke="#14b8a6" stroke-width="3" stroke-dasharray="7 7" opacity=".6"/>
+${zone("rec",12,38,112,208,"z1")}
+${zone("sto",136,38,232,150,"z2",racks)}
+${zone("pic",380,38,120,72,"z3")}${zone("kit",380,118,120,70,"z4")}
+${zone("pac",512,38,116,72,"z1")}${zone("lab",512,118,116,70,"z2")}
+${zone("cnt",136,198,232,48,"z5")}${zone("dis",380,198,248,48,"z3")}
+<text x="14" y="26" font-size="12" font-weight="700" fill="var(--muted)" font-family="sans-serif">⬇ GOODS IN</text><text x="626" y="272" text-anchor="end" font-size="12" font-weight="700" fill="var(--muted)" font-family="sans-serif">GOODS OUT ⬆</text>
+<text x="30" y="276" font-size="22">🚛</text><text x="440" y="276" font-size="22">🚚</text>
+<g><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#f59e0b" stroke="#fff" stroke-width="2"/><animateMotion dur="9s" repeatCount="indefinite" rotate="0"><mpath href="#wp"/></animateMotion></g>
+</svg>`}
+function cdSVG(){
+ const truck=(x,y,flip,col,label)=>`<g transform="translate(${x},${y})${flip?` translate(86,0) scale(-1,1)`:""}"><rect x="0" y="0" width="58" height="34" rx="4" fill="${col}"/><path d="M60 8h16l10 12v14H60z" fill="#e8f1ff" stroke="#1e3a64" stroke-width="1.5"/><path d="M65 12h9l6 8H65z" fill="#7dd3fc"/><circle cx="14" cy="36" r="7" fill="#0b1f3a" stroke="#fff" stroke-width="2"/><circle cx="46" cy="36" r="7" fill="#0b1f3a" stroke="#fff" stroke-width="2"/><circle cx="76" cy="36" r="7" fill="#0b1f3a" stroke="#fff" stroke-width="2"/></g><text x="${x+(flip?43:29)}" y="${y+22}" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="sans-serif">${label}</text>`;
+ const ys=[44,112,180],yo=[44,112,180];
+ const paths=[["M118,61 L215,61 L320,130 L430,129 L530,129","#f59e0b",0],["M118,61 L215,61 L320,130 L430,197 L530,197","#a855f7",1.5],["M118,129 L215,129 L320,130 L430,61 L530,61","#38bdf8",3],["M118,197 L215,197 L320,130 L430,129 L530,129","#ef4444",4.5],["M118,197 L215,197 L320,130 L430,61 L530,61","#22c55e",6],["M118,129 L215,129 L320,130 L430,197 L530,197","#f59e0b",7.5]];
+ return `<svg viewBox="0 0 660 270" role="img" aria-label="Cross docking animation: boxes move from incoming trucks, through sorting, to outgoing trucks">
+<rect x="130" y="20" width="400" height="220" rx="14" fill="var(--soft2)" stroke="var(--line)" stroke-width="3"/>
+<rect x="130" y="20" width="110" height="220" fill="rgba(20,184,166,.12)"/><rect x="240" y="20" width="180" height="220" fill="rgba(59,130,246,.1)"/><rect x="420" y="20" width="110" height="220" fill="rgba(245,158,11,.12)"/>
+<g font-size="13" font-weight="800" font-family="sans-serif" fill="var(--ink)" text-anchor="middle"><text x="185" y="42">📥 Receiving</text><text x="330" y="42">🔀 Sorting</text><text x="475" y="42">📤 Staging</text></g>
+${[0,1,2].map(i=>`<text x="12" y="${ys[i]-4}" font-size="11" font-weight="700" fill="var(--muted)" font-family="sans-serif">Supplier ${"ABC"[i]}</text>`).join("")}
+${[0,1,2].map(i=>`<text x="548" y="${yo[i]-4}" font-size="11" font-weight="700" fill="var(--muted)" font-family="sans-serif">Store ${i+1}</text>`).join("")}
+${truck(20,ys[0],1,"#2f6cb5","A")}${truck(20,ys[1],1,"#2f6cb5","B")}${truck(20,ys[2],1,"#2f6cb5","C")}
+${truck(548,yo[0],0,"#0d9488","S1")}${truck(548,yo[1],0,"#0d9488","S2")}${truck(548,yo[2],0,"#0d9488","S3")}
+<g stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6" fill="none"><path d="M118,61 L215,61 L320,130 L430,61 L530,61"/><path d="M118,129 L215,129 L320,130 L430,129 L530,129"/><path d="M118,197 L215,197 L320,130 L430,197 L530,197"/></g>
+${paths.map(p=>`<g><rect x="-8" y="-8" width="16" height="16" rx="3" fill="${p[1]}" stroke="#fff" stroke-width="2"/><animateMotion dur="7s" begin="${p[2]}s" repeatCount="indefinite" path="${p[0]}"/></g>`).join("")}
+</svg>`}
+function routeSVG(){
+ const pts=[[50,"🏭","Exporter"],[145,"🚚","Truck"],[240,"⚓","Export port"],[460,"⚓","Import port"],[555,"🚛","Truck"],[650,"🏬","Importer"]];
+ return `<svg viewBox="0 0 700 190" role="img" aria-label="Goods travelling from exporter to importer">
+<rect x="240" y="95" width="220" height="60" fill="rgba(59,130,246,.18)"/>
+<path d="M240,110 q14,-9 27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0" fill="none" stroke="#3b82f6" stroke-width="3" opacity=".6"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M240,110 q14,-9 27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0;M240,110 q14,9 27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0;M240,110 q14,-9 27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0 t27,0"/></path>
+<path id="rp" d="M50,70 L240,70 L460,70 L650,70" fill="none" stroke="#14b8a6" stroke-width="4" stroke-dasharray="9 8" opacity=".7"/>
+${pts.map(p=>`<text x="${p[0]}" y="78" font-size="34" text-anchor="middle">${p[1]}</text><text x="${p[0]}" y="125" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)" font-family="sans-serif">${p[2]}</text>`).join("")}
+<text x="350" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="var(--muted)" font-family="sans-serif">🌊 International sea freight</text>
+<text x="340" y="52" font-size="30">🚢<animate attributeName="y" values="52;46;52" dur="2.4s" repeatCount="indefinite"/></text>
+<g><text font-size="22" y="-6" x="-11">📦</text><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#rp"/></animateMotion></g>
+<text x="50" y="175" font-size="12" fill="var(--muted)" font-family="sans-serif">Documents · Customs · Transport · Delivery</text>
+</svg>`}
+
+/* ================= FLOW ================= */
+function flowHTML(t){
+ const n=t.w.length;
+ return `<div class="flow" data-t="${t.id}" data-i="0"><div class="track"><div class="tin" style="min-width:${n*94}px"><span class="pkg" style="left:${50/n}%">📦</span><div class="line" style="left:${50/n}%;right:${50/n}%"><i></i></div><div class="nodes">${t.w.map((s,i)=>`<button class="node${i?"":" on"}" data-i="${i}" aria-label="Step ${i+1}: ${esc(s[1])}"><span class="ic">${s[0]}</span><small>${esc(s[1])}</small></button>`).join("")}</div></div></div><div class="fpanel re">${panel(t,0)}</div><div class="fctl"><button class="fb" data-act="prev">◀ Back</button><button class="fb pri" data-act="play">▶ Play animation</button><button class="fb" data-act="next">Next ▶</button></div></div>`}
+const panel=(t,i)=>`<div><span class="no">Step ${i+1} of ${t.w.length}</span><h5>${t.w[i][0]} ${esc(t.w[i][1])}</h5><p>${esc(t.w[i][2])}</p></div>`;
+function setStep(f,i){
+ const t=TOP[f.dataset.t],n=t.w.length;i=Math.max(0,Math.min(n-1,i));f.dataset.i=i;
+ $$(".node",f).forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("past",j<i)});
+ $(".line i",f).style.width=(n>1?i/(n-1)*100:0)+"%";
+ $(".pkg",f).style.left=((i+.5)/n*100)+"%";
+ const p=$(".fpanel",f);p.innerHTML=panel(t,i);p.classList.remove("re");void p.offsetWidth;p.classList.add("re");
+ const tr=$(".track",f),nd=$$(".node",f)[i];tr.scrollTo({left:nd.offsetLeft-tr.clientWidth/2+nd.offsetWidth/2,behavior:"smooth"});
+}
+function playFlow(f,btn){
+ if(timers.has(f)){clearInterval(timers.get(f));timers.delete(f);btn.textContent="▶ Play animation";return}
+ const n=TOP[f.dataset.t].w.length;btn.textContent="⏸ Pause";
+ if(+f.dataset.i>=n-1)setStep(f,0);
+ timers.set(f,setInterval(()=>{const i=+f.dataset.i;if(i>=n-1){clearInterval(timers.get(f));timers.delete(f);btn.textContent="↻ Replay";return}setStep(f,i+1)},2000));
+}
+
+/* ================= TOPIC CARD ================= */
+function bodyHTML(t){
+ let h="";
+ if(t.df)h+=`<div class="docbox"><b>📄 From your document</b><ul>${t.df.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></div>`;
+ h+=`<div class="blk"><h4><i>📖</i>Detailed Explanation</h4><p>${fmt(t.d)}</p></div>`;
+ if(t.it)h+=`<div class="blk"><h4><i>👆</i>Tap to explore each part</h4><div class="chips" data-t="${t.id}">${t.it.map((x,i)=>`<button class="chip" data-i="${i}">${esc(x[0])}</button>`).join("")}</div><div class="chipd" data-t="${t.id}"><span style="color:var(--muted)">Select an item above to read about it.</span></div></div>`;
+ h+=`<div class="blk"><h4><i>🏭</i>Real-Life Example</h4><div class="ex"><span class="lab">${t.x?"📄 Example from your document":"✨ Illustrative example (added to help you learn)"}</span><p>${fmt(t.e)}</p></div></div>`;
+ let vis="";
+ if(t.v==="warehouse")vis=`<div class="vis">${whSVG()}<div class="vcap">👆 Click any zone to see what happens there</div><div class="zinfo" data-zi>Click a zone on the map.</div></div>`;
+ if(t.v==="crossdock")vis=`<div class="vis">${cdSVG()}<div class="vcap">Watch the coloured boxes move from incoming trucks, through sorting, to the right outgoing truck.</div></div>`;
+ if(t.v==="route")vis=`<div class="vis">${routeSVG()}</div>`;
+ h+=`<div class="blk"><h4><i>⚙️</i>How It Works · Visual Learning</h4>${vis}${flowHTML(t)}</div>`;
+ h+=`<div class="blk"><h4><i>⭐</i>Key Takeaways</h4><ul class="k">${t.k.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></div>`;
+ const nx=nextTopic(t);
+ h+=`<div class="foot"><button class="dn ${S.done[t.id]?"ok":""}" data-done="${t.id}">${S.done[t.id]?"✓ Understood (tap to undo)":"✓ Mark as understood"}</button>${nx?`<button class="nx" data-next="${nx.id}">Next: ${esc(nx.n)} →</button>`:""}</div>`;
+ return h}
+function nextTopic(t){const m=t.m;if(t.ti<m.topics.length-1)return m.topics[t.ti+1];return null}
+function cardHTML(t,i){
+ return `<article class="topic reveal${S.done[t.id]?" ok":""}" id="t-${t.id}" data-id="${t.id}"><div class="th" data-toggle="${t.id}" role="button" tabindex="0" aria-expanded="false"><div class="num">${String(i+1).padStart(2,"0")}</div><div style="flex:1"><h3>${esc(t.n)}</h3><span class="badge ${t.df?"doc":"add"}">${t.df?"📄 From your document":"✨ Added explanation"}</span></div><span class="chev">⌄</span></div><p class="simple"><b>Simple definition</b>${fmt(t.s)}</p><div class="body"></div></article>`}
+function openCard(id,open=true){
+ const el=$("#t-"+id);if(!el)return;
+ const isOpen=el.classList.contains("open");
+ if(open&&!isOpen){const b=$(".body",el);if(!b.innerHTML)b.innerHTML=bodyHTML(TOP[id]);el.classList.add("open");$(".th",el).setAttribute("aria-expanded","true");view(id)}
+ else if(!open&&isOpen){el.classList.remove("open");$(".th",el).setAttribute("aria-expanded","false");$$(".flow",el).forEach(f=>{if(timers.has(f)){clearInterval(timers.get(f));timers.delete(f)}})}
+}
+function markNav(id){$$(".nt").forEach(b=>b.classList.toggle("act",b.dataset.nt===id))}
+function goTopic(id,scroll=true){
+ openCard(id,true);markNav(id);
+ try{history.replaceState(null,"","#/m/"+TOP[id].m.id+"/"+id)}catch(e){}
+ if(scroll){const el=$("#t-"+id);setTimeout(()=>el&&el.scrollIntoView({behavior:"smooth",block:"start"}),60)}
+}
+function refreshModuleUI(){
+ const mid=app.dataset.mod;if(!mid)return;const m=MOD[mid];
+ m.topics.forEach(t=>{const ok=!!S.done[t.id];const nt=$(`.nt[data-nt="${t.id}"]`);if(nt){nt.classList.toggle("ok",ok);$(".nck",nt).textContent=ok?"✓":""}
+  const c=$("#t-"+t.id);if(c){c.classList.toggle("ok",ok);const b=$("[data-done]",c);if(b){b.classList.toggle("ok",ok);b.textContent=ok?"✓ Understood (tap to undo)":"✓ Mark as understood"}}});
+ const d=doneCount(m);$("#mbar").style.width=(d/m.topics.length*100)+"%";$("#mlab").textContent=`${d} of ${m.topics.length} topics understood`;
+}
+
+/* ================= PAGES ================= */
+function home(){
+ app.dataset.mod="";
+ const total=ALL.length,done=totalDone(),p=pct(),C=2*Math.PI*26;
+ const last=S.last&&TOP[S.last];
+ let cont=last&&!S.done[last.id]?last:(ALL.find(t=>!S.done[t.id])||last||ALL[0]);
+ const started=!!S.last||done>0;
+ const rec=S.recent.filter(id=>TOP[id]).slice(0,5);
+ app.innerHTML=`
+<section class="hero"><div class="wrap"><div class="hero-in">
+ <div><span class="eyebrow">📚 Role Explanation · Interactive Guide</span>
+ <h1>Become an interview-ready <span>Supply Chain Associate</span>.</h1>
+ <p class="lead">Simple explanations, examples and animated flows for ${MODS.length} modules and ${total} topics. No exams, just understanding.</p>
+ <div class="acts"><a class="btn pri" href="#/m/${cont.m.id}/${cont.id}">▶ ${started?"Continue learning":"Start learning"}</a><a class="btn ghost" href="#modules">Browse modules</a></div></div>
+ <div class="scene">${HERO}</div></div>
+ <div class="stats">
+  <div class="stat"><svg class="ring" viewBox="0 0 62 62"><circle class="bg" cx="31" cy="31" r="26"/><circle class="fg" cx="31" cy="31" r="26" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-p/100)}"/><text x="31" y="31">${p}%</text></svg><div><div class="sn">${done}/${total}</div><small>topics understood</small></div></div>
+  <div class="stat"><div style="font-size:30px">📘</div><div><div class="sn">${MODS.length}</div><small>learning modules</small></div></div>
+  <div class="stat"><div style="font-size:30px">🎬</div><div><div class="sn">${total}</div><small>animated step-by-step flows</small></div></div>
+ </div></div></section>
+<div class="wrap">
+ <section class="sec reveal"><div class="cont">
+  <div class="cbox"><h3>▶ CONTINUE LEARNING</h3><div class="ccard" data-go="m/${cont.m.id}/${cont.id}"><span class="big">${cont.m.i}</span><div><b>${esc(cont.n)}</b><small>${esc(cont.m.t)} · ${started?"pick up where you left off":"your first topic"}</small></div></div></div>
+  <div class="cbox"><h3>🕘 RECENTLY VIEWED</h3>${rec.length?`<div class="rlist">${rec.map(id=>`<div class="ritem" data-go="m/${TOP[id].m.id}/${id}"><span>${TOP[id].m.i}</span>${esc(TOP[id].n)}<small>${S.done[id]?"✓ done":""}</small></div>`).join("")}</div>`:`<p class="empty">Topics you open will appear here.</p>`}</div>
+ </div></section>
+ <section class="sec reveal"><h2>Popular starting points</h2><p class="sub">Jump straight into a favourite topic.</p><div class="tags">${["role|what-is-role","responsibilities|daily-resp","skills|skills","cost-minimization|cost","managing-risks|risks","KPIs|plan-analyse","interview-answer|interview-answer","quick-revision|quick-revision"].map(x=>{const[l,id]=x.split("|");return `<button class="tag" data-go="m/${TOP[id].m.id}/${id}">${TOP[id].n.replace(/ \(.*\)/,"")}</button>`}).join("")}</div></section>
+ <section class="sec" id="modules"><h2 class="reveal">Learning modules</h2><p class="sub reveal">Choose a module. Each topic has a definition, explanation, example, animated workflow and key takeaways.</p>
+ <div class="grid">${MODS.map((m,i)=>{const d=doneCount(m);return `<a class="mcard reveal" href="#/m/${m.id}"><div class="top"><span class="mn">MODULE ${String(i+1).padStart(2,"0")}</span><span class="mi">${m.i}</span></div><div class="bd"><h3>${esc(m.t)}</h3><p>${esc(m.b)}</p><div class="pbar"><i style="width:${d/m.topics.length*100}%"></i></div><div class="meta"><span>${m.topics.length} topics</span><span>${d===m.topics.length?"✓ Complete":d+" / "+m.topics.length+" done"}</span></div></div></a>`}).join("")}</div></section>
+ <section class="sec reveal"><h2>How every topic is taught</h2><p class="sub">The same simple pattern for every concept.</p><div class="how"><div><span>🏷️</span>Concept name</div><div><span>💬</span>Simple definition</div><div><span>📖</span>Detailed explanation</div><div><span>🏭</span>Real-life example</div><div><span>⚙️</span>How it works</div><div><span>🎬</span>Visual flow</div><div><span>⭐</span>Key takeaways</div></div>
+ <div class="legend"><span><span class="badge doc">📄 From your document</span> keeps the meaning of your notes</span><span><span class="badge add">✨ Added explanation</span> extra teaching content</span></div></section>
+</div>`;
+ requestAnimationFrame(()=>{const fg=$(".ring .fg");if(fg)fg.style.strokeDashoffset=fg.dataset.off});
+ observe();window.scrollTo(0,0);
+}
+function modulePage(mid,tid){
+ const m=MOD[mid],pm=MODS[m.idx-1],nm=MODS[m.idx+1];app.dataset.mod=mid;const d=doneCount(m);
+ app.innerHTML=`<section class="mhero"><div class="wrap"><div class="crumb"><a href="#/">Home</a> › Module ${m.idx+1}</div><div class="mh"><span class="bigi">${m.i}</span><div><h1>${esc(m.t)}</h1><p>${esc(m.b)}</p><div class="pbar"><i id="mbar" style="width:${d/m.topics.length*100}%"></i></div><div class="pl" id="mlab">${d} of ${m.topics.length} topics understood</div></div></div></div></section>
+<div class="wrap mlayout"><aside><h4>Topics in this module</h4><div class="nl">${m.topics.map((t,i)=>`<button class="nt${S.done[t.id]?" ok":""}" data-nt="${t.id}"><span class="nck">${S.done[t.id]?"✓":""}</span>${esc(t.n)}</button>`).join("")}</div></aside><main class="tl">${m.topics.map(cardHTML).join("")}</main></div>
+<div class="wrap pn">${pm?`<a class="btn ghost" style="color:var(--ink);border-color:var(--line);background:var(--card)" href="#/m/${pm.id}">← ${esc(pm.t)}</a>`:"<span></span>"}${nm?`<a class="btn pri" href="#/m/${nm.id}">Next module: ${esc(nm.t)} →</a>`:`<a class="btn pri" href="#/">Back to dashboard</a>`}</div>`;
+ observe();spy();
+ if(tid&&TOP[tid]&&TOP[tid].m===m){window.scrollTo(0,0);goTopic(tid,true)}else window.scrollTo(0,0);
+}
+let io,spyIO;
+function observe(){if(io)io.disconnect();const els=$$(".reveal");if(!("IntersectionObserver"in window)){els.forEach(e=>e.classList.add("in"));return}
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});els.forEach(e=>io.observe(e));
+ setTimeout(()=>els.forEach(e=>e.classList.add("in")),2500)}
+function spy(){if(spyIO)spyIO.disconnect();if(!("IntersectionObserver"in window))return;
+ spyIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)markNav(e.target.dataset.id)}),{rootMargin:"-20% 0px -70% 0px"});$$(".topic").forEach(e=>spyIO.observe(e))}
+
+/* ================= ROUTER ================= */
+function route(){
+ stopAll();const h=location.hash.replace(/^#\/?/,"").split("/");
+ if(h[0]==="modules"){home();const e=$("#modules");e&&e.scrollIntoView();return}
+ if(h[0]==="m"&&MOD[h[1]])modulePage(h[1],h[2]);else home();
+ updGP();
+}
+window.addEventListener("hashchange",route);
+
+/* ================= EVENTS ================= */
+document.addEventListener("click",e=>{
+ const T=e.target.closest.bind(e.target);let el;
+ if(el=T("[data-go]")){e.preventDefault();const g="#/"+el.dataset.go;if(location.hash===g)route();else location.hash=g;$("#res").classList.remove("show");return}
+ if(el=T(".node")){const f=el.closest(".flow");if(timers.has(f)){clearInterval(timers.get(f));timers.delete(f);$("[data-act=play]",f).textContent="▶ Play animation"}setStep(f,+el.dataset.i);return}
+ if(el=T(".fb")){const f=el.closest(".flow"),a=el.dataset.act,i=+f.dataset.i;
+  if(a==="play")playFlow(f,el);else{if(timers.has(f)){clearInterval(timers.get(f));timers.delete(f);$("[data-act=play]",f).textContent="▶ Play animation"}setStep(f,a==="next"?i+1:i-1)}return}
+ if(el=T(".chip")){const c=el.parentNode,t=TOP[c.dataset.t],it=t.it[+el.dataset.i];$$(".chip",c).forEach(x=>x.classList.toggle("on",x===el));$(`.chipd[data-t="${t.id}"]`).innerHTML=`<b>${esc(it[0])}</b>${esc(it[1])}`;return}
+ if(el=T(".zone")){const z=WZ[el.dataset.z],box=el.closest(".vis");$$(".zone",box).forEach(x=>x.classList.toggle("on",x===el));const g=TOP[z.g];$("[data-zi]",box).innerHTML=`<b>${z.e} ${z.n}</b> — ${esc(z.t)} <a data-go="m/${g.m.id}/${g.id}">Learn more: ${esc(g.n)} →</a>`;return}
+ if(el=T("[data-toggle]")){const id=el.dataset.toggle;const c=$("#t-"+id);if(c.classList.contains("open"))openCard(id,false);else goTopic(id,false);return}
+ if(el=T("[data-done]")){const id=el.dataset.done;const was=!!S.done[id];if(was)delete S.done[id];else S.done[id]=1;save();refreshModuleUI();updGP();
+  if(!was){const m=TOP[id].m;toast(doneCount(m)===m.topics.length?"🎉 Module complete! Great work.":"✓ Marked as understood")}return}
+ if(el=T("[data-next]")){goTopic(el.dataset.next,true);return}
+ if(el=T(".nt")){goTopic(el.dataset.nt,true);return}
+ if(!T(".search"))$("#res").classList.remove("show");
+});
+document.addEventListener("keydown",e=>{
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".th")){e.preventDefault();e.target.click()}
+ if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();$("#q").focus()}
+});
+$("#reset").onclick=()=>{if(confirm("Reset all your learning progress?")){S.done={};S.recent=[];S.last=null;save();updGP();route();toast("Progress reset")}};
+
+/* ================= SEARCH ================= */
+let sel=-1,hits=[];
+function runSearch(q){
+ const toks=q.toLowerCase().split(/\s+/).filter(Boolean);if(!toks.length)return[];
+ return ALL.map(t=>{let sc=0;const nm=t.n.toLowerCase();for(const k of toks){if(!t._h.includes(k))return null;sc+=nm.includes(k)?10:((t.kw||"").includes(k)?4:1)}return{t,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,8).map(x=>x.t)}
+function showRes(){const q=$("#q").value.trim(),r=$("#res");if(!q){r.classList.remove("show");return}
+ hits=runSearch(q);sel=hits.length?0:-1;
+ r.innerHTML=hits.length?hits.map((t,i)=>`<a data-go="m/${t.m.id}/${t.id}" class="${i===0?"sel":""}"><span class="ri">${t.m.i}</span><span><b>${esc(t.n)}</b><small>${esc(t.m.t)} · ${esc(t.s.slice(0,90))}…</small></span></a>`).join(""):`<div class="none">No topics found for “${esc(q)}”. Try “skills”, “KPI” or “hiring”.</div>`;
+ r.classList.add("show")}
+$("#q").addEventListener("input",showRes);
+$("#q").addEventListener("focus",showRes);
+$("#q").addEventListener("keydown",e=>{
+ const items=$$("#res a");
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!items.length)return;sel=(sel+(e.key==="ArrowDown"?1:-1)+items.length)%items.length;items.forEach((a,i)=>a.classList.toggle("sel",i===sel))}
+ else if(e.key==="Enter"&&items[sel]){e.preventDefault();items[sel].click();$("#q").value="";$("#q").blur()}
+ else if(e.key==="Escape"){$("#res").classList.remove("show");$("#q").blur()}
+});
+$("#res").addEventListener("click",()=>{setTimeout(()=>{$("#q").value=""},50)});
+
+route();updGP();
+</script>
+</body>
+</html>
