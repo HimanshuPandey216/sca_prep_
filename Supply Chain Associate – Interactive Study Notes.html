@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Supply Chain Associate – Interactive Study Notes | SupplyChain Learn</title>
+  <meta name="description" content="Interactive study notes for LSC Participant Handbook (LSC/Q3201, NSQF Level 3) – Supply Chain Associate across 4 units, animated flows, flashcards, and 54 practice questions.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-soft: #eaf0fa;
+      --card: #ffffff;
+      --ink: #14213d;
+      --mut: #5b6785;
+      --navy: #0b2545;
+      --navy-2: #163d6e;
+      --or: #ff7a1a;
+      --or-2: #e66100;
+      --or-soft: rgba(255, 122, 26, 0.14);
+      --ln: #dde3f0;
+      --ok: #1a9d5c;
+      --bad: #d64045;
+      --shadow-sm: 0 4px 14px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 12px 30px rgba(11, 37, 69, 0.1);
+      --shadow-lg: 0 20px 48px rgba(11, 37, 69, 0.16);
+      --sb-w: 272px;
+      --hd-h: 64px;
+      --tr: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0a1628;
+        --bg-soft: #0f203a;
+        --card: #12233f;
+        --ink: #e8edf8;
+        --mut: #9fb0d0;
+        --ln: #25395e;
+        --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+        --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a1628;
+      --bg-soft: #0f203a;
+      --card: #12233f;
+      --ink: #e8edf8;
+      --mut: #9fb0d0;
+      --ln: #25395e;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--hd-h) + 20px);
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ================= TOP HEADER ================= */
+    header.top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      min-height: var(--hd-h);
+      background: linear-gradient(90deg, #0b2545, #143968);
+      color: #ffffff;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 16px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      box-shadow: 0 4px 20px rgba(7, 19, 37, 0.32);
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .hub-back:hover {
+      background: var(--or);
+      border-color: var(--or);
+      transform: translateY(-1px);
+    }
+
+    .hub-back img {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+    }
+
+    .brand-title {
+      flex: 1;
+      font-weight: 800;
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 2;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 66px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      outline: none;
+      font-size: 14px;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .search-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .search-wrap input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--or);
+    }
+
+    .search-wrap .mag {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .search-wrap .clr {
+      position: absolute;
+      right: 34px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 13px;
+      display: none;
+      place-items: center;
+    }
+
+    .search-wrap .clr.show {
+      display: grid;
+    }
+
+    .search-wrap kbd {
+      position: absolute;
+      right: 10px;
+      font-size: 11px;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 1px 6px;
+      border-radius: 5px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .ib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 7px 11px;
+      min-width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .ib:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    #pg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      width: 0;
+      transition: width 0.4s ease;
+    }
+
+    /* ================= SIDEBAR ================= */
+    #sb {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sb-w);
+      background: linear-gradient(180deg, #0b2545 0%, #091d36 100%);
+      color: #ffffff;
+      padding: calc(var(--hd-h) + 14px) 14px 20px;
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    body.hide #sb {
+      transform: translateX(-100%);
+    }
+
+    .sb-book-meta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .sb-book-meta strong {
+      display: block;
+      color: #ffb15e;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .sb-book-meta span {
+      color: #cbd7ee;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #sb a.nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #cfd8ee;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr), transform var(--tr);
+    }
+
+    #sb a.nav-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    #sb a.nav-item.active {
+      background: var(--or);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(255, 122, 26, 0.35);
+    }
+
+    .sb-progress-card {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
+    .sb-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e6eefc;
+    }
+
+    .sb-progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .sb-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      transition: width 0.45s ease;
+    }
+
+    .sb-reset-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #d6e2f8;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr);
+    }
+
+    .sb-reset-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .sb-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 15, 30, 0.55);
+      z-index: 25;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    main {
+      margin-left: var(--sb-w);
+      padding: calc(var(--hd-h) + 22px) 28px 60px;
+      max-width: calc(1140px + var(--sb-w));
+      transition: margin-left 0.3s ease;
+    }
+
+    body.hide main {
+      margin-left: 0;
+      margin-inline: auto;
+      max-width: 1140px;
+    }
+
+    .search-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--or);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+    }
+
+    .search-status-bar.show {
+      display: flex;
+    }
+
+    .search-status-bar button {
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(640px 280px at 90% 0%, rgba(255, 122, 26, 0.28), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 60%, #1d4e89 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 165px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 177, 94, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd3a3;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dce7fa;
+      max-width: 650px;
+    }
+
+    .st {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .st span {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero-unit-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hero-unit-jumps a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(11, 37, 69, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      transition: background var(--tr), border-color var(--tr), transform var(--tr);
+    }
+
+    .hero-unit-jumps a:hover {
+      background: var(--or);
+      border-color: var(--or);
+      transform: translateY(-2px);
+    }
+
+    .hero-thumb {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(5, 14, 30, 0.42);
+      border: 2px solid rgba(255, 177, 94, 0.5);
+    }
+
+    .hero-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* ================= SECTION HEADINGS ================= */
+    h2.unit-title {
+      color: var(--or);
+      margin: 46px 0 8px;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ln);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .unit-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--or-soft);
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .unit-badge {
+      color: #ffb15e;
+    }
+
+    h3.sub-title {
+      margin: 26px 0 8px;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ================= ANIMATED PROCESS FLOWS ================= */
+    .flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .flow-header h3 {
+      margin: 0;
+    }
+
+    .flow-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-btn {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr);
+    }
+
+    .flow-btn:hover,
+    .flow-btn.primary {
+      background: var(--or);
+      color: #ffffff;
+      border-color: var(--or);
+    }
+
+    .fl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .nd {
+      background: var(--bg);
+      border: 2px solid var(--ln);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      min-width: 96px;
+      flex: 1 1 110px;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr), background var(--tr);
+      color: var(--ink);
+    }
+
+    .nd i {
+      display: block;
+      font-style: normal;
+      font-size: 1.65rem;
+      margin-bottom: 4px;
+    }
+
+    .nd b {
+      font-size: 13px;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .nd:hover {
+      border-color: var(--or);
+      transform: translateY(-3px);
+    }
+
+    .nd.on {
+      border-color: var(--or);
+      background: var(--card);
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(255, 122, 26, 0.25);
+    }
+
+    .ar {
+      color: var(--or);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .fi {
+      background: var(--bg);
+      border-left: 4px solid var(--or);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 0;
+      min-height: 50px;
+      color: var(--ink);
+      font-weight: 500;
+      transition: opacity 0.25s ease;
+    }
+
+    /* ================= ACCORDION CARDS (PAN) ================= */
+    .pan-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pan-head h3 {
+      margin: 0;
+    }
+
+    .pan-toggle-all {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr);
+    }
+
+    .pan-toggle-all:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .pg {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 12px;
+    }
+
+    .c {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color var(--tr), transform var(--tr), box-shadow var(--tr);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .c:hover {
+      border-color: var(--or);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .c-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .c-chev {
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--or);
+      transition: transform var(--tr);
+    }
+
+    .c.open .c-chev {
+      transform: rotate(180deg);
+    }
+
+    .c p {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      margin: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+      font-size: 0.94rem;
+      color: var(--mut);
+    }
+
+    .c.open p {
+      max-height: 620px;
+      opacity: 1;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--ln);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 9px;
+      margin-right: 6px;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .tag.ex {
+      background: var(--or);
+    }
+
+    /* ================= TOPIC NOTES (<details class="tp">) ================= */
+    .tp {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      margin: 12px 0;
+      padding: 6px 18px 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--tr), box-shadow var(--tr);
+    }
+
+    .tp[open] {
+      border-color: rgba(255, 122, 26, 0.55);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tp.completed {
+      border-left: 5px solid var(--ok);
+    }
+
+    .tp summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.04rem;
+      padding: 10px 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tp summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tp summary::after {
+      content: "▾";
+      color: var(--or);
+      font-size: 18px;
+      transition: transform var(--tr);
+    }
+
+    .tp[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .tp ul {
+      margin: 8px 0 12px;
+      padding-left: 22px;
+    }
+
+    .tp li {
+      margin: 4px 0;
+    }
+
+    .rv {
+      background: var(--or-soft);
+      border-left: 4px solid var(--or);
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin: 12px 0;
+      font-weight: 600;
+    }
+
+    .topic-done-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .topic-done-label:hover {
+      border-color: var(--ok);
+    }
+
+    /* ================= CHARTS & WAREHOUSE SVG ================= */
+    .bar-track {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 10px;
+      padding: 4px;
+      margin: 8px 0;
+    }
+
+    .bar {
+      height: 30px;
+      border-radius: 7px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      color: #14213d;
+      padding: 3px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .svg-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--ln);
+      margin-top: 10px;
+      background: #dbe3f4;
+    }
+
+    .fk {
+      animation: mv 6s linear infinite;
+    }
+
+    @keyframes mv {
+      from { transform: translateX(0); }
+      to { transform: translateX(225px); }
+    }
+
+    /* ================= PRACTICE QUIZZES ================= */
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-retry {
+      background: var(--navy);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quiz-retry:hover {
+      background: var(--or);
+    }
+
+    .q {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .q label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background var(--tr);
+    }
+
+    .q label span {
+      color: var(--ink);
+    }
+
+    .q label:hover {
+      background: var(--or-soft);
+    }
+
+    .q .go {
+      margin-top: 8px;
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 16px;
+      font-weight: 700;
+      transition: transform var(--tr), background var(--tr);
+    }
+
+    .q .go:hover:not(:disabled) {
+      background: var(--or-2);
+      transform: translateY(-1px);
+    }
+
+    .q .go:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .fb {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .fb.ok { color: var(--ok); }
+    .fb.no { color: var(--bad); }
+
+    /* ================= FLASHCARDS ================= */
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .fc {
+      perspective: 900px;
+      height: 148px;
+      cursor: pointer;
+    }
+
+    .fc > div {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .fc.f > div {
+      transform: rotateY(180deg);
+    }
+
+    .fc u {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(0deg);
+      text-decoration: none;
+      background: linear-gradient(135deg, #0b2545, #173f73);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .fc u::before {
+      content: "TERM · TAP TO FLIP";
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .fc u + u {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #ff7a1a, #e66100);
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .fc u + u::before {
+      content: "DEFINITION";
+      opacity: 0.85;
+    }
+
+    /* ================= REVEAL ANIMATION ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hid {
+      display: none !important;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 860px) {
+      #sb {
+        transform: translateX(-100%);
+      }
+
+      body.mob-open #sb {
+        transform: translateX(0);
+      }
+
+      body.mob-open .sb-backdrop {
+        display: block;
+      }
+
+      main {
+        margin-left: 0;
+        padding: calc(var(--hd-h) + 16px) 16px 48px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-thumb {
+        max-width: 170px;
+      }
+
+      .hub-back span {
+        display: none;
+      }
+
+      .search-wrap {
+        max-width: 210px;
+      }
+    }
+
+    @media print {
+      #sb, header.top-bar, .sb-backdrop, .flow-controls, .pan-toggle-all, .quiz-retry {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .c p {
+        max-height: none !important;
+        opacity: 1 !important;
+        margin-top: 6px;
+      }
+      .tp {
+        break-inside: avoid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <button class="ib" id="mn" type="button" aria-label="Toggle sidebar">☰</button>
+    <a class="hub-back" href="index.html#learning-hub/lsc-q3201" title="Back to LSC Participant Handbook in Learning Hub">
+      <img src="assets/images/logo.svg" alt="SupplyChain Learn">
+      <span>← Learning Hub</span>
+    </a>
+    <b class="brand-title">🚚 Supply Chain Associate</b>
+    <div class="search-wrap">
+      <span class="mag" aria-hidden="true">🔍</span>
+      <input id="se" type="search" placeholder="Search all notes…" aria-label="Search all notes" autocomplete="off">
+      <button type="button" class="clr" id="seClr" aria-label="Clear search">&times;</button>
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <button class="ib" id="th" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">🌓</button>
+    <button class="ib" type="button" onclick="window.print()" aria-label="Print notes" title="Print notes">🖨</button>
+    <div id="pg"></div>
+  </header>
+
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+  <nav id="sb" aria-label="Chapter units navigation"></nav>
+  <main id="m"></main>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const H = (t, c, h) => {
+      const e = document.createElement(t);
+      if (c) e.className = c;
+      e.innerHTML = h || "";
+      return e;
+    };
+
+    const HUB_THEME_KEY = "scl_hub_theme_v1";
+    const PROGRESS_KEY = "lsc_sca_notes_v1";
+
+    /* ================= THEME SYNC ================= */
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(HUB_THEME_KEY);
+      } catch (e) {}
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    }
+    initTheme();
+
+    $("#th").onclick = () => {
+      const r = document.documentElement;
+      const isDark = r.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      r.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem(HUB_THEME_KEY, next);
+      } catch (e) {}
+    };
+
+    /* ================= PROGRESS PERSISTENCE ================= */
+    let savedState = { done: {} };
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+      if (raw && typeof raw === "object" && raw.done) {
+        savedState = raw;
+      }
+    } catch (e) {}
+
+    function persistProgress() {
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(savedState));
+      } catch (e) {}
+    }
+
+    /* ================= ORIGINAL EDUCATIONAL CONTENT (PRESERVED VERBATIM) ================= */
+    const TF = ["True", "False"];
+
+    const FLOW = {
+      sc: [
+        "Supply chain, end to end",
+        [
+          ["⛏️", "Raw material supplier", "Provides the raw materials."],
+          ["🏭", "Manufacturer", "Turns materials into goods. Production continues even when demand is low."],
+          ["🏬", "Warehouse", "Stores excess goods until orders are high."],
+          ["🚛", "Distributor", "Moves goods onward in controlled flow."],
+          ["🛒", "Retailer", "Sells to people."],
+          ["🏠", "Customer", "The ultimate user."]
+        ],
+        "Example flow – a simple teaching model of how goods travel."
+      ],
+      cc: [
+        "Cold chain: farm to market",
+        [
+          ["🍅", "Harvest", "Fruit and farm produce must be stored in a controlled environment after harvest to avoid degradation."],
+          ["❄️", "Controlled storage", "Humidity management is crucial."],
+          ["🚚", "Reefer vehicle", "A refrigerated vehicle keeps the environment while moving produce."],
+          ["🏪", "Market", "Fresh produce arrives in good condition."]
+        ],
+        "Example flow – built from the cold chain notes."
+      ],
+      aw: [
+        "A Supply Chain Associate’s workflow",
+        [
+          ["📥", "Receive and unload", "Use MHE, inspect for damage, verify documents, report discrepancies."],
+          ["📦", "Sort and store", "Sort, segregate and store in cold or ambient areas and sub-stores."],
+          ["🔢", "Count and update", "Support stock counts, update records, report variances."],
+          ["🏭", "Line feeding", "Deliver material to the line as per BOM; return unused or defective items."],
+          ["🧾", "Pick, kit, pack", "Pick the right items, verify, pack securely and label."],
+          ["🚚", "Dispatch", "Prepare and load outbound consignments."]
+        ],
+        "Example flow – ordered from the listed responsibilities."
+      ]
+    };
+
+    const PAN = {
+      gov: [
+        "Government steps for logistics growth",
+        [
+          ["1 National Logistics Policy", "Aims for a cost-effective, flawless, consolidated supply chain using world-class equipment, methods and highly qualified staff. Starts a distinct online logistics market and stresses competition, skill development and jobs for micro, small and medium enterprises."],
+          ["2 National Logistics Law", "Created but still under discussion. One legal infrastructure supports one country, one market and one contract in a flexible yet controlled environment. Gives one logistics account number instead of many registrations."],
+          ["3 Logistics Master Plan", "Looks at geographical planning rather than an industrial process. Blends many activities and projects into one strategy for single or multiple transport modes; the infrastructure needed is planned from it."],
+          ["4 National Multimodal Facilities and Warehousing", "A National Grid of Logistics Parks and Terminals promotes single-mode and multi-mode parks as separate infrastructure and a registry of multi-mode facilities, for planned growth, optimal use and price discovery. Rules improve warehouse operations and permissions to build warehouses are being made easier."],
+          ["5 National Logistics Workforce Strategy", "A national plan to build skills of logistics professionals, based on existing skill infrastructure across transport modes. Shares ideas across sectors and builds a strong professional base."]
+        ]
+      ],
+      comp: [
+        "Five components of logistics",
+        [
+          ["Storing, Goods Handling and Warehouse Management", "First component. Supply is steady but demand is unpredictable, so firms produce in bulk and store excess goods in warehouses with shelves, racks and relocation equipment."],
+          ["Goods Packaging and Merging", "Protects goods from damage in transit and at the seller’s place. Merging items into one unit makes transport simpler and reduces overburdening."],
+          ["Stock Management", "Tracks kinds of items, storage site and quantity; monitors goods in and out. Past sales figures and calculation help assume future orders."],
+          ["Transportation", "Fourth and most crucial component; connects all activities from production to the final user. Late delivery gives a bad impression of goods and company."],
+          ["Data Management and Control", "Keeps balance among all other components. Stock and order data help plan what is sent and what is stored, plan transport, and assume future demand and supply."]
+        ]
+      ],
+      sub: [
+        "Logistics sub-sectors",
+        [
+          ["Warehouse Management", "Focus: inventory management, inbound material management, distribution management and dispatch management; packaging for transport matters here."],
+          ["Land Transport", "About 60% of modes in India, rail 33%, water freight 7%. Covers cargo consolidation, transport and network coordination. Commercial vehicle drivers (CVDs) are in short supply, especially for heavy vehicles."],
+          ["Express and Courier Services", "Handles time-sensitive, often high-value consignments; papers are a sizable portion. Many firms also offer e-commerce services, so employment potential is high."],
+          ["Port Terminals, ICD and CFS Operations", "Sagarmala Project’s focus on port infrastructure will raise freight speed and volume. Port users will consolidate and multi-skilled trained labour will be needed. (ICD and CFS are not expanded in the notes.)"],
+          ["Export and Import Logistics", "Freight forwarders work in a market hit by global currency swings; they must know transportation laws and international trade documents."],
+          ["E-commerce", "Buying, selling and transferring goods, services, money and data over an electronic network. Four types: B2B, B2C, C2C, C2B. Players shown: Myntra, Snapdeal, Shopclues, Jabong, HomeShop18, Paytm, Amazon.in, Flipkart."],
+          ["Air Cargo Operations", "Time-sensitive, high-value cargo grows with better regional connectivity. Courier firms use it for faster, reliable delivery; scattered work locations raise demand for qualified local people."],
+          ["Cold Chain Logistics Solutions", "Fruit and farm produce need a controlled environment after harvest; humidity management is crucial. Refrigerated vehicles are called reefer vehicles (example: Snowman)."],
+          ["Railway Logistics", "Around 35% of freight for dense materials such as steel, cement and coal. Rail fell from over 75% at independence to about 30–35% because of road competition, an inverted freight structure, limited track capacity and speed, and priority to passengers."],
+          ["Inland Waterways and Shipping", "About 7,500 km coastline, sea on three sides, 168 small and intermediate ports. Major ports: Central Government; others: coastal state governments. Coastal shipping is the most economical, energy-efficient, clean mode. Waterways are about 6% of the modal mix. National Waterways 1 and 2 (Ganga, Brahmaputra); the challenge is keeping the lowest draught."],
+          ["Multimodal Transportation", "One operator moves goods point A to B using several modes. Roads most typical, railways catching up, air costly, inland rivers recently started. Port cargo is skewed to the west coast (Gujarat, Maharashtra). Needs more private investment and easier rules."]
+        ]
+      ],
+      role: [
+        "Eight responsibilities",
+        [
+          ["Loading and Unloading", "Receive, unload and dispatch goods with suitable MHE; inspect for damage, verify documents, report discrepancies."],
+          ["Handling In-Plant Stock", "Sort, segregate and store in designated areas such as cold or ambient storage; place materials correctly in sub-stores."],
+          ["Inventory Counting and Stock Maintenance", "Assist periodic counts, update records, report stock variances; supports replenishment."],
+          ["Line Feeding", "Timely picking and delivery to production or assembly lines per Bill of Materials (BOM) and schedules; collect and return unused or defective materials from the line store."],
+          ["Order Fulfilment and Picking", "Order picking, kitting and packing; select correct items, verify accuracy, secure packaging and labelling."],
+          ["Safety and Workplace Norms", "Follow health, safety and hygiene practices, use PPE and follow SOPs."],
+          ["Tools and Equipment", "Use pallet trucks, barcode scanners and a warehouse management system (WMS) for stock movement and documentation."],
+          ["Integrity and Professional Conduct", "Ethical behaviour, confidentiality of information, comply with regulatory and organisational policies."]
+        ]
+      ],
+      int: [
+        "Who the associate works with",
+        [
+          ["Warehouse Supervisors and Executives", "Daily assignments, receiving schedules, kitting lists, picklists, shift plans; report completion, discrepancies, damages and delays; escalate problems."],
+          ["Quality Inspectors", "Timely inspection during receiving and handling; verify incoming goods; segregate damaged or non-conforming items."],
+          ["Production or Assembly Line Operators", "Timely, accurate material delivery; respond to line needs; take back excess, rejected or unused material."],
+          ["MHE Operators", "Move heavy or bulk materials following movement plans and safety protocols."],
+          ["Inventory and Stock Controllers", "Stock verification, reconciliation, physical counts and cycle counts."],
+          ["Dispatch and Logistics Teams", "Prepare goods for dispatch: picking, packing, labelling, proper loading of outbound consignments."],
+          ["Health, Safety and Compliance Officers", "Attend safety briefings and drills; keep a safe workplace per regulations and policy."]
+        ]
+      ],
+      mhe: [
+        "Four MHE categories",
+        [
+          ["1 Storage and Handling", "Simplest; shelves and racks that hold material between receiving and shipping, designed to use vertical space. Bins, drawers, stacking frames, flow racks, cantilever racks, mezzanines."],
+          ["2 Bulk Material Handling", "Control, storage and transport of items in loose bulk form."],
+          ["3 Industrial Trucks", "Machines or vehicles that move materials, sometimes operated by staff, sometimes automatic."],
+          ["4 Engineered Systems", "Intricate multi-part systems such as automated warehouses: AGVs, conveyor belts, robotic delivery, AS/RS. Most expensive; needs much research before investing."]
+        ]
+      ],
+      bulk: [
+        "Bulk handling equipment",
+        [
+          ["Stackers and Reclaimers", "Large machines that drop material into stacks and pick it back up."],
+          ["Hoppers", "Like a large metal funnel releasing a precise amount from the bottom after storing."],
+          ["Grain Elevators", "Grain-storage structures; buckets on a track carry grain to the top, then to silos automatically."],
+          ["Bucket Elevators", "Move massive volumes of material using buckets, like a grain elevator."],
+          ["Conveyor Belts", "Moving belts that carry material; combined, they form engineered systems."],
+          ["Dump Trucks", "Industrial material transport vehicles."],
+          ["Screw Conveyor", "A rotating screw-shaped object inside a tube."],
+          ["Rotary Car Dumper", "Rotates a train car so its contents fall out."]
+        ]
+      ],
+      trk: [
+        "Industrial trucks",
+        [
+          ["Hand Trucks", "Also called dollies; simple L-shaped devices for tilted transport."],
+          ["Side-loaders", "Carry material into confined spaces where conventional trucks are too wide."],
+          ["Pallet Trucks", "Hand-operated or electric machines that slide onto pallets."],
+          ["Walkie Stackers", "Move and raise pallets like forklifts but with no operator seat; powered and manual."],
+          ["Order Pickers", "Raise the worker to pick tall packages."],
+          ["Platform Trucks", "Like a dolly with a wider platform."],
+          ["Forklifts", "Vehicles that lift and transport heavy items."]
+        ]
+      ],
+      td: [
+        "Goods transport documents",
+        [
+          ["Commercial Invoice", "Seller’s invoice to the buyer; needed to clear customs."],
+          ["Packing List", "Describes cargo listed on the invoice, with packing details and marks and numbers on outer boxes."],
+          ["Customs Declaration", "Declares goods and the customs procedure; sets duties; made by a customs broker from packing list and invoice."],
+          ["Bill of Lading and Sea Waybill", "Bill of Lading: transport contract and proof the carrier received goods in good condition; holder controls the shipment. Sea Waybill: cargo receipt only, not negotiable, not for third parties."],
+          ["Certificates", "Production (recognised or sustainable methods), Vessel (ownership, age, maintenance; used for Letter of Credit), Phytosanitary (plants free from regulated pests)."],
+          ["Air or Rail Waybill", "AWB: non-negotiable, issued by the air carrier, acts as consignor’s receipt. Rail Waybill is for rail goods, prepared after shipper’s instructions."],
+          ["Arrival Notice", "Announces cargo arrival; sent by destination agent to the consignee."],
+          ["Certificate of Origin", "Names the nation where goods were produced; helps decide duty-free import."],
+          ["Importer Security Filing", "Ocean imports only; filed 24 hours before sailing from the last origin port."],
+          ["Letter of Credit", "Main payment method in international trade; a bank’s pledge to pay the exporter; cannot be changed by default."]
+        ]
+      ],
+      ip: [
+        "In-plant documents",
+        [
+          ["Goods Receipt Note (GRN)", "Made on receiving goods: supplier, date, item, quantity, condition, remarks. Evidence for stock updating."],
+          ["Material Issue Slip", "Made when materials go to production or other departments; records type, quantity, location, receiver."],
+          ["Inventory Count Sheets", "Item codes, counted quantity, system quantity, variance; find pilferage, loss or inefficiency."],
+          ["Packing List", "Contents of each package: names, SKUs, quantities, packaging; shared with transporters or customers."],
+          ["Shipping Labels and Dispatch Slips", "Labels carry customer details, tracking number, handling instructions; challans confirm transfer to transporter."],
+          ["Damage or Discrepancy Reports", "For breakage, leakage, shortage or wrong items; go to supervisor for action and claims."],
+          ["Daily Activity Reports", "Summary of goods received, dispatched, stock updated, MHE usage, incidents and delays."],
+          ["Quarantine and Rejection Logs", "Record damaged or unfit materials kept in a quarantine area until disposal or return is decided."]
+        ]
+      ]
+    };
+
+    const U = [
+      [
+        "u1",
+        "Unit 1.1 – Components and Sub-Sectors of Supply Chain and Logistics",
+        ["sc", "gov", "comp", "sub", "cc", "bars"],
+        [
+          [
+            "Introduction to the Logistics Sector",
+            "Logistics means collecting, storing and delivering goods to the place they are needed.",
+            "Key factor in a nation’s economy|Monitors effectiveness of suppliers and distributors|Includes stock management, customer service, data transfer, transportation|A strong sector gives a competitive advantage and helps exports",
+            "When you order from Flipkart, logistics brings the parcel to your door.",
+            "Logistics = gather + store + deliver."
+          ],
+          [
+            "Logistics Sector of India",
+            "India’s logistics is huge but mostly run by small operators.",
+            "Over 2 crore 20 lakh people depend on it|About 15% of GDP|Department founded 7 July 2017, led by a Special Secretary|10,000 products, 500 certifications, 40 government agencies, 37 export promotion councils|Value about US$190 billion in 2019|Unorganised: small warehouse owners, owners of 2–3 trucks, brokers, customs brokers, packers and movers|UNESCAP trade survey 2021: 90.3% (78% in 2019)",
+            "A truck owner with two trucks is typical of the unorganised segment.",
+            "Remember 15%, 7 July 2017, US$190 bn, 90.3%."
+          ],
+          [
+            "Top Logistics Companies",
+            "Well-known companies that move goods across India.",
+            "Blue Dart DHL, FedEx, Delhivery, Ekart Logistics, Shadowfax, XpressBees, GATI, DTDC, Indian Post, Safe Express",
+            "Delhivery or Ekart delivering e-commerce parcels.",
+            "Ten names – learn them in order of the list."
+          ],
+          [
+            "Transport Modes in India",
+            "Roads carry most goods; rail and water follow.",
+            "Land about 60%, rail 33%, water freight 7% (another note gives waterways about 6% of the modal mix)",
+            "A truck delivers a TV; a train carries coal.",
+            "60 / 33 / 7."
+          ]
+        ]
+      ],
+      [
+        "u2",
+        "Unit 1.2 – Job Role of a Supply Chain Associate",
+        ["aw", "role", "int"],
+        [
+          [
+            "What the Associate Does",
+            "Supports smooth in-plant warehouse and logistics operations.",
+            "Handles raw materials, components and finished goods|Follows safety, quality and operating procedures|Keeps material available on time",
+            "Moving parts from the store to a car assembly line.",
+            "Receive – store – count – feed – pick – dispatch."
+          ],
+          [
+            "Working with Other Roles",
+            "The role needs constant coordination with seven other roles.",
+            "Supervisors, quality inspectors, line operators, MHE operators, stock controllers, dispatch teams, safety officers|Strict alignment to SOPs, safety and quality standards",
+            "Telling the inspector about a damaged carton before storing it.",
+            "Good coordination = fewer errors."
+          ]
+        ]
+      ],
+      [
+        "u3",
+        "Unit 1.3 – MHEs and Equipment Used in a Warehouse",
+        ["mhe", "bulk", "trk", "svg"],
+        [
+          [
+            "Material Handling Equipment",
+            "MHE is machinery used to move and store goods in a warehouse.",
+            "Ranges from the simplest shelf to lights-out facilities (automation that works in the dark)|All equipment fits four categories|Material handling = loading, unloading and moving items with mechanical equipment",
+            "A pallet truck carrying boxes to a rack.",
+            "Four types: storage, bulk, trucks, engineered."
+          ]
+        ]
+      ],
+      [
+        "u4",
+        "Unit 1.4 – Documents Required in In-Plant Operations and Goods Transport",
+        ["td", "ip"],
+        [
+          [
+            "Why Documents Matter",
+            "Documents prove what moved, when and in what state.",
+            "In-plant records support coordination, inventory control, audit compliance and tracking|Associates prepare and manage them daily",
+            "A GRN shows exactly what a supplier delivered.",
+            "Accurate + timely documents = smooth operations."
+          ]
+        ]
+      ]
+    ];
+
+    const G = [
+      ["MHE", "Machinery to move and store goods in a warehouse"],
+      ["SOP", "Standard operating procedure"],
+      ["PPE", "Personal protective equipment"],
+      ["WMS", "Warehouse management system"],
+      ["BOM", "Bill of Materials, guides line feeding"],
+      ["GRN", "Goods Receipt Note"],
+      ["AGV", "Automated guided vehicle"],
+      ["AS/RS", "Automated Storage and Retrieval System"],
+      ["CVD", "Commercial vehicle driver"],
+      ["Reefer", "Refrigerated vehicle in the cold chain"],
+      ["Multimodal", "One operator, several transport modes"],
+      ["Lights-out facility", "Warehouse automation that works in the dark"],
+      ["ISF", "Importer Security Filing, 24 hours before sailing"],
+      ["AWB", "Air Waybill, non-negotiable carrier receipt"]
+    ];
+
+    const Q = [
+      [0, "Share of GDP linked to logistics (assumed)", ["5%", "10%", "15%", "25%"], 2, "About 15% of GDP."],
+      [0, "The logistics department was founded on", ["7 July 2017", "7 July 2019", "15 Aug 2017", "1 Jan 2021"], 0, "7 July 2017."],
+      [0, "The department is headed by a", ["Minister", "Special Secretary", "Chief Engineer", "Port Chairman"], 1, "A Special Secretary."],
+      [0, "Estimated value of India’s logistics sector in 2019", ["US$19 bn", "US$90 bn", "US$190 bn", "US$900 bn"], 2, "Around US$190 billion."],
+      [0, "India’s score in the 2021 UNESCAP trade survey", ["78%", "85%", "90.3%", "95%"], 2, "90.3%, up from 78% in 2019."],
+      [0, "Land transport share of modes in India", ["33%", "60%", "7%", "90%"], 1, "Land 60%, rail 33%, water 7%."],
+      [0, "Which step supports one country, one market, one contract?", ["National Logistics Policy", "National Logistics Law", "Logistics Master Plan", "Workforce Strategy"], 1, "The Law, with one logistics account number."],
+      [0, "The Logistics Master Plan considers", ["Industrial process", "Geographical planning", "Retail pricing", "Tax rates"], 1, "Geographical planning, not an industrial process."],
+      [0, "The fourth and most crucial component of logistics", ["Stock management", "Packaging", "Transportation", "Data control"], 2, "Transportation connects all activities."],
+      [0, "Data Management and Control helps to", ["Print labels only", "Plan stock and orders and assume future demand", "Avoid transport", "Close warehouses"], 1, "It balances all components and helps assume demand and supply."],
+      [0, "Refrigerated vehicles in the cold chain are also called", ["Reefer vehicles", "Dumpers", "Side-loaders", "Hoppers"], 0, "Reefer vehicles."],
+      [0, "India’s coastline is approximately", ["1,500 km", "4,500 km", "6,500 km", "7,500 km"], 3, "About 7,500 km with 168 small and intermediate ports."],
+      [0, "Major ports are administered by", ["State governments", "Central Government", "Private firms", "Shipping lines"], 1, "Central Government; minor ports by state governments."],
+      [0, "Rail fell from over 75% at independence to about 30–35% today.", TF, 0, "Road competition is the main reason."],
+      [0, "Express and courier has low employment potential.", TF, 1, "It has high employment potential."],
+      [0, "The National Logistics Law is finalised and in force.", TF, 1, "Created but still under discussion."],
+      [0, "E-commerce has four main types: B2B, B2C, C2C, C2B.", TF, 0, "Correct, four types."],
+      [0, "Multimodal transport means", ["Many operators, one mode", "One operator using various modes", "Only roads", "Only air"], 1, "A single operator using various modes."],
+      [0, "The Sagarmala Project concentrates on", ["Airports", "Port infrastructure", "Warehouse tax", "Rail tracks"], 1, "Port infrastructure."],
+      [0, "Packaging safeguards items from injury", ["Only in transit", "Only at the factory", "In transit and at the seller’s place", "Never"], 2, "Both in transit and at the seller’s place."],
+      [1, "Line feeding follows", ["Customer reviews", "BOM and production schedules", "Tax rules", "Courier rates"], 1, "Bill of Materials and production schedules."],
+      [1, "Goods in sub-stores may be kept in", ["Cold or ambient storage", "Only open yards", "Only trucks", "Offices"], 0, "Designated areas such as cold or ambient storage."],
+      [1, "Who verifies incoming goods and segregates non-conforming items?", ["Quality Inspectors", "Dispatch", "MHE operators", "Safety officers"], 0, "Quality Inspectors."],
+      [1, "Cycle counts are done with", ["Inventory and Stock Controllers", "Quality Inspectors", "Drivers", "Brokers"], 0, "Inventory and stock controllers."],
+      [1, "Basic equipment used by the associate", ["Pallet trucks, barcode scanners, WMS", "Cranes only", "Ships", "Aircraft"], 0, "Pallet trucks, barcode scanners and WMS."],
+      [1, "PPE and SOPs belong to", ["Integrity", "Safety and workplace norms", "Line feeding", "Dispatch"], 1, "Safety and workplace norms."],
+      [1, "The associate returns unused or defective material from the line store.", TF, 0, "Part of line feeding."],
+      [1, "Order fulfilment includes verifying accuracy and labelling.", TF, 0, "Yes, plus secure packaging."],
+      [1, "The associate need not report stock variances.", TF, 1, "Reporting variances is required."],
+      [1, "Safety drills involve", ["Health, Safety and Compliance Officers", "Brokers", "Customers", "Suppliers"], 0, "Safety and compliance officers."],
+      [2, "MHE is grouped into how many major categories?", ["Two", "Three", "Four", "Five"], 2, "Four."],
+      [2, "Which is storage and handling equipment?", ["Cantilever racks", "Forklift", "Screw conveyor", "AGV"], 0, "Bins, drawers, stacking frames, flow racks, cantilever racks, mezzanines."],
+      [2, "Hand trucks are also called", ["Dollies", "Hoppers", "Reclaimers", "Silos"], 0, "Dollies, L-shaped devices."],
+      [2, "Walkie stackers differ from forklifts because they", ["Cannot lift", "Have no operator seat", "Run on rails", "Are bulk equipment"], 1, "No seat for the operator."],
+      [2, "Order pickers", ["Raise the worker to pick tall packages", "Rotate train cars", "Store grain", "Compress cargo"], 0, "They lift the worker."],
+      [2, "A rotary car dumper", ["Rotates a train car so contents fall out", "Moves pallets", "Scans barcodes", "Packs boxes"], 0, "Rotates a train car."],
+      [2, "Stackers and reclaimers are", ["Bulk handling equipment", "Industrial trucks", "Engineered systems", "Storage racks"], 0, "Bulk material handling."],
+      [2, "AS/RS is an example of", ["Engineered systems", "Hand trucks", "Hoppers", "Silos"], 0, "An automated engineered system."],
+      [2, "Engineered systems are the most expensive and intricate category.", TF, 0, "Yes, and need research before investing."],
+      [2, "Side-loaders are for spaces where conventional trucks are too narrow.", TF, 1, "Too wide."],
+      [2, "Lights-out facilities are", ["Automation that works in the dark", "Night shifts", "Unlit racks", "Power cuts"], 0, "Warehouse automation that can operate in the dark."],
+      [3, "The seller’s invoice to the buyer, needed to clear customs", ["Commercial Invoice", "Packing List", "Sea Waybill", "Arrival Notice"], 0, "Commercial Invoice."],
+      [3, "The Bill of Lading is", ["A transportation contract", "A payment pledge", "A plant report", "A count sheet"], 0, "It is the transportation contract."],
+      [3, "A Sea Waybill is negotiable.", TF, 1, "It is not negotiable."],
+      [3, "A Phytosanitary Certificate shows plants are free from", ["Regulated pests", "Duty", "Damage", "Rust"], 0, "Regulated pests."],
+      [3, "An ISF must be filed how long before sailing from the last origin port?", ["24 hours", "24 days", "2 hours", "7 days"], 0, "24 hours."],
+      [3, "A bank’s pledge to pay the exporter on behalf of the importer", ["Letter of Credit", "Air Waybill", "Certificate of Origin", "Packing List"], 0, "Letter of Credit."],
+      [3, "Document made on receiving goods into the warehouse", ["GRN", "Dispatch slip", "Daily Activity Report", "Quarantine log"], 0, "Goods Receipt Note."],
+      [3, "Which sheet records counted quantity, system quantity and variance?", ["Inventory Count Sheet", "Material Issue Slip", "Shipping label", "GRN"], 0, "Inventory Count Sheets."],
+      [3, "Damaged goods awaiting a decision are recorded in", ["Quarantine and Rejection Logs", "Packing list", "Invoice", "Arrival Notice"], 0, "Quarantine and Rejection Logs."],
+      [3, "The Air Waybill is issued in non-negotiable form.", TF, 0, "Correct."],
+      [3, "A Material Issue Slip is prepared when", ["Materials go to production or other departments", "Goods arrive", "Ships sail", "Orders are placed"], 0, "Issue from warehouse."]
+    ];
+
+    const names = ["Unit 1.1", "Unit 1.2", "Unit 1.3", "Unit 1.4"];
+    let total = 0;
+    let done = 0;
+
+    function updateProgressUI() {
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      $("#pg").style.width = pct + "%";
+      const sbLbl = $("#sbProgLbl");
+      const sbFill = $("#sbProgFill");
+      if (sbLbl) sbLbl.textContent = done + " / " + total + " (" + pct + "%)";
+      if (sbFill) sbFill.style.width = pct + "%";
+    }
+
+    function flow(k) {
+      const [t, s, tag] = FLOW[k];
+      const w = H("div", "section-card reveal");
+      w.innerHTML =
+        '<div class="flow-header">' +
+        '  <div><h3>' + t + '</h3><span class="tag ex">' + tag.split(" – ")[0] + "</span><small>" + tag.split(" – ")[1] + "</small></div>" +
+        '  <div class="flow-controls">' +
+        '    <button type="button" class="flow-btn" data-act="prev">◀ Prev</button>' +
+        '    <button type="button" class="flow-btn primary" data-act="play">⏸ Pause</button>' +
+        '    <button type="button" class="flow-btn" data-act="next">Next ▶</button>' +
+        "  </div>" +
+        "</div>";
+
+      const f = H("div", "fl");
+      const p = H("p", "fi", s[0][2]);
+      let i = 0;
+      let playing = true;
+
+      const ns = s.map((x, j) => {
+        const n = H("div", "nd", "<i>" + x[0] + "</i><b>" + x[1] + "</b>");
+        n.onclick = () => on(j);
+        f.append(n);
+        if (j < s.length - 1) f.append(H("span", "ar", "➜"));
+        return n;
+      });
+
+      function on(j) {
+        i = (j + s.length) % s.length;
+        ns.forEach((n, y) => n.classList.toggle("on", y === i));
+        p.style.opacity = "0.4";
+        p.textContent = s[i][2];
+        requestAnimationFrame(() => { p.style.opacity = "1"; });
+      }
+
+      on(0);
+      let timer = setInterval(() => {
+        if (playing) on(i + 1);
+      }, 2800);
+
+      const playBtn = w.querySelector('[data-act="play"]');
+      w.querySelector('[data-act="prev"]').onclick = () => on(i - 1);
+      w.querySelector('[data-act="next"]').onclick = () => on(i + 1);
+      playBtn.onclick = () => {
+        playing = !playing;
+        playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+      };
+
+      w.append(f, p);
+      return w;
+    }
+
+    function pan(k) {
+      const [t, it] = PAN[k];
+      const w = H("div", "section-card reveal");
+      w.innerHTML =
+        '<div class="pan-head">' +
+        '  <div><h3>' + t + '</h3><span class="tag">Key facts</span><small>Tap a card to open it.</small></div>' +
+        '  <button type="button" class="pan-toggle-all">Expand all</button>' +
+        "</div>";
+
+      const g = H("div", "pg");
+      const cards = it.map((x) => {
+        const c = H("div", "c sx", '<div class="c-head"><b>' + x[0] + '</b><span class="c-chev">▾</span></div><p>' + x[1] + "</p>");
+        c.onclick = () => c.classList.toggle("open");
+        g.append(c);
+        return c;
+      });
+
+      const toggleBtn = w.querySelector(".pan-toggle-all");
+      toggleBtn.onclick = () => {
+        const anyClosed = cards.some((c) => !c.classList.contains("open"));
+        cards.forEach((c) => c.classList.toggle("open", anyClosed));
+        toggleBtn.textContent = anyClosed ? "Collapse all" : "Expand all";
+      };
+
+      w.append(g);
+      return w;
+    }
+
+    function quiz(list, box) {
+      let sc = 0;
+      let n = 0;
+
+      function renderQuiz() {
+        sc = 0;
+        n = 0;
+        box.innerHTML = "";
+        const hd = H(
+          "div",
+          "quiz-top",
+          '<b>Score: <span class="q-sc">0 / 0</span> of ' + list.length + '</b><button type="button" class="quiz-retry">↻ Reset Quiz</button>'
+        );
+        hd.querySelector(".quiz-retry").onclick = renderQuiz;
+        box.append(hd);
+        const scSpan = hd.querySelector(".q-sc");
+
+        list.forEach((q, i) => {
+          const d = H("div", "q sx reveal");
+          d.innerHTML =
+            "<b>" + (i + 1) + ". " + q[1] + "</b>" +
+            q[2].map((o, j) => '<label><input type="radio" name="' + box.id + i + '" value="' + j + '"> <span>' + o + "</span></label>").join("") +
+            '<button type="button" class="go">Submit</button><div class="fb"></div>';
+          const b = d.querySelector(".go");
+          const fb = d.querySelector(".fb");
+          b.onclick = () => {
+            const r = d.querySelector("input:checked");
+            if (!r) {
+              fb.className = "fb no";
+              fb.textContent = "Pick an option first.";
+              return;
+            }
+            const ok = +r.value === q[3];
+            n++;
+            if (ok) sc++;
+            b.disabled = true;
+            d.querySelectorAll("input").forEach((x) => (x.disabled = true));
+            fb.className = "fb " + (ok ? "ok" : "no");
+            fb.textContent = (ok ? "✅ Correct. " : "❌ Not quite. Answer: " + q[2][q[3]] + ". ") + q[4];
+            scSpan.textContent = sc + " / " + n;
+          };
+          box.append(d);
+        });
+        observeReveals();
+      }
+
+      renderQuiz();
+    }
+
+    const m = $("#m");
+    const sb = $("#sb");
+
+    // Sidebar header metadata + nav container
+    sb.append(
+      H(
+        "div",
+        "sb-book-meta",
+        "<strong>LSC Participant Handbook</strong><span>Ref: LSC/Q3201 · v2.0 · NSQF Level 3<br>Supply Chain Associate</span>"
+      )
+    );
+    const sbNav = H("div", "sb-nav");
+    sb.append(sbNav);
+
+    const navLinks = [];
+    function nav(id, t) {
+      const a = Object.assign(H("a", "nav-item", t), { href: "#" + id });
+      a.dataset.target = id;
+      a.onclick = () => {
+        document.body.classList.remove("mob-open");
+      };
+      sbNav.append(a);
+      navLinks.push(a);
+    }
+
+    nav("home", "🏠 Home");
+
+    // Hero Introduction
+    const hero = H(
+      "section",
+      "",
+      '<div class="hero" id="home">' +
+      '  <div class="hero-grid">' +
+      '    <div>' +
+      '      <span class="hero-kicker">📘 LSC/Q3201 · Version 2.0 · NSQF Level 3</span>' +
+      '      <h1>Supply Chain Associate</h1>' +
+      '      <p>Beginner-friendly interactive notes with animated flows, flashcards and ' + Q.length + ' practice questions.</p>' +
+      '      <div class="st"><span>📘 4 units</span><span>🧠 ' + Q.length + ' questions</span><span>🃏 ' + G.length + ' flashcards</span></div>' +
+      '      <div class="hero-unit-jumps">' +
+      '        <a href="#u1">Unit 1.1</a><a href="#u2">Unit 1.2</a><a href="#u3">Unit 1.3</a><a href="#u4">Unit 1.4</a><a href="#fl">Flashcards</a><a href="#ts">Chapter Test</a>' +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="hero-thumb">' +
+      '      <img src="assets/images/lsc-participant-handbook-cover.jpg" alt="LSC Participant Handbook cover">' +
+      "    </div>" +
+      "  </div>" +
+      "</div>"
+    );
+    m.append(hero);
+
+    const searchStatus = H(
+      "div",
+      "search-status-bar",
+      '<span id="seStatusTxt">Filtering notes…</span><button type="button" id="seReset">Show all notes</button>'
+    );
+    m.append(searchStatus);
+
+    m.append(flow("sc"));
+
+    U.forEach((u, ui) => {
+      nav(u[0], u[1].split(" – ")[0]);
+      const s = H("section");
+      s.id = u[0];
+      s.append(H("h2", "unit-title", '<span>' + u[1] + '</span><span class="unit-badge">' + u[3].length + (u[3].length === 1 ? " topic" : " topics") + "</span>"));
+
+      u[2].forEach((k) => {
+        if (k === "bars") {
+          s.append(
+            H(
+              "div",
+              "section-card reveal",
+              '<h3>Share of freight modes in India</h3><span class="tag">Key facts</span>' +
+              '<div class="bar-track"><div class="bar" data-w="60%" style="width:60%">Land 60%</div></div>' +
+              '<div class="bar-track"><div class="bar" data-w="33%" style="width:33%">Rail 33%</div></div>' +
+              '<div class="bar-track"><div class="bar" data-w="7%" style="width:7%;min-width:90px">Water 7%</div></div>'
+            )
+          );
+        } else if (k === "svg") {
+          s.append(
+            H(
+              "div",
+              "section-card reveal",
+              '<h3>Warehouse layout</h3><span class="tag ex">Example</span>' +
+              '<div class="svg-box"><svg viewBox="0 0 400 150" width="100%" role="img" aria-label="Warehouse with racks and a moving forklift">' +
+              '<rect width="400" height="150" fill="#cfd8ee" rx="10"/>' +
+              '<g fill="#1d4e89"><rect x="20" y="10" width="360" height="5"/><rect x="20" y="40" width="360" height="5"/><rect x="20" y="70" width="360" height="5"/></g>' +
+              '<g fill="#ff7a1a"><rect x="30" y="0" width="30" height="10"/><rect x="90" y="24" width="30" height="16"/><rect x="170" y="54" width="30" height="16"/><rect x="250" y="24" width="30" height="16"/><rect x="320" y="54" width="30" height="16"/><rect x="40" y="54" width="30" height="16"/></g>' +
+              '<text x="24" y="100" font-size="11" font-weight="700" fill="#0b2545">Racks (storage)</text>' +
+              '<line x1="20" y1="122" x2="380" y2="122" stroke="#1d4e89" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>' +
+              '<g class="fk"><text x="30" y="138" font-size="30">🚜</text></g>' +
+              '<text x="260" y="140" font-size="11" font-weight="700" fill="#0b2545">Forklift route</text>' +
+              "</svg></div>" +
+              "<small>Racks use vertical space; forklifts and pallet trucks move goods between receiving, storage and dispatch.</small>"
+            )
+          );
+        } else if (FLOW[k]) {
+          s.append(flow(k));
+        } else {
+          s.append(pan(k));
+        }
+      });
+
+      s.append(H("h3", "sub-title", "Topic notes"));
+
+      u[3].forEach((t, ti) => {
+        const topicId = u[0] + "-t" + ti;
+        total++;
+        const isDone = !!savedState.done[topicId];
+        if (isDone) done++;
+
+        const d = H("details", "tp sx reveal" + (isDone ? " completed" : ""));
+        d.open = ui === 0 && total < 3;
+        d.innerHTML =
+          "<summary>" + t[0] + "</summary>" +
+          '<p><span class="tag">Key fact</span>' + t[1] + "</p>" +
+          "<ul>" + t[2].split("|").map((x) => "<li>" + x + "</li>").join("") + "</ul>" +
+          '<p><span class="tag ex">Example</span>' + t[3] + "</p>" +
+          '<div class="rv">⚡ Revise: ' + t[4] + "</div>" +
+          '<label class="topic-done-label"><input type="checkbox"' + (isDone ? " checked" : "") + "> Mark as completed</label>";
+
+        d.querySelector("input").onchange = (e) => {
+          const checked = e.target.checked;
+          if (checked && !savedState.done[topicId]) {
+            savedState.done[topicId] = true;
+            done++;
+          } else if (!checked && savedState.done[topicId]) {
+            delete savedState.done[topicId];
+            done--;
+          }
+          d.classList.toggle("completed", checked);
+          persistProgress();
+          updateProgressUI();
+        };
+        s.append(d);
+      });
+
+      const qb = H("div");
+      qb.id = "qz" + ui;
+      s.append(H("h2", "unit-title", "<span>Practice – " + names[ui] + '</span><span class="unit-badge">' + Q.filter((q) => q[0] === ui).length + " questions</span>"));
+      quiz(Q.filter((q) => q[0] === ui), qb);
+      s.append(qb);
+      m.append(s);
+    });
+
+    nav("fl", "🃏 Flashcards");
+    nav("ts", "📝 Chapter test");
+
+    // Sidebar progress widget
+    const sbProg = H(
+      "div",
+      "sb-progress-card",
+      '<div class="sb-progress-head"><span>Chapter Progress</span><span id="sbProgLbl">0 / ' + total + "</span></div>" +
+      '<div class="sb-progress-bar"><div class="sb-progress-fill" id="sbProgFill"></div></div>' +
+      '<button type="button" class="sb-reset-btn" id="resetNotesBtn">Reset Topic Progress</button>'
+    );
+    sbProg.querySelector("#resetNotesBtn").onclick = () => {
+      savedState.done = {};
+      done = 0;
+      persistProgress();
+      document.querySelectorAll(".tp").forEach((el) => {
+        el.classList.remove("completed");
+        const cb = el.querySelector('input[type="checkbox"]');
+        if (cb) cb.checked = false;
+      });
+      updateProgressUI();
+    };
+    sb.append(sbProg);
+    updateProgressUI();
+
+    // Flashcards section
+    const fs = H("section");
+    fs.id = "fl";
+    fs.append(
+      H("h2", "unit-title", '<span>Flashcards and glossary</span><span class="unit-badge">' + G.length + " cards</span>"),
+      H(
+        "div",
+        "fc-toolbar",
+        '<small>Tap a card to flip it.</small><div style="display:flex;gap:8px"><button type="button" class="flow-btn" id="flipAllFc">Flip all</button><button type="button" class="flow-btn" id="resetFc">Reset cards</button></div>'
+      )
+    );
+    const gg = H("div", "pg");
+    const fcCards = G.map((g) => {
+      const c = H("div", "fc sx", "<div><u>" + g[0] + "</u><u>" + g[1] + "</u></div>");
+      c.onclick = () => c.classList.toggle("f");
+      gg.append(c);
+      return c;
+    });
+    fs.append(gg);
+    m.append(fs);
+
+    $("#flipAllFc").onclick = () => {
+      const anyUnflipped = fcCards.some((c) => !c.classList.contains("f"));
+      fcCards.forEach((c) => c.classList.toggle("f", anyUnflipped));
+    };
+    $("#resetFc").onclick = () => fcCards.forEach((c) => c.classList.remove("f"));
+
+    // Chapter test section
+    const ts = H("section");
+    ts.id = "ts";
+    ts.append(H("h2", "unit-title", '<span>Chapter test – mixed questions</span><span class="unit-badge">20 random questions</span>'));
+    const tb = H("div");
+    const tg = H("button", "go", "Start a new 20-question test");
+    tg.style.cssText = "background:#ff7a1a;color:#fff;border:0;border-radius:11px;padding:11px 20px;font-weight:700;margin-bottom:14px;box-shadow:0 8px 20px rgba(255,122,26,0.3)";
+    tg.onclick = () => {
+      tb.innerHTML = "";
+      tb.id = "ct" + Math.floor(Math.random() * 100000);
+      quiz([...Q].sort(() => Math.random() - 0.5).slice(0, 20), tb);
+    };
+    ts.append(tg, tb);
+    m.append(ts);
+
+    /* ================= SIDEBAR TOGGLE & MOBILE DRAWER ================= */
+    $("#mn").onclick = () => {
+      if (window.innerWidth <= 860) {
+        document.body.classList.toggle("mob-open");
+      } else {
+        document.body.classList.toggle("hide");
+      }
+    };
+    $("#sbBackdrop").onclick = () => document.body.classList.remove("mob-open");
+
+    /* ================= SEARCH FILTERING ================= */
+    function runSearch() {
+      const v = $("#se").value.trim().toLowerCase();
+      $("#seClr").classList.toggle("show", v.length > 0);
+      let shown = 0;
+      const items = document.querySelectorAll(".sx");
+      items.forEach((x) => {
+        const match = !v || x.textContent.toLowerCase().includes(v);
+        x.classList.toggle("hid", !match);
+        if (match) shown++;
+      });
+      if (v) {
+        searchStatus.classList.add("show");
+        $("#seStatusTxt").textContent = 'Showing ' + shown + ' matching note items for "' + $("#se").value.trim() + '"';
+      } else {
+        searchStatus.classList.remove("show");
+      }
+    }
+
+    $("#se").oninput = runSearch;
+    $("#seClr").onclick = () => {
+      $("#se").value = "";
+      runSearch();
+      $("#se").focus();
+    };
+    $("#seReset").onclick = () => {
+      $("#se").value = "";
+      runSearch();
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        $("#se").focus();
+      } else if (e.key === "Escape" && document.activeElement === $("#se")) {
+        $("#se").value = "";
+        runSearch();
+        $("#se").blur();
+      }
+    });
+
+    /* ================= SCROLL SPY & REVEAL ================= */
+    const spyTargets = ["home", "u1", "u2", "u3", "u4", "fl", "ts"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    function updateActiveNav() {
+      const pos = window.scrollY + 140;
+      let activeId = "home";
+      spyTargets.forEach((el) => {
+        if (el.offsetTop <= pos) activeId = el.id;
+      });
+      navLinks.forEach((a) => a.classList.toggle("active", a.dataset.target === activeId));
+    }
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    function revealVisibleInViewport() {
+      document.querySelectorAll(".reveal:not(.visible)").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 250) {
+          el.classList.add("visible");
+        }
+      });
+    }
+
+    function observeReveals() {
+      const els = document.querySelectorAll(".reveal:not(.visible)");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) {
+                en.target.classList.add("visible");
+                io.unobserve(en.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: "200px 0px" }
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add("visible"));
+      }
+      revealVisibleInViewport();
+    }
+    window.addEventListener("scroll", revealVisibleInViewport, { passive: true });
+    window.addEventListener("hashchange", () => setTimeout(revealVisibleInViewport, 80));
+    observeReveals();
+
+    // Ensure hash navigation works cleanly on initial load / refresh
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+      }
+    }
+  </script>
+</body>
+</html>

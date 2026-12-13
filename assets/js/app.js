@@ -101,7 +101,7 @@
     });
   });
 
-  const sections = ["home", "materials", "ecosystem", "about"]
+  const sections = ["home", "materials", "learning-hub", "ecosystem", "about"]
     .map(function (id) {
       return document.getElementById(id);
     })

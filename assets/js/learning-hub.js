@@ -1,0 +1,331 @@
+(function () {
+  "use strict";
+
+  /**
+   * Scalable catalog for the Supply Chain Learning Hub.
+   * Add new books or chapters here without changing layout or rendering code.
+   */
+  const LIBRARY_BOOKS = [
+    {
+      id: "lsc-q3201",
+      title: "LSC Participant Handbook",
+      learningMaterial: "Supply Chain Associate",
+      cover: "assets/images/lsc-participant-handbook-cover.jpg",
+      coverAlt: "LSC Participant Handbook cover — Logistics Skill Council Supply Chain Associate NSQF Level 3",
+      sector: "Logistics",
+      subSector: "Supply Chain",
+      occupation: "In-plant Logistics, Transport Management",
+      referenceId: "LSC/Q3201",
+      version: "2.0",
+      nsqfLevel: "3",
+      storageKey: "lsc_sca_notes_v1",
+      totalTopics: 8,
+      chapters: [
+        {
+          number: "Chapter 1",
+          title: "Supply Chain Associate – Interactive Study Notes",
+          description:
+            "Interactive study notes covering India's logistics sector, the associate job role, warehouse MHEs, in-plant and transport documents, 14 flashcards, and 52 practice questions across 4 units.",
+          href: "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html",
+          stats: ["4 Units", "14 Flashcards", "52 Practice Questions"],
+          unitsSummary: "Unit 1.1 Components & Sub-Sectors · Unit 1.2 Job Role · Unit 1.3 Warehouse MHEs · Unit 1.4 Documents"
+        }
+      ]
+    }
+  ];
+
+  const gridEl = document.getElementById("learningHubGrid");
+  const countBadgeEl = document.getElementById("hubBookCount");
+  const hubSearchWrap = document.getElementById("hubSearchWrap");
+  const hubSearchInput = document.getElementById("hubSearch");
+  const hubClearBtn = document.getElementById("hubClearSearch");
+  const hubEmptyEl = document.getElementById("hubEmptyState");
+  const hubResetBtn = document.getElementById("hubResetSearchBtn");
+
+  if (!gridEl) return;
+
+  let activeBookId = parseBookIdFromHash();
+
+  function parseBookIdFromHash() {
+    const h = window.location.hash || "";
+    const match = h.match(/^#learning-hub\/([^/]+)$/);
+    return match ? decodeURIComponent(match[1]) : null;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getBookProgress(book) {
+    let completed = 0;
+    try {
+      const raw = localStorage.getItem(book.storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.done && typeof parsed.done === "object") {
+          completed = Object.values(parsed.done).filter(Boolean).length;
+        }
+      }
+    } catch (e) {
+      completed = 0;
+    }
+    const clamped = Math.min(completed, book.totalTopics);
+    const percent = book.totalTopics > 0 ? Math.round((clamped / book.totalTopics) * 100) : 0;
+    return { completed: clamped, total: book.totalTopics, percent: percent };
+  }
+
+  /* Outer Book Card: Clean library view without exposing chapters/units outside */
+  function renderOuterBookCard(book) {
+    const progress = getBookProgress(book);
+    const chapterCount = book.chapters.length;
+
+    return (
+      '<article class="hub-book-card hub-book-card-outer" data-book-id="' + escapeHtml(book.id) + '" tabindex="0" role="button" aria-label="Open ' + escapeHtml(book.title) + '">' +
+      '  <div class="hub-book-layout">' +
+      '    <div class="hub-cover-col">' +
+      '      <div class="hub-cover-frame">' +
+      '        <img src="' + escapeHtml(book.cover) + '" alt="' + escapeHtml(book.coverAlt) + '" loading="lazy">' +
+      "      </div>" +
+      '      <div class="hub-cover-badges">' +
+      '        <span class="hub-badge hub-badge-navy">Ref: ' + escapeHtml(book.referenceId) + "</span>" +
+      '        <span class="hub-badge hub-badge-orange">NSQF Level ' + escapeHtml(book.nsqfLevel) + "</span>" +
+      '        <span class="hub-badge hub-badge-teal">v' + escapeHtml(book.version) + "</span>" +
+      "      </div>" +
+      "    </div>" +
+      '    <div class="hub-info-col">' +
+      '      <div class="hub-book-top">' +
+      '        <div>' +
+      '          <span class="hub-kicker">Featured Handbook · ' + escapeHtml(book.learningMaterial) + "</span>" +
+      '          <h3 class="hub-book-title">' + escapeHtml(book.title) + "</h3>" +
+      "        </div>" +
+      '        <button type="button" class="hub-open-btn" data-open-book="' + escapeHtml(book.id) + '">' +
+      '          <span>' + (progress.completed > 0 ? "Continue Book" : "Open Book") + "</span>" +
+      '          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '            <path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path>' +
+      "          </svg>" +
+      "        </button>" +
+      "      </div>" +
+      '      <dl class="hub-meta-grid">' +
+      '        <div class="hub-meta-cell"><dt>Sector</dt><dd>' + escapeHtml(book.sector) + "</dd></div>" +
+      '        <div class="hub-meta-cell"><dt>Sub-Sector</dt><dd>' + escapeHtml(book.subSector) + "</dd></div>" +
+      '        <div class="hub-meta-cell"><dt>Occupation</dt><dd>' + escapeHtml(book.occupation) + "</dd></div>" +
+      '        <div class="hub-meta-cell"><dt>Reference ID</dt><dd>' + escapeHtml(book.referenceId) + "</dd></div>" +
+      '        <div class="hub-meta-cell"><dt>Version</dt><dd>' + escapeHtml(book.version) + "</dd></div>" +
+      '        <div class="hub-meta-cell"><dt>NSQF Level</dt><dd>Level ' + escapeHtml(book.nsqfLevel) + "</dd></div>" +
+      '        <div class="hub-meta-cell hub-meta-wide"><dt>Learning Material</dt><dd>' + escapeHtml(book.learningMaterial) + " · " + chapterCount + (chapterCount === 1 ? " Chapter" : " Chapters") + "</dd></div>" +
+      "      </dl>" +
+      '      <div class="hub-progress-box">' +
+      '        <div class="hub-progress-row">' +
+      '          <span>Overall Progress: <strong>' + progress.completed + " of " + progress.total + " topics completed</strong></span>" +
+      '          <strong class="hub-progress-pct">' + progress.percent + "%</strong>" +
+      "        </div>" +
+      '        <div class="hub-progress-track"><div class="hub-progress-fill" style="width:' + progress.percent + '%"></div></div>' +
+      "      </div>" +
+      '      <div class="hub-click-hint">Click to open this handbook and view chapters &rarr;</div>' +
+      "    </div>" +
+      "  </div>" +
+      "</article>"
+    );
+  }
+
+  /* Inside Book View: Shown after clicking a book, displaying its chapters */
+  function renderBookInterior(book) {
+    const progress = getBookProgress(book);
+
+    const chaptersHtml = book.chapters
+      .map(function (ch) {
+        const statsHtml = ch.stats
+          .map(function (st) {
+            return '<span class="hub-stat-tag">' + escapeHtml(st) + "</span>";
+          })
+          .join("");
+
+        return (
+          '<a class="hub-chapter-card" href="' + ch.href + '">' +
+          '  <div class="hub-chapter-head">' +
+          '    <div>' +
+          '      <span class="hub-chapter-num">' + escapeHtml(ch.number) + "</span>" +
+          '      <h4 class="hub-chapter-title">' + escapeHtml(ch.title) + "</h4>" +
+          "    </div>" +
+          '    <div class="hub-chapter-stats">' + statsHtml + "</div>" +
+          "  </div>" +
+          '  <p class="hub-chapter-desc">' + escapeHtml(ch.description) + "</p>" +
+          '  <div class="hub-chapter-footer">' +
+          '    <span class="hub-chapter-units-summary">' + escapeHtml(ch.unitsSummary) + "</span>" +
+          '    <span class="hub-chapter-cta">' + (progress.completed > 0 ? "Continue Chapter" : "Open Chapter") + " &rarr;</span>" +
+          "  </div>" +
+          "</a>"
+        );
+      })
+      .join("");
+
+    return (
+      '<div class="hub-interior">' +
+      '  <div class="hub-interior-topbar">' +
+      '    <button type="button" class="hub-back-btn" id="hubBackToBooks">&larr; Back to All Books</button>' +
+      '    <span class="hub-breadcrumb">Supply Chain Learning Hub / <strong>' + escapeHtml(book.title) + "</strong></span>" +
+      "  </div>" +
+      '  <div class="hub-book-card hub-interior-card">' +
+      '    <div class="hub-book-layout">' +
+      '      <div class="hub-cover-col">' +
+      '        <div class="hub-cover-frame">' +
+      '          <img src="' + escapeHtml(book.cover) + '" alt="' + escapeHtml(book.coverAlt) + '">' +
+      "        </div>" +
+      '        <div class="hub-cover-badges">' +
+      '          <span class="hub-badge hub-badge-navy">Ref: ' + escapeHtml(book.referenceId) + "</span>" +
+      '          <span class="hub-badge hub-badge-orange">NSQF Level ' + escapeHtml(book.nsqfLevel) + "</span>" +
+      '          <span class="hub-badge hub-badge-teal">v' + escapeHtml(book.version) + "</span>" +
+      "        </div>" +
+      "      </div>" +
+      '      <div class="hub-info-col">' +
+      '        <div>' +
+      '          <span class="hub-kicker">' + escapeHtml(book.sector) + " · " + escapeHtml(book.subSector) + "</span>" +
+      '          <h3 class="hub-book-title">' + escapeHtml(book.title) + "</h3>" +
+      '          <p class="hub-interior-sub">Learning Material: <strong>' + escapeHtml(book.learningMaterial) + "</strong> · Occupation: " + escapeHtml(book.occupation) + "</p>" +
+      "        </div>" +
+      '        <div class="hub-progress-box">' +
+      '          <div class="hub-progress-row">' +
+      '            <span>Book Progress: <strong>' + progress.completed + " of " + progress.total + " topics completed</strong></span>" +
+      '            <strong class="hub-progress-pct">' + progress.percent + "%</strong>" +
+      "          </div>" +
+      '          <div class="hub-progress-track"><div class="hub-progress-fill" style="width:' + progress.percent + '%"></div></div>' +
+      "        </div>" +
+      '        <div class="hub-chapters-wrap">' +
+      '          <div class="hub-chapters-heading">Chapters (' + book.chapters.length + ") — Select a chapter to start learning</div>" +
+      '          <div class="hub-chapters-list">' + chaptersHtml + "</div>" +
+      "        </div>" +
+      "      </div>" +
+      "    </div>" +
+      "  </div>" +
+      "</div>"
+    );
+  }
+
+  function openBook(bookId, updateHash) {
+    activeBookId = bookId;
+    if (updateHash) {
+      try {
+        history.pushState(null, "", "#learning-hub/" + encodeURIComponent(bookId));
+      } catch (e) {
+        window.location.hash = "learning-hub/" + encodeURIComponent(bookId);
+      }
+    }
+    render();
+  }
+
+  function closeBook(updateHash) {
+    activeBookId = null;
+    if (updateHash) {
+      try {
+        history.pushState(null, "", "#learning-hub");
+      } catch (e) {
+        window.location.hash = "learning-hub";
+      }
+    }
+    render();
+  }
+
+  function render() {
+    const selectedBook = activeBookId
+      ? LIBRARY_BOOKS.find(function (b) { return b.id === activeBookId; })
+      : null;
+
+    if (selectedBook) {
+      if (hubSearchWrap) hubSearchWrap.style.display = "none";
+      if (hubEmptyEl) hubEmptyEl.classList.remove("show");
+      gridEl.innerHTML = renderBookInterior(selectedBook);
+
+      const backBtn = document.getElementById("hubBackToBooks");
+      if (backBtn) {
+        backBtn.addEventListener("click", function () {
+          closeBook(true);
+        });
+      }
+      return;
+    }
+
+    if (hubSearchWrap) hubSearchWrap.style.display = "";
+
+    const query = (hubSearchInput ? hubSearchInput.value : "").trim().toLowerCase();
+    const filtered = LIBRARY_BOOKS.filter(function (book) {
+      if (!query) return true;
+      const hay = [
+        book.title,
+        book.learningMaterial,
+        book.sector,
+        book.subSector,
+        book.occupation,
+        book.referenceId
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(query);
+    });
+
+    gridEl.innerHTML = filtered.map(renderOuterBookCard).join("");
+
+    gridEl.querySelectorAll(".hub-book-card-outer").forEach(function (card) {
+      const id = card.getAttribute("data-book-id");
+      card.addEventListener("click", function () {
+        openBook(id, true);
+      });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openBook(id, true);
+        }
+      });
+    });
+
+    if (countBadgeEl) {
+      countBadgeEl.textContent =
+        filtered.length + " " + (filtered.length === 1 ? "Book" : "Books") + " Available";
+    }
+
+    if (hubEmptyEl) {
+      hubEmptyEl.classList.toggle("show", filtered.length === 0);
+    }
+
+    if (hubClearBtn) {
+      hubClearBtn.classList.toggle("visible", query.length > 0);
+    }
+  }
+
+  render();
+
+  if (hubSearchInput) {
+    hubSearchInput.addEventListener("input", render);
+  }
+
+  if (hubClearBtn && hubSearchInput) {
+    hubClearBtn.addEventListener("click", function () {
+      hubSearchInput.value = "";
+      render();
+      hubSearchInput.focus();
+    });
+  }
+
+  if (hubResetBtn && hubSearchInput) {
+    hubResetBtn.addEventListener("click", function () {
+      hubSearchInput.value = "";
+      render();
+      hubSearchInput.focus();
+    });
+  }
+
+  window.addEventListener("hashchange", function () {
+    activeBookId = parseBookIdFromHash();
+    render();
+  });
+
+  window.addEventListener("popstate", function () {
+    activeBookId = parseBookIdFromHash();
+    render();
+  });
+
+  window.addEventListener("focus", render);
+})();

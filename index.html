@@ -25,6 +25,7 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a class="nav-link active" href="#home" data-section="home">Home</a>
         <a class="nav-link" href="#materials" data-section="materials">Study Materials</a>
+        <a class="nav-link" href="#learning-hub" data-section="learning-hub">Learning Hub</a>
         <a class="nav-link" href="#ecosystem" data-section="ecosystem">Operations Map</a>
         <a class="nav-link" href="#about" data-section="about">About</a>
       </nav>
@@ -68,6 +69,7 @@
     <div class="mobile-menu" id="mobileMenu">
       <a class="nav-link" href="#home" data-section="home">Home</a>
       <a class="nav-link" href="#materials" data-section="materials">Study Materials</a>
+      <a class="nav-link" href="#learning-hub" data-section="learning-hub">Learning Hub</a>
       <a class="nav-link" href="#ecosystem" data-section="ecosystem">Operations Map</a>
       <a class="nav-link" href="#about" data-section="about">About</a>
     </div>
@@ -480,8 +482,50 @@
       </div>
     </section>
 
+    <!-- ================= SUPPLY CHAIN LEARNING HUB SECTION ================= -->
+    <section class="section section-alt" id="learning-hub">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">Structured Book Library</span>
+            <h2 class="section-title">Supply Chain Learning Hub</h2>
+            <p class="section-sub">Explore official participant handbooks, chapter-wise study notes, interactive diagrams, flashcards, and practice banks.</p>
+          </div>
+        </div>
+
+        <div class="search-bar-wrap reveal" id="hubSearchWrap">
+          <div class="search-input-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="hubSearch"
+              class="search-input"
+              placeholder="Filter library by book title, reference ID (e.g. LSC/Q3201), unit, or topic..."
+              aria-label="Filter library books and chapters"
+              autocomplete="off"
+            >
+            <button type="button" id="hubClearSearch" class="search-clear" aria-label="Clear library search">&times;</button>
+          </div>
+          <div class="search-meta">
+            <span class="match-badge" id="hubBookCount">1 Book · 1 Chapter</span>
+          </div>
+        </div>
+
+        <div class="hub-library-grid" id="learningHubGrid"></div>
+
+        <div class="empty-state" id="hubEmptyState" role="status" aria-live="polite">
+          <h3>No matching books or chapters found</h3>
+          <p>Try searching for <strong>LSC</strong>, <strong>LSC/Q3201</strong>, <strong>Supply Chain Associate</strong>, or <strong>Unit 1.1</strong>.</p>
+          <button type="button" class="btn btn-primary" id="hubResetSearchBtn">Show All Library Books</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= SUPPLY CHAIN & LOGISTICS VISUAL SHOWCASE ================= -->
-    <section class="section section-alt" id="ecosystem">
+    <section class="section" id="ecosystem">
       <div class="wrap">
         <div class="section-header reveal">
           <div>
@@ -589,7 +633,7 @@
     </section>
 
     <!-- ================= ABOUT SECTION ================= -->
-    <section class="section" id="about">
+    <section class="section section-alt" id="about">
       <div class="wrap">
         <div class="about-grid">
           <div class="about-copy reveal">
@@ -661,6 +705,7 @@
           <div class="footer-links">
             <a href="#home">Home</a>
             <a href="#materials">Study Materials</a>
+            <a href="#learning-hub">Supply Chain Learning Hub</a>
             <a href="#ecosystem">Operations Map</a>
             <a href="#about">About This Learning Hub</a>
           </div>
@@ -669,6 +714,7 @@
         <div class="footer-col">
           <h4>Study Resources</h4>
           <div class="footer-links">
+            <a href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html">LSC Participant Handbook · Supply Chain Associate</a>
             <a href="SCA.html" target="_blank" rel="noopener noreferrer">Supply Chain Interactive Learning &#8599;</a>
             <a href="Logistics%20EXIM%20Interview%20Prep.html" target="_blank" rel="noopener noreferrer">Logistics &amp; EXIM Study Material &#8599;</a>
             <a href="SCA_Role_Guide.html" target="_blank" rel="noopener noreferrer">Supply Chain Associate – Role Guide &#8599;</a>
@@ -684,5 +730,6 @@
   </footer>
 
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/learning-hub.js"></script>
 </body>
 </html>
