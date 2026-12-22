@@ -5,7 +5,8 @@
   const PROGRESS_CONFIG = [
     { cardId: "card-sca", storageKey: "scil_progress_v1", total: 62 },
     { cardId: "card-exim", storageKey: "lip_progress_v1", total: 98 },
-    { cardId: "card-role", storageKey: "sca_role_progress_v1", total: 14 }
+    { cardId: "card-role", storageKey: "sca_role_progress_v1", total: 14 },
+    { cardId: "card-mock-interview", storageKey: "scl_mock_interview_v1", total: 100 }
   ];
 
   const html = document.documentElement;

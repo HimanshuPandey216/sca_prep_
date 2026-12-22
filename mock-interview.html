@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Supply Chain Associate – Mock Interview Question Bank (100 Questions) across HR, Supply Chain Knowledge, Excel, and Real-Case Scenarios.">
+  <title>Supply Chain Associate – Mock Interview (100 Questions) | SupplyChain Learn</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/mock-interview.css">
+</head>
+<body>
+  <a class="skip-link" href="#miControls">Skip to Mock Interview Questions</a>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="SupplyChain Learn Home">
+        <img class="brand-logo" src="assets/images/logo.svg" alt="SupplyChain Learn Logo" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">SupplyChain Learn</span>
+          <span class="brand-tag">Your Complete Supply Chain Study Hub</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="mi-back-btn" href="index.html#materials">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span>Back to Dashboard</span>
+        </a>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg id="themeIconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mi-main">
+    <!-- ================= HERO & PROGRESS ================= -->
+    <section class="mi-hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap mi-hero-inner">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Supply Chain Associate · Mock Interview Question Bank
+        </span>
+
+        <h1>Supply Chain Associate – <span class="accent">Mock Interview (100 Questions)</span></h1>
+        <p class="mi-hero-sub">
+          Practice all 100 Supply Chain Associate interview questions across five structured sections: Introduction &amp; HR, Supply Chain Knowledge, Excel, Warehouse Real-Case Scenarios, and Excel &amp; MIS Reporting. Click any question to reveal its answer.
+        </p>
+
+        <div class="mi-stats-grid">
+          <div class="mi-stat-card">
+            <div class="mi-stat-value" id="miStatTotal">100</div>
+            <div class="mi-stat-label">Total Questions</div>
+          </div>
+          <div class="mi-stat-card">
+            <div class="mi-stat-value">5</div>
+            <div class="mi-stat-label">Interview Sections (A–E)</div>
+          </div>
+          <div class="mi-stat-card">
+            <div class="mi-stat-value" id="miStatViewed">0 / 100</div>
+            <div class="mi-stat-label">Questions Viewed</div>
+          </div>
+          <div class="mi-stat-card">
+            <div class="mi-stat-value" id="miStatDone">0 / 100</div>
+            <div class="mi-stat-label">Marked Completed / Revised</div>
+          </div>
+        </div>
+
+        <div class="mi-progress-panel">
+          <div class="mi-progress-top">
+            <span id="miProgressBarPct">0 of 100 completed (0%)</span>
+            <div class="mi-progress-actions">
+              <span class="mi-progress-pct" id="miStatPct">0%</span>
+              <button type="button" class="mi-reset-progress-btn" id="miResetProgressBtn">Reset Progress</button>
+            </div>
+          </div>
+          <div class="mi-progress-track">
+            <div class="mi-progress-fill" id="miProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEARCH, FILTER & QUESTIONS ================= -->
+    <section class="mi-workspace" id="miControls">
+      <div class="wrap">
+        <div class="mi-controls-card">
+          <div class="mi-search-row">
+            <div class="search-input-box">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="miSearch"
+                class="search-input"
+                placeholder="Search by keyword or question number (e.g. Q42, GRN, PivotTable, FIFO, 5S)..."
+                aria-label="Search mock interview questions by keyword or question number"
+                autocomplete="off"
+              >
+              <button type="button" id="miClearSearch" class="search-clear" aria-label="Clear search">&times;</button>
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            </div>
+
+            <div class="mi-toolbar-btns">
+              <span class="match-badge" id="miMatchCount">Showing 100 of 100 questions</span>
+              <button type="button" class="mi-action-btn" id="expandAllBtn">Expand All</button>
+              <button type="button" class="mi-action-btn" id="collapseAllBtn">Collapse All</button>
+            </div>
+          </div>
+
+          <div class="mi-section-pills" id="miSectionPills" role="navigation" aria-label="Section filter"></div>
+        </div>
+
+        <div class="mi-sections-wrap" id="miSectionsWrap"></div>
+
+        <div class="empty-state" id="miEmptyState" role="status" aria-live="polite">
+          <h3>No matching interview questions found</h3>
+          <p>Try searching for terms like <strong>Q1</strong>, <strong>GRN</strong>, <strong>MHE</strong>, <strong>PivotTable</strong>, or <strong>FIFO</strong>.</p>
+          <button type="button" class="btn btn-primary" id="miResetSearchBtn">Show All 100 Questions</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <img class="brand-logo" src="assets/images/logo.svg" alt="SupplyChain Learn Logo" width="38" height="38">
+            <span class="brand-name">SupplyChain Learn</span>
+          </div>
+          <p class="tagline">Your Complete Supply Chain Study Hub</p>
+          <p class="footer-quote">"Learn the concepts. Understand the processes. Explore the industry."</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Navigation</h4>
+          <div class="footer-links">
+            <a href="index.html#materials">&larr; Back to Dashboard</a>
+            <a href="#section-a">Section A: Introduction &amp; HR</a>
+            <a href="#section-b">Section B: Supply Chain Knowledge</a>
+            <a href="#section-c">Section C: Excel</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Scenario Sections</h4>
+          <div class="footer-links">
+            <a href="#section-d">Section D: Warehouse &amp; Supply Chain</a>
+            <a href="#section-e">Section E: Excel &amp; MIS Reporting</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>SupplyChain Learn · Your Complete Supply Chain Study Hub</span>
+        <span>Mock Interview Question Bank (100 Questions)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/mock-interview-data.js"></script>
+  <script src="assets/js/mock-interview.js"></script>
+</body>
+</html>

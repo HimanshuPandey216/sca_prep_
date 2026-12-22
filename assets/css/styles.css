@@ -646,7 +646,7 @@ h1, h2, h3, h4 {
 /* Cards Grid */
 .materials-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 
@@ -690,6 +690,10 @@ h1, h2, h3, h4 {
 
 .material-card[data-accent="indigo"] .card-banner {
   background: linear-gradient(135deg, #0b1f3a 0%, #1a3b6e 58%, #0f766e 100%);
+}
+
+.material-card[data-accent="emerald"] .card-banner {
+  background: linear-gradient(135deg, #0b1f3a 0%, #143f6b 55%, #0d9488 100%);
 }
 
 .card-banner::after {

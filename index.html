@@ -291,11 +291,11 @@
             <kbd class="search-kbd" aria-hidden="true">/</kbd>
           </div>
           <div class="search-meta">
-            <span class="match-badge" id="matchCount">Showing 3 of 3 materials</span>
+            <span class="match-badge" id="matchCount">Showing 4 of 4 materials</span>
           </div>
         </div>
 
-        <!-- Three Independent Study Material Cards -->
+        <!-- Study Material Cards -->
         <div class="materials-grid" id="materialsGrid">
           <!-- CARD 1: SCA.html -->
           <article class="material-card reveal" id="card-sca" data-accent="teal">
@@ -471,13 +471,68 @@
               </a>
             </div>
           </article>
+
+          <!-- CARD 4: mock-interview.html -->
+          <article class="material-card reveal" id="card-mock-interview" data-accent="emerald">
+            <div class="card-banner">
+              <div class="card-banner-top">
+                <span class="card-badge">5 Sections · 100 Q&amp;As</span>
+                <span class="card-file-pill">Mock Interview</span>
+              </div>
+              <div class="card-illustration" aria-hidden="true">
+                <svg viewBox="0 0 260 100" fill="none">
+                  <!-- Interview & Knowledge Q&A Illustration -->
+                  <rect x="22" y="16" width="128" height="68" rx="10" fill="#0b1f3a" stroke="#5eead4" stroke-width="1.6"/>
+                  <circle cx="48" cy="40" r="11" fill="#14b8a6"/>
+                  <text x="48" y="44" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">Q</text>
+                  <line x1="68" y1="35" x2="134" y2="35" stroke="#e2f1ff" stroke-width="2.6" stroke-linecap="round"/>
+                  <line x1="68" y1="47" x2="122" y2="47" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>
+                  <line x1="38" y1="64" x2="132" y2="64" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+                  <!-- Answer / Score Card -->
+                  <rect x="164" y="22" width="74" height="58" rx="10" fill="#133866" stroke="#7dd3fc" stroke-width="1.5"/>
+                  <text x="201" y="46" text-anchor="middle" fill="#5eead4" font-size="16" font-weight="800" font-family="sans-serif">100</text>
+                  <text x="201" y="61" text-anchor="middle" fill="#e2f1ff" font-size="9" font-weight="700" font-family="sans-serif">Q &amp; A BANK</text>
+                  <rect x="178" y="67" width="46" height="4" rx="2" fill="#14b8a6"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">Mock Interview – 100 Questions</h3>
+              <p class="card-desc">Practice 100 Supply Chain Associate interview questions and answers across HR, Supply Chain knowledge, Excel, warehouse scenarios, and MIS reporting.</p>
+
+              <div class="card-tags">
+                <span class="topic-chip">HR &amp; Supply Chain</span>
+                <span class="topic-chip">Excel &amp; MIS</span>
+                <span class="topic-chip">Real-Case Scenarios</span>
+              </div>
+
+              <div class="card-progress">
+                <div class="progress-row">
+                  <span data-progress-label>Ready to start</span>
+                  <strong data-progress-pct>0%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" data-progress-fill></div>
+                </div>
+              </div>
+
+              <a class="card-cta" href="mock-interview.html">
+                <span>Start Mock Interview</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
         </div>
 
         <!-- Empty Search State -->
         <div class="empty-state" id="emptyState" role="status" aria-live="polite">
           <h3>No matching study materials found</h3>
-          <p>Try searching for terms like <strong>Supply Chain</strong>, <strong>Warehouse</strong>, <strong>EXIM</strong>, or <strong>Associate</strong>.</p>
-          <button type="button" class="btn btn-primary" id="resetSearchBtn">Show All 3 Study Materials</button>
+          <p>Try searching for terms like <strong>Supply Chain</strong>, <strong>Warehouse</strong>, <strong>EXIM</strong>, <strong>Mock Interview</strong>, or <strong>Associate</strong>.</p>
+          <button type="button" class="btn btn-primary" id="resetSearchBtn">Show All 4 Study Materials</button>
         </div>
       </div>
     </section>
