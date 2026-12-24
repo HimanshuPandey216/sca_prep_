@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Theory for Exim — Export shipment workflow, terminology, key EXIM documents, Incoterms 2020, payment terms, Indian EXIM framework, and an India-to-Dubai sample export case study.">
+  <title>Theory for Exim | SupplyChain Learn</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/mock-interview.css">
+  <link rel="stylesheet" href="assets/css/exim-executive.css">
+  <link rel="stylesheet" href="assets/css/theory-for-exim.css">
+</head>
+<body>
+  <a class="skip-link" href="#teWorkspace">Skip to Theory for Exim Content</a>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="SupplyChain Learn Home">
+        <img class="brand-logo" src="assets/images/logo.svg" alt="SupplyChain Learn Logo" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">SupplyChain Learn</span>
+          <span class="brand-tag">Your Complete Supply Chain Study Hub</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="mi-back-btn" href="index.html#materials">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span>Back to Dashboard</span>
+        </a>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg id="themeIconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="te-main">
+    <!-- ================= HERO ================= -->
+    <section class="te-hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap te-hero-inner">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          EXIM Fundamentals &amp; Practical Export Walkthrough
+        </span>
+        <h1>Theory for <span class="accent">Exim</span></h1>
+        <p class="te-hero-sub">
+          Understand the end-to-end export shipment flow, key EXIM roles and terminology, essential trade documents, Incoterms 2020, payment terms, the Indian regulatory framework, and a complete India-to-Dubai sample export case study.
+        </p>
+
+        <div class="te-stats">
+          <div class="te-stat">
+            <div class="te-stat-val">6</div>
+            <div class="te-stat-lbl">Core Theory Sections</div>
+          </div>
+          <div class="te-stat">
+            <div class="te-stat-val">Step 0–9</div>
+            <div class="te-stat-lbl">India to Dubai Case Study</div>
+          </div>
+          <div class="te-stat">
+            <div class="te-stat-val" id="teStatDone">0 / 18</div>
+            <div class="te-stat-lbl">Sections Completed</div>
+          </div>
+          <div class="te-stat">
+            <div class="te-stat-val" id="teStatPct">0%</div>
+            <div class="te-stat-lbl">Reading Progress</div>
+          </div>
+        </div>
+
+        <div class="mi-progress-panel">
+          <div class="mi-progress-top">
+            <span id="teProgressBarPct">0 of 18 sections completed (0%)</span>
+            <button type="button" class="mi-reset-progress-btn" id="teResetProgressBtn">Reset Progress</button>
+          </div>
+          <div class="mi-progress-track">
+            <div class="mi-progress-fill" id="teProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORKSPACE ================= -->
+    <section class="te-workspace" id="teWorkspace">
+      <div class="wrap">
+        <div class="te-controls-card">
+          <div class="search-input-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="teSearch"
+              class="search-input"
+              placeholder="Search Theory for Exim (e.g. FOB, ICEGATE, LUT, e-BRC, Dubai, D/P)..."
+              aria-label="Search Theory for Exim sections"
+              autocomplete="off"
+            >
+            <button type="button" id="teClearSearch" class="search-clear" aria-label="Clear search">&times;</button>
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="mi-toolbar-btns">
+            <span class="match-badge" id="teMatchCount">Showing 18 of 18 sections</span>
+            <button type="button" class="mi-action-btn" id="teExpandAll">Expand All</button>
+            <button type="button" class="mi-action-btn" id="teCollapseAll">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="te-layout">
+          <aside class="te-sidebar" id="teSidebarNav" aria-label="Topic navigation"></aside>
+
+          <div>
+            <div class="te-sections-stack" id="teSectionsStack"></div>
+
+            <div class="empty-state" id="teEmptyState" role="status" aria-live="polite">
+              <h3>No matching sections found</h3>
+              <p>Try searching for <strong>Incoterms</strong>, <strong>FOB</strong>, <strong>IEC</strong>, <strong>LUT</strong>, or <strong>Dubai</strong>.</p>
+              <button type="button" class="btn btn-primary" id="teResetSearchBtn">Show All 18 Sections</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <img class="brand-logo" src="assets/images/logo.svg" alt="SupplyChain Learn Logo" width="38" height="38">
+            <span class="brand-name">SupplyChain Learn</span>
+          </div>
+          <p class="tagline">Your Complete Supply Chain Study Hub</p>
+          <p class="footer-quote">"Learn the concepts. Understand the processes. Explore the industry."</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portal Navigation</h4>
+          <div class="footer-links">
+            <a href="index.html#materials">&larr; Back to Dashboard</a>
+            <a href="logistics-exim-hub.html">Logistics &amp; EXIM Study Material</a>
+            <a href="mock-interview.html">Mock Interview – 100 Questions</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Theory for Exim</h4>
+          <div class="footer-links">
+            <a href="#sec-flow">Export Shipment Flow</a>
+            <a href="#sec-incoterms">Incoterms 2020 &amp; Payment Terms</a>
+            <a href="#case-scenario">Sample Export (India to Dubai)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>SupplyChain Learn · Your Complete Supply Chain Study Hub</span>
+        <span>Theory for Exim</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/theory-for-exim-data.js"></script>
+  <script src="assets/js/theory-for-exim.js"></script>
+</body>
+</html>
