@@ -1,0 +1,182 @@
+/* ================= LOGISTICS & EXIM HUB PAGE ================= */
+.exhub-hero {
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    radial-gradient(860px 380px at 90% -10%, rgba(20, 184, 166, 0.36), transparent 65%),
+    radial-gradient(600px 320px at 5% 95%, rgba(56, 189, 248, 0.24), transparent 65%),
+    linear-gradient(135deg, #0b1f3a 0%, #143766 55%, #18447d 100%);
+  padding: 46px 0 40px;
+}
+
+[data-theme="dark"] .exhub-hero {
+  background:
+    radial-gradient(860px 380px at 90% -10%, rgba(20, 184, 166, 0.28), transparent 65%),
+    radial-gradient(600px 320px at 5% 95%, rgba(56, 189, 248, 0.18), transparent 65%),
+    linear-gradient(135deg, #061020 0%, #0d2446 60%, #123361 100%);
+}
+
+.exhub-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.exhub-hero h1 {
+  font-size: clamp(28px, 3.8vw, 44px);
+  line-height: 1.14;
+  margin-bottom: 12px;
+}
+
+.exhub-hero-sub {
+  color: #d6e4f7;
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.exhub-section {
+  padding: 56px 0 72px;
+}
+
+.exhub-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.exhub-tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.exhub-tile:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(20, 184, 166, 0.6);
+}
+
+.exhub-tile-banner {
+  position: relative;
+  padding: 24px 24px 20px;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.exhub-tile[data-accent="cyan"] .exhub-tile-banner {
+  background: linear-gradient(135deg, #0b1f3a 0%, #153c73 56%, #0284c7 100%);
+}
+
+.exhub-tile[data-accent="teal"] .exhub-tile-banner {
+  background: linear-gradient(135deg, #0b1f3a 0%, #114569 54%, #0d9488 100%);
+}
+
+.exhub-tile-banner::after {
+  content: "";
+  position: absolute;
+  right: -36px;
+  top: -36px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(94, 234, 212, 0.14);
+  pointer-events: none;
+}
+
+.exhub-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.exhub-tile-art {
+  position: relative;
+  z-index: 1;
+  height: 132px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition);
+}
+
+.exhub-tile:hover .exhub-tile-art {
+  transform: scale(1.02);
+}
+
+.exhub-tile-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.exhub-tile-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.exhub-tile-title {
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.exhub-tile-desc {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.exhub-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.exhub-mini-stat {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.exhub-mini-stat strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.exhub-mini-stat span {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .exhub-tiles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .exhub-stats-row {
+    grid-template-columns: 1fr;
+  }
+}
