@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Module 4: Line Feeding Operations | LSC Participant Handbook</title>
+  <meta name="description" content="Official Module 4 / Chapter 4 (LSC/N3206) Interactive Study Notes for LSC Participant Handbook (LSC/Q3201, NSQF Level 3) – Line Feeding Operations across Units 4.1 to 4.3, animated flows, SVG diagrams, flashcards, and practice quizzes.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-soft: #eaf0fa;
+      --card: #ffffff;
+      --ink: #14213d;
+      --mut: #5b6785;
+      --navy: #0b2545;
+      --navy-2: #163d6e;
+      --or: #ff7a1a;
+      --or-2: #e66100;
+      --or-soft: rgba(255, 122, 26, 0.14);
+      --ln: #dde3f0;
+      --ok: #1a9d5c;
+      --ok-soft: rgba(26, 157, 92, 0.14);
+      --bad: #d64045;
+      --bad-soft: rgba(214, 64, 69, 0.12);
+      --shadow-sm: 0 4px 14px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 12px 30px rgba(11, 37, 69, 0.1);
+      --shadow-lg: 0 20px 48px rgba(11, 37, 69, 0.16);
+      --sb-w: 280px;
+      --hd-h: 64px;
+      --tr: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0a1628;
+        --bg-soft: #0f203a;
+        --card: #12233f;
+        --ink: #e8edf8;
+        --mut: #9fb0d0;
+        --ln: #25395e;
+        --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+        --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a1628;
+      --bg-soft: #0f203a;
+      --card: #12233f;
+      --ink: #e8edf8;
+      --mut: #9fb0d0;
+      --ln: #25395e;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--hd-h) + 20px);
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ================= TOP HEADER ================= */
+    header.top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      min-height: var(--hd-h);
+      background: linear-gradient(90deg, #0b2545, #143968);
+      color: #ffffff;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 16px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      box-shadow: 0 4px 20px rgba(7, 19, 37, 0.32);
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .hub-back:hover {
+      background: var(--or);
+      border-color: var(--or);
+      transform: translateY(-1px);
+    }
+
+    .hub-back img {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+    }
+
+    .mod-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e4edfc;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .mod-pill-link:hover,
+    .mod-pill-link.active {
+      background: var(--or);
+      border-color: var(--or);
+      color: #ffffff;
+    }
+
+    .brand-title {
+      flex: 1;
+      font-weight: 800;
+      font-size: 15.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1.6;
+      max-width: 280px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 62px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      outline: none;
+      font-size: 14px;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .search-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .search-wrap input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--or);
+    }
+
+    .search-wrap input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-wrap .mag {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .search-wrap .clr {
+      position: absolute;
+      right: 34px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 13px;
+      display: none;
+      place-items: center;
+    }
+
+    .search-wrap .clr.show {
+      display: grid;
+    }
+
+    .search-wrap kbd {
+      position: absolute;
+      right: 10px;
+      font-size: 11px;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 1px 6px;
+      border-radius: 5px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .ib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 7px 11px;
+      min-width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .ib:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    #pg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      width: 0;
+      transition: width 0.4s ease;
+    }
+
+    /* ================= SIDEBAR ================= */
+    #sb {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sb-w);
+      background: linear-gradient(180deg, #0b2545 0%, #091d36 100%);
+      color: #ffffff;
+      padding: calc(var(--hd-h) + 14px) 14px 20px;
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    body.hide #sb {
+      transform: translateX(-100%);
+    }
+
+    .sb-book-meta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .sb-book-meta strong {
+      display: block;
+      color: #ffb15e;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .sb-book-meta span {
+      color: #cbd7ee;
+    }
+
+    .sb-group-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8faad2;
+      padding: 8px 10px 2px;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #sb a.nav-item,
+    #sb button.nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #cfd8ee;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr), transform var(--tr);
+    }
+
+    #sb a.nav-item:hover,
+    #sb button.nav-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    #sb a.nav-item.active,
+    #sb button.nav-item.active {
+      background: var(--or);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(255, 122, 26, 0.35);
+    }
+
+    .sb-done-mark {
+      font-size: 11px;
+      font-weight: 800;
+      color: #5eead4;
+      flex-shrink: 0;
+    }
+
+    .sb-nav-item.active .sb-done-mark {
+      color: #ffffff;
+    }
+
+    .sb-progress-card {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
+    .sb-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e6eefc;
+    }
+
+    .sb-progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .sb-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      transition: width 0.45s ease;
+    }
+
+    .sb-reset-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #d6e2f8;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr);
+    }
+
+    .sb-reset-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .sb-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 15, 30, 0.55);
+      z-index: 25;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    main {
+      margin-left: var(--sb-w);
+      padding: calc(var(--hd-h) + 22px) 28px 64px;
+      max-width: calc(1140px + var(--sb-w));
+      transition: margin-left 0.3s ease;
+    }
+
+    body.hide main {
+      margin-left: 0;
+      margin-inline: auto;
+      max-width: 1140px;
+    }
+
+    .search-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--or);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+    }
+
+    .search-status-bar.show {
+      display: flex;
+    }
+
+    .search-status-bar button {
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(640px 280px at 90% 0%, rgba(255, 122, 26, 0.28), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 60%, #1d4e89 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 165px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 177, 94, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd3a3;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.5vw, 38px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dce7fa;
+      max-width: 680px;
+    }
+
+    .st {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .st span {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(11, 37, 69, 0.55);
+      color: #ffffff;
+      transition: transform var(--tr), background var(--tr), border-color var(--tr);
+    }
+
+    .hero-btn.primary {
+      background: linear-gradient(135deg, var(--or), var(--or-2));
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(255, 122, 26, 0.35);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      background: var(--or);
+      border-color: var(--or);
+    }
+
+    .hero-thumb {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(5, 14, 30, 0.42);
+      border: 2px solid rgba(255, 177, 94, 0.5);
+    }
+
+    .hero-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* ================= SECTION & TOPIC TILES ================= */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 16px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    h2.unit-title {
+      color: var(--or);
+      margin: 34px 0 10px;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ln);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .unit-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--or-soft);
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .unit-badge {
+      color: #ffb15e;
+    }
+
+    .obj-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .obj-list li {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .topic-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .topic-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr);
+    }
+
+    .topic-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--or);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topic-tile.completed {
+      border-left: 5px solid var(--ok);
+    }
+
+    .topic-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topic-num-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .topic-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--mut);
+    }
+
+    .topic-tile.completed .topic-status-pill {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .topic-tile h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .topic-tile p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mut);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .topic-tile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--ln);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .topic-tile-foot {
+      color: #ffb15e;
+    }
+
+    /* ================= TOPIC DETAIL PAGE & PREV/NEXT BAR ================= */
+    .topic-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 15px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topic-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr), transform var(--tr);
+    }
+
+    .nav-pill-btn:hover:not(:disabled) {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill-btn.primary {
+      background: linear-gradient(135deg, var(--or), var(--or-2));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .nav-pill-btn.primary:hover:not(:disabled) {
+      background: var(--or-2);
+    }
+
+    .nav-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .topic-header-card {
+      background:
+        radial-gradient(520px 220px at 95% 0%, rgba(255, 122, 26, 0.25), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topic-header-card h1 {
+      margin: 6px 0 6px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.2;
+    }
+
+    .topic-header-card p {
+      margin: 0;
+      color: #d6e4fa;
+      max-width: 720px;
+      font-size: 15px;
+    }
+
+    .topic-done-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background var(--tr), border-color var(--tr);
+      flex-shrink: 0;
+    }
+
+    .topic-done-label.is-done {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .topic-done-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* ================= CONTENT BLOCKS, CARDS & TABLES ================= */
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 9px;
+      margin-right: 6px;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .tag.ex {
+      background: var(--or);
+    }
+
+    .rv {
+      background: var(--or-soft);
+      border-left: 4px solid var(--or);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 14px 0 4px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .info-card {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 15px;
+      transition: transform var(--tr), border-color var(--tr);
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--or);
+    }
+
+    .info-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    :root[data-theme="dark"] .info-card h4 {
+      color: #ffb15e;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--mut);
+      line-height: 1.55;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+    }
+
+    table.lsc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 520px;
+    }
+
+    table.lsc-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, var(--navy), var(--navy-2));
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    table.lsc-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--ln);
+      vertical-align: top;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    table.lsc-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.lsc-table tbody tr:hover td {
+      background: var(--or-soft);
+    }
+
+    .detail-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-item {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .detail-item h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--navy);
+    }
+
+    :root[data-theme="dark"] .detail-item h4 {
+      color: #ffb15e;
+    }
+
+    .detail-item p {
+      margin: 0;
+      font-size: 14.3px;
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    /* ================= ANIMATED PROCESS FLOWS ================= */
+    .flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .flow-header h3 {
+      margin: 0;
+    }
+
+    .flow-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-btn {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr);
+    }
+
+    .flow-btn:hover,
+    .flow-btn.primary {
+      background: var(--or);
+      color: #ffffff;
+      border-color: var(--or);
+    }
+
+    .fl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .nd {
+      background: var(--bg);
+      border: 2px solid var(--ln);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      min-width: 96px;
+      flex: 1 1 110px;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr), background var(--tr);
+      color: var(--ink);
+    }
+
+    .nd i {
+      display: block;
+      font-style: normal;
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .nd b {
+      font-size: 12.5px;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .nd:hover {
+      border-color: var(--or);
+      transform: translateY(-3px);
+    }
+
+    .nd.on {
+      border-color: var(--or);
+      background: var(--card);
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(255, 122, 26, 0.25);
+    }
+
+    .ar {
+      color: var(--or);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .fi {
+      background: var(--bg);
+      border-left: 4px solid var(--or);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 0;
+      min-height: 50px;
+      color: var(--ink);
+      font-weight: 500;
+      transition: opacity 0.25s ease;
+    }
+
+    /* ================= SVG DIAGRAM BOXES ================= */
+    .svg-box {
+      border-radius: 14px;
+      overflow-x: auto;
+      border: 1px solid var(--ln);
+      margin-top: 12px;
+      background: #0b2545;
+      padding: 12px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes dashAnim {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .anim-dash {
+      stroke-dasharray: 6 6;
+      animation: dashAnim 1.4s linear infinite;
+    }
+
+    /* ================= FLASHCARDS & EXERCISES ================= */
+    .pg {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .fc {
+      perspective: 900px;
+      height: 152px;
+      cursor: pointer;
+    }
+
+    .fc > div {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .fc.f > div {
+      transform: rotateY(180deg);
+    }
+
+    .fc u {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(0deg);
+      text-decoration: none;
+      background: linear-gradient(135deg, #0b2545, #173f73);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .fc u::before {
+      content: "TERM · TAP TO FLIP";
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .fc u + u {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #ff7a1a, #e66100);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .fc u + u::before {
+      content: "DEFINITION";
+      opacity: 0.85;
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-retry {
+      background: var(--navy);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quiz-retry:hover {
+      background: var(--or);
+    }
+
+    .q {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .q b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .q label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background var(--tr);
+    }
+
+    .q label:hover {
+      background: var(--or-soft);
+    }
+
+    .q .go,
+    .fib-btn {
+      margin-top: 8px;
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 16px;
+      font-weight: 700;
+      transition: transform var(--tr), background var(--tr);
+    }
+
+    .q .go:hover:not(:disabled),
+    .fib-btn:hover {
+      background: var(--or-2);
+      transform: translateY(-1px);
+    }
+
+    .q .go:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .fib-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--ln);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14.5px;
+      margin: 4px 8px 4px 0;
+    }
+
+    .fb {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .fb.ok { color: var(--ok); }
+    .fb.no { color: var(--bad); }
+
+    .vid-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .vid-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: border-color var(--tr), transform var(--tr);
+    }
+
+    :root[data-theme="dark"] .vid-link {
+      color: #ffb15e;
+    }
+
+    .vid-link:hover {
+      border-color: var(--or);
+      transform: translateY(-2px);
+    }
+
+    .hid {
+      display: none !important;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      #sb {
+        transform: translateX(-100%);
+      }
+
+      body.mob-open #sb {
+        transform: translateX(0);
+      }
+
+      body.mob-open .sb-backdrop {
+        display: block;
+      }
+
+      main {
+        margin-left: 0;
+        padding: calc(var(--hd-h) + 16px) 16px 48px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-thumb {
+        max-width: 170px;
+      }
+
+      .hub-back span,
+      .mod-pill-link {
+        display: none;
+      }
+
+      .search-wrap {
+        max-width: 210px;
+      }
+    }
+
+    @media print {
+      #sb, header.top-bar, .sb-backdrop, .flow-controls, .quiz-retry, .topic-nav-bar {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <button class="ib" id="mn" type="button" aria-label="Toggle sidebar">☰</button>
+    <a class="hub-back" href="index.html#learning-hub/lsc-q3201" title="Back to Supply Chain Associate Book in Learning Hub">
+      <img src="assets/images/logo.svg" alt="SupplyChain Learn">
+      <span>← Handbook</span>
+    </a>
+    <a class="mod-pill-link" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html" title="Open Module 1 / Chapter 1">Module 1</a>
+    <a class="mod-pill-link" href="Module_2_Loading_Unloading_and_Receiving.html" title="Open Module 2 / Chapter 2">Module 2</a>
+    <a class="mod-pill-link" href="Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html" title="Open Module 3 / Chapter 3">Module 3</a>
+    <button type="button" class="mod-pill-link active" id="hdMod4IndexBtn" title="Module 4 Topic Index">Module 4</button>
+    <b class="brand-title">⚙️ 4. Line Feeding Operations</b>
+    <div class="search-wrap">
+      <span class="mag" aria-hidden="true">🔍</span>
+      <input id="se" type="search" placeholder="Search Module 4…" aria-label="Search Module 4 notes" autocomplete="off">
+      <button type="button" class="clr" id="seClr" aria-label="Clear search">&times;</button>
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <button class="ib" id="th" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">🌓</button>
+    <button class="ib" type="button" onclick="window.print()" aria-label="Print notes" title="Print notes">🖨</button>
+    <div id="pg"></div>
+  </header>
+
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+  <nav id="sb" aria-label="Module 4 topics navigation"></nav>
+  <main id="m"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = (s) => document.querySelector(s);
+      const H = (t, c, h) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        e.innerHTML = h || "";
+        return e;
+      };
+
+      const HUB_THEME_KEY = "scl_hub_theme_v1";
+      const MOD4_PROGRESS_KEY = "lsc_sca_mod4_v1";
+
+      /* ================= THEME SYNC ================= */
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(HUB_THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      }
+      initTheme();
+
+      $("#th").onclick = () => {
+        const r = document.documentElement;
+        const next = r.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        r.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem(HUB_THEME_KEY, next);
+        } catch (e) {}
+      };
+
+      /* ================= INDEPENDENT PROGRESS PERSISTENCE ================= */
+      let savedState = { done: {} };
+      try {
+        const raw = JSON.parse(localStorage.getItem(MOD4_PROGRESS_KEY));
+        if (raw && typeof raw === "object" && raw.done) {
+          savedState = raw;
+        }
+      } catch (e) {}
+
+      function persistProgress() {
+        try {
+          localStorage.setItem(MOD4_PROGRESS_KEY, JSON.stringify(savedState));
+        } catch (e) {}
+      }
+
+      /* ================= OFFICIAL CHAPTER 4 DATA (LSC/N3206 · Pages 71–87) ================= */
+      const LEARNING_OUTCOMES = [
+        "1. Describe the procedures for obtaining kitting lists, identifying missing components, and following the BOM for assembly.",
+        "2. List the necessary PPE for different types of goods and work environments to ensure safety.",
+        "3. Explain the correct methods for using MHE to safely transport goods to designated areas in line feeding and material return processes.",
+        "4. Detail the correct process for feeding materials to the assembly line and the need for timely deliveries to maintain workflow.",
+        "5. Explain how to accurately document kitting activities, returns, and discrepancies, and report this information to supervisors for effective process management."
+      ];
+
+      const TOPICS = [
+        {
+          id: "4.1.1",
+          hash: "topic-4-1-1",
+          unitNumber: "Unit 4.1",
+          unitTitle: "Unit 4.1 - Material Handling Equipment",
+          unitObjectives: [
+            "1. Discuss material handling equipment?",
+            "2. Discuss the different types of material handling equipment for picking"
+          ],
+          number: "4.1.1",
+          title: "Material Handling Equipment",
+          pdfPages: "Pages 73–75",
+          shortDesc: "Core objectives of MHE, 6 general principles for selecting safe & effective equipment, 6 quintessential selection parameters, and 6 operational benefits.",
+          highlights: ["6 Selection Principles", "6 Selection Parameters", "6 Practice Questions"]
+        },
+        {
+          id: "4.1.2",
+          hash: "topic-4-1-2",
+          unitNumber: "Unit 4.1",
+          unitTitle: "Unit 4.1 - Material Handling Equipment",
+          unitObjectives: [
+            "1. Discuss material handling equipment?",
+            "2. Discuss the different types of material handling equipment for picking"
+          ],
+          number: "4.1.2",
+          title: "Different types of Material Handling Equipment's",
+          pdfPages: "Pages 75–76",
+          shortDesc: "4 major MHE classifications (Storage & Handling, Engineered systems, Industrial trucks, Bulk Material Handling) plus 7 common equipment types including cranes, AGVs, and material lifts.",
+          highlights: ["4 MHE Classes", "7 Common MHE Tools", "6 Practice Questions"]
+        },
+        {
+          id: "4.2.1",
+          hash: "topic-4-2-1",
+          unitNumber: "Unit 4.2",
+          unitTitle: "Unit 4.2 - Introduction to Kitting",
+          unitObjectives: [
+            "1. Describe the Kitting process",
+            "2. Discuss the advantages of Kitting"
+          ],
+          number: "4.2.1",
+          title: "Kitting Process",
+          pdfPages: "Pages 77–78",
+          shortDesc: "Definition of Kitting vs. Sub-assemblies, custom made-to-order consolidation, lead-time & error elimination, simplified kit labelling & pricing, and 6 key kitting principles.",
+          highlights: ["Kitting vs. Sub-assembly", "6 Kitting Principles", "6 Practice Questions"]
+        },
+        {
+          id: "4.2.2",
+          hash: "topic-4-2-2",
+          unitNumber: "Unit 4.2",
+          unitTitle: "Unit 4.2 - Introduction to Kitting",
+          unitObjectives: [
+            "1. Describe the Kitting process",
+            "2. Discuss the advantages of Kitting"
+          ],
+          number: "4.2.2",
+          title: "Advantages of Kitting Process",
+          pdfPages: "Page 78",
+          shortDesc: "Six strategic business & shop-floor advantages of Kitting: Complexity reduction, Efficiency, Quality, Inventory management (SKU consolidation), Scalability, and Revenue.",
+          highlights: ["6 Core Advantages", "SKU Reduction", "4 Practice Questions"]
+        },
+        {
+          id: "4.3.1",
+          hash: "topic-4-3-1",
+          unitNumber: "Unit 4.3",
+          unitTitle: "Unit 4.3 - Line feeding operations",
+          unitObjectives: [
+            "1. Describe the Line feeding process",
+            "2. Discuss the line feed preparation"
+          ],
+          number: "4.3.1",
+          title: "Line Feeding Process (System, Modes & Policy)",
+          pdfPages: "Pages 80–81",
+          shortDesc: "Mix-model & JIT assembly lines, 4 feeding modes (Continuous, Batch, Sequential, Kitting), centralization trade-off, and official Fig. 4.3.1 System Structure & Fig. 4.3.2 Policy.",
+          highlights: ["4 Feeding Modes", "Figs. 4.3.1 & 4.3.2", "6 Practice Questions"]
+        },
+        {
+          id: "4.3.2",
+          hash: "topic-4-3-2",
+          unitNumber: "Unit 4.3",
+          unitTitle: "Unit 4.3 - Line feeding operations",
+          unitObjectives: [
+            "1. Describe the Line feeding process",
+            "2. Discuss the line feed preparation"
+          ],
+          number: "4.3.2",
+          title: "Line Feeding Process (5 Steps & 5 Principles)",
+          pdfPages: "Pages 82–83",
+          shortDesc: "Preparation area replenishment between two line feeds, PPC initiation, 5 aligned steps (Planning [Static vs. Dynamic], Routing, Scheduling, Dispatch, Execution), and 5 key principles.",
+          highlights: ["5 Execution Steps", "Static vs. Dynamic Plan", "6 Practice Questions"]
+        },
+        {
+          id: "4.3.3",
+          hash: "topic-4-3-3",
+          unitNumber: "Unit 4.3",
+          unitTitle: "Unit 4.3 - Line feeding operations",
+          unitObjectives: [
+            "1. Describe the Line feeding process",
+            "2. Discuss the line feed preparation"
+          ],
+          number: "4.3.3",
+          title: "Line Feeding and Return of Rejected/Unused Materials",
+          pdfPages: "Pages 83–84",
+          shortDesc: "Closing the assembly-line loop: empty container collection & storage, returning rejected/non-conforming goods, returning excess stock under FIFO/FEFO, end-of-day reports, and MHE parking/charging.",
+          highlights: ["Returns & FIFO/FEFO", "MHE Battery Care", "6 Practice Questions"]
+        },
+        {
+          id: "summary",
+          hash: "topic-summary",
+          unitNumber: "Summary & Exercise",
+          unitTitle: "Chapter 4 Summary, Flashcards & Practice Exercise",
+          unitObjectives: [
+            "Review the complete Module 4 Chapter Summary (Page 85).",
+            "Master all 14 key-term flashcards, the official 13-item Handbook Exercise (4 MCQs, 4 Blanks, 5 True/False on pages 85–86), and a 20-question Mixed Chapter Test."
+          ],
+          number: "Summary & Exercise",
+          title: "Chapter Summary, Flashcards & Handbook Exercise",
+          pdfPages: "Pages 85–86",
+          shortDesc: "Official Chapter Summary, 14 flashcards, 13 Handbook Exercise questions (MCQs, Fill in the Blanks, True/False), p. 86 video links, and a 20-question Mixed Chapter Test.",
+          highlights: ["14 Flashcards", "Handbook Exercise (13 items)", "20-Q Mixed Chapter Test"]
+        }
+      ];
+
+      const LINE_FEED_5_FLOW = [
+        ["🗓️", "1. Planning", "Decides what will be fed for the next cycle via visual charts; uses Static planning (no process change) or Dynamic planning (considers process step changes)."],
+        ["🗺️", "2. Routing", "Decides the optimal, most economical physical journey of parts from storage to preparation area and finally to the assembly line."],
+        ["⏱️", "3. Scheduling", "Exact sequence of parts to feed to the assembly line; inaccurate scheduling directly causes production losses."],
+        ["📤", "4. Dispatch", "Allocates the order of jobs to be done, issuing work orders and critical instructions to the team."],
+        ["⚙️", "5. Execution", "Resources work together to execute the plan cleanly, mitigating risks and eliminating bottlenecks."]
+      ];
+
+      const RETURN_LOOP_FLOW = [
+        ["📥", "1. Clear Empty Bins", "Promptly collect empty bins, crates, or fixtures from the assembly line onto MHE (trolley/forklift) per weight & stacking SOP."],
+        ["♻️", "2. Store Empties", "Place plastic bins, metal fixtures, and reusable crates into designated return areas for reuse, cleaning, or storage."],
+        ["⚠️", "3. Return Rejects", "Collect defective/non-conforming rejected goods from line store; label cleanly and deliver to warehouse return/containment area."],
+        ["🔄", "4. Return Unused Stock", "Verify condition & quantity of unconsumed shift-end materials and return to original storage bins supporting FIFO / FEFO."],
+        ["📝", "5. Reports & MHE Park", "Submit shift/end-of-day consolidated reports; park electric forklifts/pallet trucks, apply safety brakes, secure keys, and charge low batteries."]
+      ];
+
+      const FLASHCARDS = [
+        ["Kitting", "Inventory management process where all parts required for ensuring an assembly or retail order are managed and consolidated together into a single kit."],
+        ["Kitting vs. Sub-assembly", "Kitting accumulates distinct parts/products together (typically made-to-order for customized assemblies); a sub-assembly is a partial section of a complete assembly (often mass production)."],
+        ["Six Kitting Principles", "Define kit contents · Group items logically · Use appropriate packaging · Label the kit · Store kitted items separately · Monitor inventory levels."],
+        ["Line Feeding", "Process of preparing and supplying materials or components to a production/assembly line in a timely, cost-optimized, and efficient manner."],
+        ["Just in Time (JIT)", "Assembly plants characterized by product diversity and synchronous assembly based on sequence of customer orders."],
+        ["Continuous / Batch / Sequential Supply", "Key line feeding modes: batch supply differs from sequential supply by repacking supplier products into smaller boxes before feeding."],
+        ["Preparation Area", "Demarcated zone in an in-plant warehouse continuously replenished by the store where components/variants undergo kitting and sequencing between line feeds."],
+        ["Line Feeding System Structure", "Three pillars depicted in Fig. 4.3.1: Parts storage, Transport of parts, and Part feeding policy."],
+        ["Static vs. Dynamic Planning", "Static planning assumes no change in the process; Dynamic planning considers that process steps will change."],
+        ["Routing & Scheduling", "Routing picks the optimal path from storage -> prep area -> line; Scheduling sets the exact sequence of parts to avoid production loss."],
+        ["Cluster (Batch) Picking", "Picking method used for a large number of identical orders, also known as Batch picking."],
+        ["Picklist", "Document handed to the warehouse picker specifying items and quantities to retrieve from storage against customer orders."],
+        ["Returning Excess Material", "Returning unconsumed line-store materials to assigned storage bins at shift end to prevent discrepancies and uphold FIFO/FEFO."],
+        ["MHE Battery & Park SOP", "Park MHE at designated area, switch off, apply safety brakes, secure removable keys, and connect low-battery electric equipment to charging station."]
+      ];
+
+      const HANDBOOK_MCQS = [
+        {
+          q: "1) In a warehouse the physical process of servicing an order starts with:",
+          options: ["a) Receipt process", "b) Storage process", "c) Selling process", "d) Picking process"],
+          ans: 3,
+          exp: "Unit 4.1 / Order Servicing Exercise: Physical order servicing for customer/line orders starts with the Picking process."
+        },
+        {
+          q: "2) Cluster picking which is used for large number of identical orders is also known as:",
+          options: ["a) Batch picking", "b) Zone picking", "c) Wave picking", "d) Discrete picking"],
+          ans: 0,
+          exp: "Cluster picking groups multiple identical orders together in one pass and is also known as Batch picking."
+        },
+        {
+          q: "3) The document handed over to the picker in the warehouse to retrieve material from the storage against the customer orders is called:",
+          options: ["a) Invoice", "b) Picklist", "c) Order list", "d) None of the above"],
+          ans: 1,
+          exp: "A Picklist guides the picker with exact items and quantities to retrieve from warehouse storage."
+        },
+        {
+          q: "4) The process in which all the parts required for ensuring an assembly are managed together is called:",
+          options: ["a) Manufacturing", "b) Logistics", "c) Kitting", "d) Line feeding"],
+          ans: 2,
+          exp: "Unit 4.2.1 Opening sentence: The process in which all the parts required for ensuring an assembly are managed together is called Kitting."
+        }
+      ];
+
+      const HANDBOOK_FIBS = [
+        {
+          prompt: "1. ____________ helps organize the parts together and efficiently reducing the turnaround time for the supporting assemblies.",
+          accept: ["kitting"],
+          canonical: "Kitting",
+          exp: "Unit 4.2.1 (Page 77): Kitting helps organize the parts together and efficiently reduces the turnaround time for supporting assemblies."
+        },
+        {
+          prompt: "2. ___________ assembly plants are characterized by products diversity and synchronous assembly based on sequence of customer orders.",
+          accept: ["just in time", "jit", "just-in-time"],
+          canonical: "Just in Time (JIT)",
+          exp: "Unit 4.3.1 (Page 80): Just in Time (JIT) assembly plants are characterized by products diversity and synchronous assembly based on sequence of customer orders."
+        },
+        {
+          prompt: "3. ____________ refer to the process of supplying materials or components to a production line.",
+          accept: ["line feeding", "line feeding operations"],
+          canonical: "Line feeding operations",
+          exp: "Unit 4.3.2 (Page 82): Line feeding operations refer to the process of supplying materials or components to a production line in a timely and efficient manner."
+        },
+        {
+          prompt: "4. ____________ are used for moving pallets of goods around a warehouse.",
+          accept: ["pallet jacks", "pallet trucks", "pallet jack", "pallet truck"],
+          canonical: "Pallet jacks",
+          exp: "Unit 4.1.2 (Page 76): Pallet jacks (also known as pallet trucks) are used for moving pallets of goods around a warehouse or production facility."
+        }
+      ];
+
+      const HANDBOOK_TF = [
+        { q: "1. Forklifts are a type of industrial truck used to lift and move heavy materials and products over short distances.", ans: 0, exp: "True — explicitly stated in Unit 4.1.2 on page 76." },
+        { q: "2. A picklist is a document that outlines the items to be picked and the quantity for each item in a warehouse.", ans: 0, exp: "True — a picklist details exact items and quantities for picking." },
+        { q: "3. Inventory management consists of creating a picklist in the warehouse.", ans: 1, exp: "False — inventory management covers broad planning, organizing, storing, stock tracking, and balancing supply/demand, not merely creating a picklist." },
+        { q: "4. Order fulfilment ends with creation of a picklist.", ans: 1, exp: "False — picklist creation is only an initial picking step; fulfilment continues through picking, kitting/packing, inspection, loading, and dispatch." },
+        { q: "5. Kits are more expensive than the sum of individual product costs.", ans: 1, exp: "False — Unit 4.2.1 (Page 77) notes kit pricing is adjusted so the kit is more lucrative (cost-attractive) than the sum of individual product prices." }
+      ];
+
+      /* ================= TOPIC-WISE PRACTICE QUESTIONS (34 QUESTIONS) ================= */
+      const TF_OPTS = ["True", "False"];
+      const M4_Q = [
+        // 4.1.1 (6)
+        ["4.1.1", "What are the profound objectives of Material Handling Equipment (MHE)?", ["Ease of handling goods, reducing cost, and better inventory control", "Increasing manual lifting", "Replacing quality checks", "Slowing down workflow"], 0, "Unit 4.1.1 (Page 73): Ease of handling the goods, reducing cost and better inventory control."],
+        ["4.1.1", "Why can a crane NOT be made functional in a low-ceiling warehouse layout setup?", ["Cranes only lift plastics", "It requires installation of columns that consume available space", "Cranes require cold storage", "Chutes are illegal"], 1, "Unit 4.1.1 Parameter 2 (Warehouse Layout, p. 74): Cranes require column installations and vertical clearance; multi-level storage justifies chutes, conveyors, or lifts instead."],
+        ["4.1.1", "Which safety features should be checked when prioritizing safety in MHE selection?", ["Seat comfort only", "Backup alarms, warning lights, and safety guards", "Paint finish", "Sticker labels"], 1, "Unit 4.1.1 Principle 4 (Page 73): Backup alarms, warning lights, and safety guards to prevent accidents."],
+        ["4.1.1", "Which selection parameter considers solid/liquid/gaseous state, weight, fragility, and corrosiveness?", ["Warehouse Layout", "Material Properties", "Equipment Reliability", "Cost considerations"], 1, "Unit 4.1.1 Parameter 1 (Material Properties, p. 74)."],
+        ["4.1.1", "Under 'Nature of operations' (Parameter 5), managers verify whether handling is temporary/permanent, continuous/discrete, and horizontal/vertical.", TF_OPTS, 0, "True — Unit 4.1.1 Parameter 5 on page 74."],
+        ["4.1.1", "Operators can use specialized MHE safely even without formal training or certification.", TF_OPTS, 1, "False — Principle 6 ('Train operators', p. 73) mandates proper training and certification."],
+
+        // 4.1.2 (6)
+        ["4.1.2", "Which MHE group consists of non-automated examples used alongside engineered systems for temporary storage (racks, bins, mezzanines, pallet inverters)?", ["Industrial trucks", "Storage & Handling equipment", "Bulk material equipment", "Cranes"], 1, "Unit 4.1.2 Category 1 (Page 75): Storage & Handling equipment."],
+        ["4.1.2", "Automated storage and retrieval systems (AS/RS), conveyor systems, and AGVs belong to:", ["Bulk handling", "Engineered systems", "Hand tools", "Lashing equipment"], 1, "Unit 4.1.2 Category 2 (Page 75): Engineered systems work cohesively with storage/handling equipment."],
+        ["4.1.2", "Walkie stackers, order pickers, side loaders, pallet trucks, and platform trucks fall under which MHE category?", ["Industrial trucks", "Bulk equipment", "Engineered racks", "Safety belts"], 0, "Unit 4.1.2 Category 3 (Page 75): Industrial trucks."],
+        ["4.1.2", "What are the three types of cranes mentioned for lifting and moving heavy materials (p. 76)?", ["Overhead cranes, jib cranes, and gantry cranes", "Pallet, drum, and bin cranes", "Belt, roller, and chain cranes", "Scissor, elevator, and chute cranes"], 0, "Unit 4.1.2 (Page 76): Overhead cranes, jib cranes, and gantry cranes."],
+        ["4.1.2", "Scissor lifts, vertical reciprocating conveyors, and freight elevators are types of:", ["Material lifts", "Order pickers", "Pallet jacks", "AGVs"], 0, "Unit 4.1.2 (Page 76): Material lifts move heavy materials between different facility levels."],
+        ["4.1.2", "Bulk material handling equipment such as conveyors, stackers, reclaimers, and hoppers are powered with pneumatic or hydraulic systems.", TF_OPTS, 0, "True — explicitly noted on page 75."],
+
+        // 4.2.1 (6)
+        ["4.2.1", "How does Kitting differ from a Sub-assembly?", ["There is no difference", "Kitting accumulates distinct parts together (made-to-order for customized assemblies), while a sub-assembly is a partial section of a complete assembly (often mass production)", "Sub-assembly has no parts", "Kitting only applies to shipping ships"], 1, "Unit 4.2.1 (Page 77): Kitting accumulates different parts together; sub-assembly is a partial built section often for mass production."],
+        ["4.2.1", "How does Kitting help prevent small manufacturing components from getting missed?", ["All required components are consolidated and handled as a single unit", "By painting small parts bright orange", "By stopping counting completely", "By buying double inventory"], 0, "Unit 4.2.1 (Page 77): Since all components are handled as a single unit, the risk of missing items is eradicated."],
+        ["4.2.1", "What is the FIRST key principle of kitting in a warehouse (p. 78)?", ["Store kitted items separately", "Define the kit contents (identify individual items and required quantities)", "Monitor inventory levels", "Print customer invoices"], 1, "Unit 4.2.1 Principle 1 (Page 78): Define the kit contents first, then group logically, package, label, store separately, and monitor stock."],
+        ["4.2.1", "Why should kitted items be stored separately from individual single items?", ["To make them harder to find", "To avoid confusion and ensure easy access for picking and distribution", "Because kits cannot be labelled", "To increase storage clutter"], 1, "Unit 4.2.1 Principle 5 (Page 78): Avoid confusion and ensure easy picking and distribution."],
+        ["4.2.1", "Which items must be printed on a kit label?", ["Product name, SKU number, quantity, and contents info", "Driver license number", "Building electricity bill", "Guard shift"], 0, "Unit 4.2.1 Principle 4 (Page 78)."],
+        ["4.2.1", "Both individual component stock levels and assembled kit inventory levels must be monitored to prevent stockouts.", TF_OPTS, 0, "True — Unit 4.2.1 Principle 6 (Page 78)."],
+
+        // 4.2.2 (4)
+        ["4.2.2", "How does Kitting improve 'Inventory management' (Advantage 4, p. 78)?", ["It increases SKU count wildly", "It reduces the number of stock keeping units (SKUs), lowering overall inventory handling cost and improving control", "It stops cycle counts", "It replaces ERP systems"], 1, "Unit 4.2.2 Advantage 4 (Page 78): Less number of SKUs improves control and reduces overall handling cost."],
+        ["4.2.2", "Why does Kitting improve 'Quality' (Advantage 3)?", ["All required components are available in one place, reducing assembly errors and missing parts", "Parts are never inspected", "Only one customer orders per month", "Packaging is skipped"], 0, "Unit 4.2.2 Advantage 3 (Page 78)."],
+        ["4.2.2", "What does 'Scalability' mean as an advantage of the kitting process?", ["Within less time more parts can be handled and controlled, scaling manufacturing productivity to customer demand", "Removing all racks", "Making cartons heavier", "Only shipping once a year"], 0, "Unit 4.2.2 Advantage 5 (Page 78)."],
+        ["4.2.2", "Reducing turnaround time and ensuring right-place/right-time/right-quantity delivery increases sales revenue and profitability.", TF_OPTS, 0, "True — Unit 4.2.2 Advantage 6 (Revenue, p. 78)."],
+
+        // 4.3.1 (6)
+        ["4.3.1", "What are the three components connected to the Parts feeding system in Fig. 4.3.1?", ["Parts storage, Transport of parts, and Part feeding policy", "Packing, invoicing, and marketing", "Forklifts, cranes, and silos", "Suppliers, banks, and customs"], 0, "Fig. 4.3.1 (Page 81): Parts feeding system connects Parts storage, Transport of parts, and Part feeding policy."],
+        ["4.3.1", "How does 'Batch supply' differ from 'Sequential supply' in line feeding (p. 80)?", ["Batch supply delivers parts only once a year", "In batch supply, supplier products are repacked into smaller boxes before being fed to the line", "Sequential supply uses no boxes", "They are identical"], 1, "Unit 4.3.1 (Page 80): Batch supply differs from sequential supply where supplier products are repacked into smaller boxes before feeding."],
+        ["4.3.1", "What trade-off drives the decision between centralization and decentralization of component policies (p. 80)?", ["Trade-off between inventory costs and material handling costs", "Trade-off between colour and logo", "Trade-off between trucks and ships", "Trade-off between lighting and windows"], 0, "Unit 4.3.1 (Page 80): Centralization vs. decentralization decision takes a trade-off between inventory and material handling costs."],
+        ["4.3.1", "Why is Ergonomics emphasized when designing line feeding operations?", ["So worker movement is not restricted and they can perform operations optimally", "To eliminate workstations", "To make boxes heavier", "To replace supervisors"], 0, "Unit 4.3.1 (Page 80)."],
+        ["4.3.1", "Modern mixed-model assembly lines feed a large variety of components where distance between two assembly workstations is generally kept constant.", TF_OPTS, 0, "True — Unit 4.3.1 (Page 80)."],
+        ["4.3.1", "Kitting and sequencing require zero additional preparation before parts reach the line.", TF_OPTS, 1, "False — Unit 4.3.1 states both kitting and sequencing require additional processes beforehand."],
+
+        // 4.3.2 (6)
+        ["4.3.2", "What is the 'preparation area' in line feeding operations?", ["The truck parking lot outside", "A demarcated in-plant warehouse zone where components and variants are temporarily stored and replenished between two line feeds", "The security cabin", "The waste dump"], 1, "Unit 4.3.2 (Page 82)."],
+        ["4.3.2", "Which department initiates line feeding based on customer orders?", ["Human Resources", "Production, Planning and Control (PPC) department", "Customer Care", "Legal Compliance"], 1, "Unit 4.3.2 (Page 82): Line feeding is initiated by the production, planning and control department based on customer orders."],
+        ["4.3.2", "How do 'Static planning' and 'Dynamic planning' differ in line feed Step 1?", ["Static planning assumes no change in the process, whereas dynamic planning considers changes in the process steps", "Static is for liquid, dynamic is for solids", "Dynamic skips routing", "Static uses no charts"], 0, "Unit 4.3.2 Step 1 (Page 82)."],
+        ["4.3.2", "Which step of line feed operation sets the exact sequence of parts to prevent direct production losses?", ["Routing", "Scheduling", "Execution", "Disposal"], 1, "Unit 4.3.2 Step 3 (Scheduling, p. 82)."],
+        ["4.3.2", "What is Step 2 (Routing) in line feeding?", ["Destroying empty crates", "The optimal, economical path for parts from storage to the preparation area and finally to the line", "Billing the customer", "Hiring truck drivers"], 1, "Unit 4.3.2 Step 2 (Page 82)."],
+        ["4.3.2", "Quality control before line delivery prevents defects in the final product and reduces rework or scrap.", TF_OPTS, 0, "True — Unit 4.3.2 Principles (Page 82)."],
+
+        // 4.3.3 (6)
+        ["4.3.3", "Where should rejected goods collected from the production line store be transported?", ["Straight onto an outgoing customer truck", "To the designated return or containment area in the warehouse, clearly labelled and documented", "Left beside the assembly line", "Mixed back into fresh raw stock"], 1, "Unit 4.3.3 Returning Rejected Goods from the Production Line (Page 83)."],
+        ["4.3.3", "Why must excess or unused materials at the end of a shift be returned to their original/assigned warehouse locations?", ["Prevents inventory discrepancies and supports FIFO or FEFO stock rotation policies", "To increase assembly clutter", "To bypass daily reporting", "So batteries stay discharged"], 0, "Unit 4.3.3 Returning Excess or Unused Materials (Page 84)."],
+        ["4.3.3", "When handling empty bins, crates, or fixtures from the assembly line, associates follow SOP guidelines covering:", ["Weight distribution, stacking method, and container type", "Driver license renewal", "Marketing brochures", "Pallet paint shades"], 0, "Unit 4.3.3 Handling and Returning Empty Containers (Page 83)."],
+        ["4.3.3", "What must an associate do when parking electric MHE (forklifts/pallet trucks) at task completion?", ["Leave keys in ignition near the aisle", "Park at designated area, switch off, apply safety brakes, secure removable keys, and charge low batteries", "Wash electrical motors with water hose", "Park inside the assembly workstation"], 1, "Unit 4.3.3 Parking the MHE and Ensuring Proper Battery Management (Page 84)."],
+        ["4.3.3", "Consolidated end-of-day reports record materials issued, items picked, line rejections, unused stock, and container movements.", TF_OPTS, 0, "True — Unit 4.3.3 Submitting Periodic and End-of-Day Reports (Page 84)."],
+        ["4.3.3", "Returning empty plastic bins and reusable crates to their designated return area ensures availability for the next production cycle.", TF_OPTS, 0, "True — Unit 4.3.3 Page 83."]
+      ];
+
+      /* ================= ROUTING STATE ================= */
+      function parseViewFromHash() {
+        const h = (window.location.hash || "").replace(/^#/, "");
+        if (!h || h === "index") return "index";
+        const found = TOPICS.find((t) => t.hash === h);
+        return found ? found.hash : "index";
+      }
+
+      let currentView = parseViewFromHash();
+      let activeTimers = [];
+
+      function clearFlowTimers() {
+        activeTimers.forEach((id) => clearInterval(id));
+        activeTimers = [];
+      }
+
+      function navigateTo(viewHash) {
+        currentView = viewHash;
+        try {
+          history.pushState(null, "", "#" + viewHash);
+        } catch (e) {
+          window.location.hash = viewHash;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.body.classList.remove("mob-open");
+      }
+
+      function updateProgressUI() {
+        const total = TOPICS.length;
+        const done = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const pg = $("#pg");
+        if (pg) pg.style.width = pct + "%";
+        const lbl = $("#sbProgLbl");
+        const fill = $("#sbProgFill");
+        if (lbl) lbl.textContent = done + " / " + total + " (" + pct + "%)";
+        if (fill) fill.style.width = pct + "%";
+
+        const idxLbl = $("#idxProgText");
+        const idxPct = $("#idxProgPct");
+        if (idxLbl) idxLbl.textContent = done + " of " + total + " topics completed";
+        if (idxPct) idxPct.textContent = pct + "%";
+
+        buildSidebar();
+      }
+
+      function toggleTopicDone(topicId, checked) {
+        if (checked) {
+          savedState.done[topicId] = true;
+        } else {
+          delete savedState.done[topicId];
+        }
+        persistProgress();
+        updateProgressUI();
+      }
+
+      /* ================= INTERACTIVE ANIMATED FLOW BUILDER ================= */
+      function buildAnimatedFlow(title, tagText, steps) {
+        const w = H("div", "section-card");
+        w.innerHTML =
+          '<div class="flow-header">' +
+          '  <div><h3 style="margin:0 0 4px">' + title + '</h3><span class="tag ex">' + tagText + '</span><small style="color:var(--mut)">Click any stage or use controls</small></div>' +
+          '  <div class="flow-controls">' +
+          '    <button type="button" class="flow-btn" data-act="prev">◀ Prev</button>' +
+          '    <button type="button" class="flow-btn primary" data-act="play">⏸ Pause</button>' +
+          '    <button type="button" class="flow-btn" data-act="next">Next ▶</button>' +
+          "  </div>" +
+          "</div>";
+
+        const fl = H("div", "fl");
+        const fi = H("p", "fi", steps[0][2]);
+        let idx = 0;
+        let playing = true;
+
+        const nodes = steps.map((st, j) => {
+          const n = H("div", "nd", "<i>" + st[0] + "</i><b>" + st[1] + "</b>");
+          n.onclick = () => selectStep(j);
+          fl.append(n);
+          if (j < steps.length - 1) fl.append(H("span", "ar", "➜"));
+          return n;
+        });
+
+        function selectStep(j) {
+          idx = (j + steps.length) % steps.length;
+          nodes.forEach((n, y) => n.classList.toggle("on", y === idx));
+          fi.style.opacity = "0.4";
+          fi.textContent = steps[idx][2];
+          requestAnimationFrame(() => { fi.style.opacity = "1"; });
+        }
+
+        selectStep(0);
+        const timer = setInterval(() => {
+          if (playing) selectStep(idx + 1);
+        }, 3000);
+        activeTimers.push(timer);
+
+        const playBtn = w.querySelector('[data-act="play"]');
+        w.querySelector('[data-act="prev"]').onclick = () => selectStep(idx - 1);
+        w.querySelector('[data-act="next"]').onclick = () => selectStep(idx + 1);
+        playBtn.onclick = () => {
+          playing = !playing;
+          playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+        };
+
+        w.append(fl, fi);
+        return w;
+      }
+
+      /* ================= UNIFIED SIDEBAR ================= */
+      function buildSidebar() {
+        const sb = $("#sb");
+        sb.innerHTML = "";
+
+        sb.append(
+          H(
+            "div",
+            "sb-book-meta",
+            "<strong>LSC Participant Handbook</strong><span>Module 4 · Ref: LSC/N3206<br>LSC/Q3201 · v2.0 · NSQF Level 3</span>"
+          )
+        );
+
+        const nav = H("div", "sb-nav");
+
+        const idxBtn = H(
+          "button",
+          "nav-item" + (currentView === "index" ? " active" : ""),
+          "<span>🏠 Module 4 Index</span>"
+        );
+        idxBtn.type = "button";
+        idxBtn.onclick = () => navigateTo("index");
+        nav.append(idxBtn);
+
+        let lastUnit = "";
+        TOPICS.forEach((t) => {
+          if (t.unitNumber !== lastUnit) {
+            nav.append(H("div", "sb-group-lbl", t.unitNumber));
+            lastUnit = t.unitNumber;
+          }
+          const isDone = !!savedState.done[t.id];
+          const btn = H(
+            "button",
+            "nav-item sb-nav-item" + (currentView === t.hash ? " active" : ""),
+            "<span>" + (t.id === "summary" ? "📝 " : t.number + " · ") + t.title + "</span>" +
+            (isDone ? '<span class="sb-done-mark">✓</span>' : "")
+          );
+          btn.type = "button";
+          btn.onclick = () => navigateTo(t.hash);
+          nav.append(btn);
+        });
+
+        nav.append(H("div", "sb-group-lbl", "Switch Module / Book"));
+        [
+          ["← Module 1 (Chapter 1)", "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html"],
+          ["← Module 2 (Chapter 2)", "Module_2_Loading_Unloading_and_Receiving.html"],
+          ["← Module 3 (Chapter 3)", "Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html"],
+          ["📚 Back to Handbook", "index.html#learning-hub/lsc-q3201"]
+        ].forEach(([lbl, href]) => {
+          const a = H("a", "nav-item", "<span>" + lbl + "</span>");
+          a.href = href;
+          nav.append(a);
+        });
+
+        sb.append(nav);
+
+        const total = TOPICS.length;
+        const done = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        const progCard = H(
+          "div",
+          "sb-progress-card",
+          '<div class="sb-progress-head"><span>Module 4 Progress</span><span id="sbProgLbl">' + done + " / " + total + " (" + pct + '%)</span></div>' +
+          '<div class="sb-progress-bar"><div class="sb-progress-fill" id="sbProgFill" style="width:' + pct + '%"></div></div>' +
+          '<button type="button" class="sb-reset-btn" id="resetMod4Btn">Reset Module 4 Progress</button>'
+        );
+        progCard.querySelector("#resetMod4Btn").onclick = () => {
+          savedState.done = {};
+          persistProgress();
+          updateProgressUI();
+          render();
+        };
+        sb.append(progCard);
+      }
+
+      /* ================= TOPIC PREV/NEXT BAR ================= */
+      function buildNavStrip(topicIdx) {
+        const prev = topicIdx > 0 ? TOPICS[topicIdx - 1] : null;
+        const next = topicIdx < TOPICS.length - 1 ? TOPICS[topicIdx + 1] : null;
+
+        const bar = H("div", "topic-nav-bar");
+        const left = H("div", "topic-nav-group");
+        const backIdx = H("button", "nav-pill-btn", "← Back to Module 4 Index");
+        backIdx.type = "button";
+        backIdx.onclick = () => navigateTo("index");
+
+        const backHb = H("a", "nav-pill-btn", "📚 Handbook");
+        backHb.href = "index.html#learning-hub/lsc-q3201";
+
+        const m1 = H("a", "nav-pill-btn", "Module 1");
+        m1.href = "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html";
+        const m2 = H("a", "nav-pill-btn", "Module 2");
+        m2.href = "Module_2_Loading_Unloading_and_Receiving.html";
+        const m3 = H("a", "nav-pill-btn", "← Module 3");
+        m3.href = "Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html";
+
+        left.append(backIdx, backHb, m1, m2, m3);
+
+        const right = H("div", "topic-nav-group");
+        const prevBtn = H("button", "nav-pill-btn", prev ? "◀ Prev: " + prev.number : "◀ Previous Topic");
+        prevBtn.type = "button";
+        if (!prev) {
+          prevBtn.disabled = true;
+        } else {
+          prevBtn.onclick = () => navigateTo(prev.hash);
+        }
+
+        const nextBtn = H("button", "nav-pill-btn primary", next ? "Next: " + next.number + " ▶" : "Finish · Index ▶");
+        nextBtn.type = "button";
+        nextBtn.onclick = () => navigateTo(next ? next.hash : "index");
+
+        right.append(prevBtn, nextBtn);
+        bar.append(left, right);
+        return bar;
+      }
+
+      /* ================= INTERACTIVE QUIZ BUILDER ================= */
+      function buildInteractiveQuiz(heading, badgeText, qList, uidPrefix) {
+        const card = H("div", "section-card sx");
+        card.innerHTML =
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">' +
+          '  <h3 style="margin:0">' + heading + '</h3>' +
+          '  <span class="unit-badge">' + badgeText + '</span>' +
+          "</div>";
+
+        const body = H("div");
+        card.append(body);
+
+        function renderQ() {
+          let sc = 0;
+          let n = 0;
+          body.innerHTML = "";
+
+          const hd = H(
+            "div",
+            "quiz-top",
+            '<b>Score: <span class="q-sc">0 / 0</span> of ' + qList.length + '</b><button type="button" class="quiz-retry">↻ Reset Quiz</button>'
+          );
+          const scSpan = hd.querySelector(".q-sc");
+          hd.querySelector(".quiz-retry").onclick = renderQ;
+          body.append(hd);
+
+          qList.forEach((q, i) => {
+            const d = H("div", "q");
+            const rName = uidPrefix + "_" + i + "_" + Math.floor(Math.random() * 10000);
+            d.innerHTML =
+              "<b>" + (i + 1) + ". " + q[1] + "</b>" +
+              q[2].map((opt, j) => '<label><input type="radio" name="' + rName + '" value="' + j + '"><span>' + opt + "</span></label>").join("") +
+              '<button type="button" class="go">Submit</button><div class="fb"></div>';
+
+            const b = d.querySelector(".go");
+            const fb = d.querySelector(".fb");
+            b.onclick = () => {
+              const r = d.querySelector("input:checked");
+              if (!r) {
+                fb.className = "fb no";
+                fb.textContent = "Pick an option first.";
+                return;
+              }
+              const ok = Number(r.value) === q[3];
+              n++;
+              if (ok) sc++;
+              b.disabled = true;
+              d.querySelectorAll("input").forEach((x) => (x.disabled = true));
+              fb.className = "fb " + (ok ? "ok" : "no");
+              fb.textContent = (ok ? "✅ Correct. " : "❌ Not quite. Answer: " + q[2][q[3]] + ". ") + q[4];
+              scSpan.textContent = sc + " / " + n;
+            };
+            body.append(d);
+          });
+        }
+
+        renderQ();
+        return card;
+      }
+
+      /* ================= TOPIC CONTENT RENDERER ================= */
+      function renderTopicContent(topic, container) {
+        container.append(
+          H(
+            "div",
+            "section-card sx",
+            '<h3 style="margin:0 0 8px">' + topic.unitTitle + " — Unit Objectives</h3>" +
+            '<ul class="obj-list">' + topic.unitObjectives.map((o) => "<li>" + o + "</li>").join("") + "</ul>"
+          )
+        );
+
+        if (topic.id === "4.1.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Definition & 6 Selection Principles (Page 73)</span>' +
+              '<h3 style="margin:8px 0 8px">4.1.1 Material Handling Equipment (Selection &amp; Parameters)</h3>' +
+              "<p>Material handling equipment encompasses a heterogeneous range of tools, vehicles, and storage units involved in transportation, storage, controlling, and protecting goods at each stage. Their objectives include <strong>ease of handling goods, reducing cost, and better inventory control</strong>.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Identify your needs</h4><p>Determine specific needs before selecting: size &amp; weight of materials, layout of workspace, and volume handled.</p></div>' +
+              '  <div class="info-card"><h4>2. Evaluate the options</h4><p>Compare features, capabilities, and cost (conveyor belts, forklifts, pallet jacks), load capacity, power source, and automation level.</p></div>' +
+              '  <div class="info-card"><h4>3. Choose the right equipment</h4><p>Match equipment to the specific task, material type, travel distance, and required speed.</p></div>' +
+              '  <div class="info-card"><h4>4. Prioritize safety</h4><p>Verify safety standards including backup alarms, warning lights, and safety guards to prevent accidents.</p></div>' +
+              '  <div class="info-card"><h4>5. Consider maintenance &amp; repair</h4><p>Select durable, easy-to-maintain equipment where replacement parts and repairs are readily available.</p></div>' +
+              '  <div class="info-card"><h4>6. Train operators</h4><p>Ensure operators are properly trained and certified with ongoing training on best practices and safety standards.</p></div>' +
+              "</div>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">6 Quintessential Parameters & 6 Benefits (Pages 74–75)</span>' +
+              '<h3 style="margin:8px 0 10px">Parameters Analysed Before Selecting MHE</h3>' +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:200px">Parameter</th><th>Official Analysis Details</th></tr></thead><tbody>' +
+              "  <tr><td><strong>1. Material Properties</strong></td><td>Solid, liquid, gaseous, small, medium, large, heavy, light, voluminous, fragile, corrosive — matched to MHE capabilities.</td></tr>" +
+              "  <tr><td><strong>2. Warehouse Layout</strong></td><td>Floor capacity, ceiling height, aisle space, and storage type. E.g., cranes cannot work in low-ceiling rooms; multi-level setups justify chutes, conveyors, and lifts.</td></tr>" +
+              "  <tr><td><strong>3. Flow of goods</strong></td><td>Directly drives efficiency and productivity; critical in an in-plant warehouse so raw materials reach production smoothly.</td></tr>" +
+              "  <tr><td><strong>4. Cost considerations</strong></td><td>Managers compare all cost elements to arrive at a rational, economical choice lowering handling costs.</td></tr>" +
+              "  <tr><td><strong>5. Nature of operations</strong></td><td>Temporary vs. permanent, continuous vs. discrete flow, and horizontal vs. vertical movement must match each MHE offering.</td></tr>" +
+              "  <tr><td><strong>6. Equipment reliability</strong></td><td>Reliability of the equipment and reputation of the supplier are verified before final selection.</td></tr>" +
+              "</tbody></table></div>" +
+              '<div class="rv">⚡ Six Benefits of Using MHE (pp. 74–75): <strong>Increased efficiency</strong> · <strong>Improved safety</strong> (reduces strain/injury) · <strong>Reduced costs</strong> (labour &amp; space utilization) · <strong>Enhanced accuracy</strong> · <strong>Improved inventory management</strong> (real-time info reduces waste/stockouts) · <strong>Increased flexibility</strong>.</div>'
+            )
+          );
+        }
+
+        if (topic.id === "4.1.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Four Major MHE Categories (Page 75)</span>' +
+              '<h3 style="margin:8px 0 8px">4.1.2 Different Types of Material Handling Equipment</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Storage &amp; Handling equipment</h4><p>Non-automated equipment used collaboratively with engineered systems to hold goods or excess inventory temporarily: racks, stacking frames, shelves, bins, drawers, mezzanines, work-assisting tools, and pallet inverters.</p></li>' +
+              '  <li class="detail-item"><h4>2. Engineered systems</h4><p>Automated systems working cohesively with storage &amp; handling equipment: Automated Storage and Retrieval Systems (AS/RS), conveyor systems, and automated guided vehicles (AGVs).</p></li>' +
+              '  <li class="detail-item"><h4>3. Industrial trucks</h4><p>Vehicles moving goods in different axes across the warehouse: forklifts (front forks for pallets), hand trucks, pallet trucks/jacks, walkie stackers, platform trucks, order pickers, side loaders, and loaders.</p></li>' +
+              '  <li class="detail-item"><h4>4. Bulk Material Handling equipment</h4><p>Systems for loose bulk material powered with pneumatic or hydraulic systems to transport quickly without spills: conveyors, stackers, reclaimers, bucket elevators, grain elevators, and hoppers.</p></li>' +
+              "</ul>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Seven Common Types of MHE (Page 76)</span>' +
+              '<h3 style="margin:8px 0 10px">Common Equipment Deployed in Picking &amp; Line Feeding</h3>' +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Forklifts</h4><p>Industrial trucks used to lift and move heavy materials and products over short distances in different sizes and capacities.</p></div>' +
+              '  <div class="info-card"><h4>2. Conveyor systems</h4><p>Powered or gravity-fed systems (belt, roller, and chain conveyors) moving goods along production lines or distribution facilities.</p></div>' +
+              '  <div class="info-card"><h4>3. Pallet jacks (Pallet trucks)</h4><p>Manual or electric versions moving pallets weighing up to several thousand pounds around a warehouse or plant.</p></div>' +
+              '  <div class="info-card"><h4>4. Cranes</h4><p>Used for heavy materials in manufacturing, construction, and logistics: overhead cranes, jib cranes, and gantry cranes.</p></div>' +
+              '  <div class="info-card"><h4>5. Automated guided vehicles (AGVs)</h4><p>Autonomous vehicles equipped with sensors and software to navigate facilities and avoid obstacles.</p></div>' +
+              '  <div class="info-card"><h4>6. Storage equipment</h4><p>Pallet racking and shelving systems customized to organize and store goods efficiently.</p></div>' +
+              '  <div class="info-card"><h4>7. Material lifts</h4><p>Move heavy materials between facility levels using scissor lifts, vertical reciprocating conveyors, and freight elevators.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "4.2.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Definition & Comparison (Page 77)</span>' +
+              '<h3 style="margin:8px 0 8px">4.2.1 Kitting Process</h3>' +
+              "<p><strong>Kitting:</strong> The inventory management process in which all the parts required for ensuring an assembly or retail order are managed together in a single unit (kit). Applicable across automotive, electronics, machinery, medical devices, and food &amp; beverages.</p>" +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th>Aspect</th><th>Kitting</th><th>Sub-Assembly (Do Not Confuse!)</th></tr></thead><tbody>' +
+              "  <tr><td><strong>What it is</strong></td><td>Accumulating distinct products/parts together as one unit for an assembly</td><td>A partial assembled section of the complete assembly</td></tr>" +
+              "  <tr><td><strong>Production style</strong></td><td>Generally made-to-order for highly customized assemblies</td><td>Often used for mass production</td></tr>" +
+              "  <tr><td><strong>Floor impact</strong></td><td>All required parts arrive together; eliminates missing small parts and simplifies kit labelling &amp; real-time stock checks</td><td>Pre-built partial unit fed into main line</td></tr>" +
+              "</tbody></table></div>" +
+              "<p style='margin-top:10px'><strong>Analytics, Fulfilment &amp; Pricing:</strong> Organizations use data analytics and product segmentation to identify items sold better in kits than individually, cutting lead times, errors, and labour/handling costs while improving customer retention and lifetime value. Kit pricing is adjusted so the kit is more lucrative than the sum of individual prices.</p>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Six Key Principles of Kitting (Page 78)</span>' +
+              '<h3 style="margin:8px 0 10px">Principles of Kitting in a Warehouse</h3>' +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Define the kit contents</h4><p>Identify every individual item included in the kit and determine required quantities.</p></div>' +
+              '  <div class="info-card"><h4>2. Group items logically</h4><p>Group items logically by product type, size, or weight once contents are defined.</p></div>' +
+              '  <div class="info-card"><h4>3. Use appropriate packaging</h4><p>Package individual items as a single unit suitable for item size/weight to protect during handling and transport.</p></div>' +
+              '  <div class="info-card"><h4>4. Label the kit</h4><p>Label clearly with contents and details: product name, SKU number, and quantity.</p></div>' +
+              '  <div class="info-card"><h4>5. Store kitted items separately</h4><p>Separate kitted items from single individual items to avoid confusion and speed picking/distribution.</p></div>' +
+              '  <div class="info-card"><h4>6. Monitor inventory levels</h4><p>Monitor stock of both individual items and assembled kits to prevent stockouts and ensure timely assembly.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "4.2.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Six Strategic Advantages (Page 78)</span>' +
+              '<h3 style="margin:8px 0 10px">4.2.2 Advantages of Kitting Process</h3>' +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Complexity</h4><p>Reduces operational complexity to a very large extent by consolidating all small assembly parts into one simplified kit.</p></div>' +
+              '  <div class="info-card"><h4>2. Efficiency</h4><p>Improves efficiency of manufacturing/retail processes, cuts turnaround time, and reduces assembly errors.</p></div>' +
+              '  <div class="info-card"><h4>3. Quality</h4><p>Having all required components at one place reduces missing-part errors and lifts overall product quality.</p></div>' +
+              '  <div class="info-card"><h4>4. Inventory management</h4><p>Fewer active Stock Keeping Units (SKUs) cut overall inventory handling costs and strengthen stock control.</p></div>' +
+              '  <div class="info-card"><h4>5. Scalability</h4><p>More parts are handled and controlled in less time, scaling assembly productivity cleanly to match customer demand.</p></div>' +
+              '  <div class="info-card"><h4>6. Revenue</h4><p>Shorter manufacturing turnaround and delivery at the right place, right time, and right quantity boost sales revenue and profitability.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "4.3.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Mix-Model & JIT Line Feeding (Page 80)</span>' +
+              '<h3 style="margin:8px 0 8px">4.3.1 Line Feeding Process — Modes &amp; Policy Design</h3>' +
+              "<p>Modern assembly lines use <strong>mix-model lines</strong> (where distance between two workstations is generally kept constant) and <strong>Just in Time (JIT)</strong> production characterized by product diversity and synchronous assembly tied to customer order sequence. Total line feeding cost spans part preparation, picking, transportation, and storage.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>4 Key Feeding Modes</h4><p>Continuous supply · Batch supply (supplier packs repacked into smaller boxes before feeding) · Sequential supply · Kitting (plus Sequencing requiring advance prep).</p></div>' +
+              '  <div class="info-card"><h4>Design Considerations</h4><p>Line &amp; warehouse space constraints · Managerial analytical models · Worker ergonomics (unrestricted movement) · Documented feeding policies · Centralization vs. decentralization (inventory vs. MHE cost trade-off).</p></div>' +
+              "</div>" +
+              '<div class="svg-box"><svg viewBox="0 0 700 185" fill="none">' +
+              '<rect x="12" y="14" width="320" height="156" rx="12" fill="#132b4f" stroke="#ff7a1a" stroke-width="1.5"/>' +
+              '<text x="172" y="34" text-anchor="middle" fill="#ffb15e" font-size="11.5" font-weight="800" font-family="sans-serif">FIG. 4.3.1 · LINE FEEDING SYSTEM STRUCTURE</text>' +
+              '<ellipse cx="172" cy="64" rx="58" ry="18" fill="#0b2545" stroke="#5eead4" stroke-width="1.6"/>' +
+              '<text x="172" y="68" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="sans-serif">Parts storage</text>' +
+              '<ellipse cx="172" cy="112" rx="64" ry="18" fill="#ff7a1a" stroke="#ffffff" stroke-width="1.4"/>' +
+              '<text x="172" y="116" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="sans-serif">Parts feeding system</text>' +
+              '<ellipse cx="82" cy="148" rx="58" ry="15" fill="#0b2545" stroke="#38bdf8" stroke-width="1.5"/>' +
+              '<text x="82" y="152" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700" font-family="sans-serif">Transport of parts</text>' +
+              '<ellipse cx="262" cy="148" rx="58" ry="15" fill="#0b2545" stroke="#38bdf8" stroke-width="1.5"/>' +
+              '<text x="262" y="152" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700" font-family="sans-serif">Part feeding policy</text>' +
+              '<line x1="172" y1="94" x2="172" y2="83" stroke="#5eead4" stroke-width="2" class="anim-dash"/>' +
+              '<line x1="130" y1="125" x2="105" y2="136" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>' +
+              '<line x1="214" y1="125" x2="239" y2="136" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>' +
+              '<rect x="352" y="14" width="336" height="156" rx="12" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>' +
+              '<text x="520" y="34" text-anchor="middle" fill="#5eead4" font-size="11.5" font-weight="800" font-family="sans-serif">FIG. 4.3.2 · LINE FEEDING POLICY</text>' +
+              '<rect x="372" y="54" width="84" height="84" rx="8" fill="#0b2545" stroke="#38bdf8"/>' +
+              '<text x="414" y="88" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="800" font-family="sans-serif">IN-PLANT</text>' +
+              '<text x="414" y="104" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">WAREHOUSE</text>' +
+              '<path d="M458 84 H548" stroke="#5eead4" stroke-width="2.4" class="anim-dash"/>' +
+              '<path d="M548 110 H458" stroke="#fbbf24" stroke-width="2" class="anim-dash"/>' +
+              '<text x="503" y="76" text-anchor="middle" fill="#5eead4" font-size="8.5" font-weight="700" font-family="sans-serif">MHE Parts Feed ➜</text>' +
+              '<text x="503" y="125" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-weight="700" font-family="sans-serif">◀ Empty / Return</text>' +
+              '<rect x="550" y="54" width="120" height="84" rx="8" fill="#0b2545" stroke="#ff7a1a"/>' +
+              '<text x="610" y="86" text-anchor="middle" fill="#ffb15e" font-size="10.5" font-weight="800" font-family="sans-serif">ASSEMBLY LINES</text>' +
+              '<text x="610" y="106" text-anchor="middle" fill="#e2f1ff" font-size="9" font-weight="700" font-family="sans-serif">Fixed Workstations</text>' +
+              '<text x="610" y="122" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="sans-serif">Zero Line Stoppage</text>' +
+              "</svg></div>"
+            )
+          );
+        }
+
+        if (topic.id === "4.3.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Preparation Area & PPC Initiation (Page 82)</span>' +
+              '<h3 style="margin:8px 0 8px">4.3.2 Preparation Before Feeding the Line</h3>' +
+              "<p>Before feeding the line, the in-plant warehouse prepares components in a demarcated <strong>preparation area</strong> where components and their variants sit temporarily and are continuously replenished. Preparation (including kitting and sequencing) happens between two successful line feeds — initiated by the <strong>Production, Planning and Control (PPC)</strong> department from customer orders so zero assembly-line stoppage occurs.</p>"
+            )
+          );
+
+          container.append(buildAnimatedFlow("Five Core Steps of Line Feed Operation (Page 82)", "Production Scheduling Alignment", LINE_FEED_5_FLOW));
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Five Key Principles (Pages 82–83)</span>' +
+              '<h3 style="margin:8px 0 10px">Key Principles of Line Feeding Operations</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Understanding production schedules</h4><p>Know production schedule requirements: types, quantities, and exact timing of material delivery.</p></li>' +
+              '  <li class="detail-item"><h4>2. Efficient material handling</h4><p>Minimize movement time and effort using suitable MHE such as carts, conveyors, or forklifts.</p></li>' +
+              '  <li class="detail-item"><h4>3. Quality control</h4><p>Inspect materials/components before delivery to the line to prevent final defects, rework, or scrap.</p></li>' +
+              '  <li class="detail-item"><h4>4. Effective communication</h4><p>Use clear instructions, labelling systems, and active communication channels between line feeding teams and production personnel.</p></li>' +
+              '  <li class="detail-item"><h4>5. Continuous improvement</h4><p>Continuously monitor and evaluate operations to remove bottlenecks/inefficiencies, lift productivity, and cut waste.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "4.3.3") {
+          container.append(buildAnimatedFlow("Line Return, Reporting & MHE Shutdown Loop", "Pages 83–84", RETURN_LOOP_FLOW));
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Six Essential Shop-Floor & Associate Duties (Pages 83–84)</span>' +
+              '<h3 style="margin:8px 0 10px">4.3.3 Line Feeding and Return of Rejected/Unused Materials</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Handling and Returning Empty Containers from the Assembly Line</h4><p>After materials are consumed, promptly clear empty bins, crates, or fixtures to maintain hygiene and free movement. Collect and load onto MHE (trolley/forklift) per SOP rules for weight distribution, stacking method, and container type.</p></li>' +
+              '  <li class="detail-item"><h4>2. Delivering Empty Containers to the Designated Storage Area</h4><p>Place plastic bins, metal fixtures, and reusable crates in designated return locations for reuse, cleaning, or storage — cutting shop-floor clutter and ensuring availability next cycle.</p></li>' +
+              '  <li class="detail-item"><h4>3. Returning Rejected Goods from the Production Line</h4><p>Collect items rejected for defects, wrong specs, or non-compliance from the line store and transport carefully to the designated warehouse return or containment area — clearly labelled and documented for traceability, inspection, or disposal.</p></li>' +
+              '  <li class="detail-item"><h4>4. Returning Excess or Unused Materials from the Line Store</h4><p>At the end of the production run or shift, collect unconsumed materials, verify condition and quantity, and return to original/assigned storage locations to prevent inventory discrepancies and support <strong>FIFO / FEFO</strong> stock rotation.</p></li>' +
+              '  <li class="detail-item"><h4>5. Submitting Periodic and End-of-Day Reports</h4><p>Log all materials issued, items picked, line rejections, unused stock, and container movements throughout the shift and submit a consolidated report to the supervisor for inventory updates, production planning, and quality monitoring.</p></li>' +
+              '  <li class="detail-item"><h4>6. Parking the MHE and Ensuring Proper Battery Management</h4><p>Return electric forklifts or battery-operated pallet trucks to designated parking areas; switch off equipment, apply safety brakes, secure removable keys, and plug low-battery equipment into charging stations per guidelines.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "summary") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Official Summary & Video References (Pages 85–86)</span>' +
+              '<h3 style="margin:8px 0 8px">Chapter Summary</h3>' +
+              "<p>This chapter focuses on the kitting and line feeding process within a warehouse. There are different types of Material Handling Equipment that are used in the picking process that are detailed. Kitting process is explained along with the steps required for the process of kitting. Escalation matrix for the reporting of deviation is discussed with the checks and SOP for line feeding. The details about the transportation of goods to the line feeding location are discussed.</p>" +
+              '<div class="vid-links">' +
+              '  <a class="vid-link" href="https://www.youtube.com/watch?v=lDvcVDmcgA8" target="_blank" rel="noopener noreferrer">▶ Production Line Balancing (Handbook Video Link)</a>' +
+              '  <a class="vid-link" href="https://www.youtube.com/watch?v=RtQReqBaP00" target="_blank" rel="noopener noreferrer">▶ Material Handling and Storage (Handbook Video Link)</a>' +
+              "</div>"
+            )
+          );
+
+          // Flashcards
+          const fcSection = H("div", "section-card sx");
+          fcSection.innerHTML =
+            '<div class="fc-toolbar"><div><h3 style="margin:0">Interactive Key-Term Flashcards (' + FLASHCARDS.length + ' cards)</h3><small style="color:var(--mut)">Tap any card to flip between term and definition.</small></div><div style="display:flex;gap:8px"><button type="button" class="flow-btn" id="flipAllFc">Flip all</button><button type="button" class="flow-btn" id="resetFc">Reset cards</button></div></div>';
+          const grid = H("div", "pg");
+          const fcCards = FLASHCARDS.map((fc) => {
+            const card = H("div", "fc", "<div><u>" + fc[0] + "</u><u>" + fc[1] + "</u></div>");
+            card.onclick = () => card.classList.toggle("f");
+            grid.append(card);
+            return card;
+          });
+          fcSection.append(grid);
+          container.append(fcSection);
+
+          fcSection.querySelector("#flipAllFc").onclick = () => {
+            const anyUnflipped = fcCards.some((c) => !c.classList.contains("f"));
+            fcCards.forEach((c) => c.classList.toggle("f", anyUnflipped));
+          };
+          fcSection.querySelector("#resetFc").onclick = () => fcCards.forEach((c) => c.classList.remove("f"));
+
+          // Official Exercise (Pages 85–86)
+          const exCard = H("div", "section-card sx");
+          exCard.innerHTML = '<span class="tag ex">Official Handbook Exercise (Pages 85–86)</span><h3 style="margin:8px 0 12px">MCQs, Fill in the Blanks &amp; True or False</h3>';
+          const topBar = H("div", "quiz-top", '<b>MCQ &amp; T/F Score: <span id="m4ExScore">0 / 0</span> of 9</b><button type="button" class="quiz-retry" id="m4ResetEx">↻ Reset Exercise</button>');
+          exCard.append(topBar);
+          const quizBox = H("div");
+          exCard.append(quizBox);
+
+          function renderOfficialExercise() {
+            let sc = 0;
+            let attempted = 0;
+            quizBox.innerHTML = "";
+            const scEl = topBar.querySelector("#m4ExScore");
+            scEl.textContent = "0 / 0";
+
+            quizBox.append(H("h4", "", "Multiple Choice Questions"));
+            HANDBOOK_MCQS.forEach((item, idx) => {
+              const qEl = H("div", "q");
+              qEl.innerHTML =
+                "<b>" + item.q + "</b>" +
+                item.options.map((opt, j) => '<label><input type="radio" name="m4exq_' + idx + '" value="' + j + '"><span>' + opt + "</span></label>").join("") +
+                '<button type="button" class="go">Check Answer</button><div class="fb"></div>';
+              const btn = qEl.querySelector(".go");
+              const fb = qEl.querySelector(".fb");
+              btn.onclick = () => {
+                const picked = qEl.querySelector("input:checked");
+                if (!picked) {
+                  fb.className = "fb no";
+                  fb.textContent = "Please choose an option first.";
+                  return;
+                }
+                const ok = Number(picked.value) === item.ans;
+                attempted++;
+                if (ok) sc++;
+                btn.disabled = true;
+                qEl.querySelectorAll("input").forEach((r) => (r.disabled = true));
+                fb.className = "fb " + (ok ? "ok" : "no");
+                fb.textContent = (ok ? "✅ Correct! " : "❌ Correct answer: " + item.options[item.ans] + ". ") + item.exp;
+                scEl.textContent = sc + " / " + attempted;
+              };
+              quizBox.append(qEl);
+            });
+
+            const fibTitle = H("h4", "", "Fill in the Blanks");
+            fibTitle.style.marginTop = "20px";
+            quizBox.append(fibTitle);
+            HANDBOOK_FIBS.forEach((fib, idx) => {
+              const fEl = H("div", "q");
+              fEl.innerHTML =
+                "<b>" + fib.prompt + "</b>" +
+                '<input type="text" class="fib-input" id="m4fib_' + idx + '" placeholder="Type your answer...">' +
+                '<button type="button" class="fib-btn">Check Blank</button><div class="fb"></div>';
+              const inp = fEl.querySelector(".fib-input");
+              const btn = fEl.querySelector(".fib-btn");
+              const fb = fEl.querySelector(".fb");
+              btn.onclick = () => {
+                const val = inp.value.trim().toLowerCase().replace(/\s+/g, " ");
+                if (!val) {
+                  fb.className = "fb no";
+                  fb.textContent = "Enter an answer first.";
+                  return;
+                }
+                const ok = fib.accept.some((a) => val.includes(a));
+                fb.className = "fb " + (ok ? "ok" : "no");
+                fb.textContent = (ok ? "✅ Correct! " : "❌ Expected answer: " + fib.canonical + ". ") + fib.exp;
+              };
+              quizBox.append(fEl);
+            });
+
+            const tfTitle = H("h4", "", "True or False");
+            tfTitle.style.marginTop = "20px";
+            quizBox.append(tfTitle);
+            HANDBOOK_TF.forEach((tf, idx) => {
+              const tEl = H("div", "q");
+              tEl.innerHTML =
+                "<b>" + tf.q + "</b>" +
+                '<label><input type="radio" name="m4tf_' + idx + '" value="0"><span>True</span></label>' +
+                '<label><input type="radio" name="m4tf_' + idx + '" value="1"><span>False</span></label>' +
+                '<button type="button" class="go">Check Answer</button><div class="fb"></div>';
+              const btn = tEl.querySelector(".go");
+              const fb = tEl.querySelector(".fb");
+              btn.onclick = () => {
+                const picked = tEl.querySelector("input:checked");
+                if (!picked) {
+                  fb.className = "fb no";
+                  fb.textContent = "Choose True or False first.";
+                  return;
+                }
+                const ok = Number(picked.value) === tf.ans;
+                attempted++;
+                if (ok) sc++;
+                btn.disabled = true;
+                tEl.querySelectorAll("input").forEach((r) => (r.disabled = true));
+                fb.className = "fb " + (ok ? "ok" : "no");
+                fb.textContent = (ok ? "✅ Correct! " : "❌ Correct answer: " + (tf.ans === 0 ? "True" : "False") + ". ") + tf.exp;
+                scEl.textContent = sc + " / " + attempted;
+              };
+              quizBox.append(tEl);
+            });
+          }
+
+          renderOfficialExercise();
+          topBar.querySelector("#m4ResetEx").onclick = renderOfficialExercise;
+          container.append(exCard);
+
+          // Mixed 20-Question Chapter Test
+          const chTestWrap = H("div", "section-card sx");
+          chTestWrap.innerHTML =
+            '<span class="tag">Chapter Test – Mixed Questions</span>' +
+            '<h3 style="margin:8px 0 6px">Module 4 Chapter Test (20 Random Questions)</h3>' +
+            '<p style="margin:0 0 12px;color:var(--mut);font-size:14.5px">Test yourself across Units 4.1 to 4.3 (MHE Selection &amp; Types, Kitting Process &amp; Advantages, Line Feeding Modes, Planning/Routing/Scheduling, and Return/Battery SOPs).</p>' +
+            '<button type="button" class="go" id="startMod4ChTest" style="background:var(--or);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:700">Start a new 20-question test</button>' +
+            '<div id="mod4ChTestBox" style="margin-top:14px"></div>';
+          const testBox = chTestWrap.querySelector("#mod4ChTestBox");
+          chTestWrap.querySelector("#startMod4ChTest").onclick = () => {
+            const picked = [...M4_Q].sort(() => Math.random() - 0.5).slice(0, 20);
+            testBox.innerHTML = "";
+            testBox.append(buildInteractiveQuiz("Module 4 Mixed Chapter Test", "20 Questions", picked, "m4chtest"));
+          };
+          container.append(chTestWrap);
+        }
+
+        // Per-topic Practice Questions
+        const topicQs = M4_Q.filter((q) => q[0] === topic.id);
+        if (topicQs.length > 0) {
+          container.append(
+            buildInteractiveQuiz(
+              "Practice – Topic " + topic.number + " (" + topic.title + ")",
+              topicQs.length + " questions",
+              topicQs,
+              "m4tpq_" + topic.id.replace(/\./g, "_")
+            )
+          );
+        }
+      }
+
+      /* ================= SEARCH FILTERING ================= */
+      function applySearchFilter() {
+        const q = ($("#se").value || "").trim().toLowerCase();
+        $("#seClr").classList.toggle("show", q.length > 0);
+        const statusBar = $("#seStatusBar");
+        let matched = 0;
+        const nodes = document.querySelectorAll(".sx");
+        nodes.forEach((n) => {
+          const ok = !q || n.textContent.toLowerCase().includes(q);
+          n.classList.toggle("hid", !ok);
+          if (ok) matched++;
+        });
+        if (statusBar) {
+          if (q) {
+            statusBar.classList.add("show");
+            $("#seStatusTxt").textContent = 'Showing ' + matched + ' matching sections/tiles for "' + $("#se").value.trim() + '"';
+          } else {
+            statusBar.classList.remove("show");
+          }
+        }
+      }
+
+      /* ================= MAIN RENDERER ================= */
+      function render() {
+        clearFlowTimers();
+        const m = $("#m");
+        m.innerHTML = "";
+        buildSidebar();
+
+        const searchStatus = H(
+          "div",
+          "search-status-bar",
+          '<span id="seStatusTxt">Filtering notes…</span><button type="button" id="seReset">Show all</button>'
+        );
+        searchStatus.id = "seStatusBar";
+        m.append(searchStatus);
+        searchStatus.querySelector("#seReset").onclick = () => {
+          $("#se").value = "";
+          applySearchFilter();
+        };
+
+        const topicIdx = TOPICS.findIndex((t) => t.hash === currentView);
+
+        if (topicIdx === -1) {
+          const doneCount = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+          const pct = Math.round((doneCount / TOPICS.length) * 100);
+
+          const hero = H(
+            "section",
+            "hero",
+            '<div class="hero-grid">' +
+            '  <div>' +
+            '    <span class="hero-kicker">📘 Module 4 / Chapter 4 · LSC/N3206 · LSC/Q3201 v2.0 · NSQF Level 3</span>' +
+            '    <h1>4. Line Feeding Operations</h1>' +
+            '    <p>Official LSC Participant Handbook notes covering Material Handling Equipment selection &amp; types, Kitting principles &amp; advantages, JIT Line Feeding modes, Planning/Routing/Scheduling, and Return/MHE battery SOPs.</p>' +
+            '    <div class="st">' +
+            '      <span>📘 3 Units (4.1–4.3)</span>' +
+            '      <span>📑 7 Topics + Summary</span>' +
+            '      <span>✅ <strong id="idxProgText">' + doneCount + ' of ' + TOPICS.length + ' topics completed</strong> (<strong id="idxProgPct">' + pct + '%</strong>)</span>' +
+            "    </div>" +
+            '    <div class="hero-actions">' +
+            '      <button type="button" class="hero-btn primary" id="startMod4Btn">Start Topic 4.1.1 →</button>' +
+            '      <a class="hero-btn" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html">Module 1</a>' +
+            '      <a class="hero-btn" href="Module_2_Loading_Unloading_and_Receiving.html">Module 2</a>' +
+            '      <a class="hero-btn" href="Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html">← Module 3</a>' +
+            '      <a class="hero-btn" href="index.html#learning-hub/lsc-q3201">📚 Back to Handbook</a>' +
+            "    </div>" +
+            "  </div>" +
+            '  <div class="hero-thumb">' +
+            '    <img src="assets/images/lsc-participant-handbook-cover.jpg" alt="LSC Participant Handbook cover">' +
+            "  </div>" +
+            "</div>"
+          );
+          hero.querySelector("#startMod4Btn").onclick = () => navigateTo(TOPICS[0].hash);
+          m.append(hero);
+
+          m.append(
+            H(
+              "section",
+              "section-card sx",
+              '<span class="tag">Official Key Learning Outcomes (Page 72)</span>' +
+              '<h2 style="margin:8px 0 8px;font-size:1.3rem">At the end of the module, the participant will be able to:</h2>' +
+              '<ol class="obj-list" style="list-style:none;padding-left:0">' +
+              LEARNING_OUTCOMES.map((lo) => '<li style="padding:7px 10px;background:var(--bg);border:1px solid var(--ln);border-radius:10px">' + lo + "</li>").join("") +
+              "</ol>"
+            )
+          );
+
+          const unitGroups = [];
+          TOPICS.forEach((t) => {
+            let grp = unitGroups.find((g) => g.unitTitle === t.unitTitle);
+            if (!grp) {
+              grp = { unitTitle: t.unitTitle, topics: [] };
+              unitGroups.push(grp);
+            }
+            grp.topics.push(t);
+          });
+
+          unitGroups.forEach((grp) => {
+            m.append(
+              H(
+                "h2",
+                "unit-title",
+                "<span>" + grp.unitTitle + '</span><span class="unit-badge">' + grp.topics.length + (grp.topics.length === 1 ? " topic" : " topics") + "</span>"
+              )
+            );
+
+            const grid = H("div", "topic-tiles-grid");
+            grp.topics.forEach((t) => {
+              const isDone = !!savedState.done[t.id];
+              const tile = H(
+                "button",
+                "topic-tile sx" + (isDone ? " completed" : ""),
+                '<div class="topic-tile-top">' +
+                '  <span class="topic-num-pill">' + (t.id === "summary" ? "Wrap-Up" : "Topic " + t.number) + "</span>" +
+                '  <span class="topic-status-pill">' + (isDone ? "✓ Completed" : "○ Not completed") + "</span>" +
+                "</div>" +
+                "<h3>" + (t.id === "summary" ? t.title : t.number + " " + t.title) + "</h3>" +
+                "<p>" + t.shortDesc + "</p>" +
+                '<div class="chip-list">' + t.highlights.map((h) => '<span class="chip">' + h + "</span>").join("") + "</div>" +
+                '<div class="topic-tile-foot"><span>' + t.pdfPages + "</span><span>Open Topic →</span></div>"
+              );
+              tile.type = "button";
+              tile.onclick = () => navigateTo(t.hash);
+              grid.append(tile);
+            });
+            m.append(grid);
+          });
+        } else {
+          const topic = TOPICS[topicIdx];
+          const isDone = !!savedState.done[topic.id];
+
+          m.append(buildNavStrip(topicIdx));
+
+          const hdr = H(
+            "div",
+            "topic-header-card",
+            '<div>' +
+            '  <span class="hero-kicker">📘 ' + topic.unitTitle + " · " + topic.pdfPages + "</span>" +
+            "  <h1>" + (topic.id === "summary" ? topic.title : topic.number + " " + topic.title) + "</h1>" +
+            "  <p>" + topic.shortDesc + "</p>" +
+            "</div>" +
+            '<label class="topic-done-label' + (isDone ? " is-done" : "") + '" id="topicDoneLabel">' +
+            '  <input type="checkbox" id="topicDoneCheck"' + (isDone ? " checked" : "") + ">" +
+            '  <span id="topicDoneText">' + (isDone ? "Completed ✓" : "Mark Topic Completed") + "</span>" +
+            "</label>"
+          );
+
+          const cb = hdr.querySelector("#topicDoneCheck");
+          const lbl = hdr.querySelector("#topicDoneLabel");
+          const txt = hdr.querySelector("#topicDoneText");
+          cb.onchange = (e) => {
+            const c = e.target.checked;
+            toggleTopicDone(topic.id, c);
+            lbl.classList.toggle("is-done", c);
+            txt.textContent = c ? "Completed ✓" : "Mark Topic Completed";
+          };
+
+          m.append(hdr);
+
+          renderTopicContent(topic, m);
+
+          m.append(buildNavStrip(topicIdx));
+        }
+
+        applySearchFilter();
+      }
+
+      /* ================= GLOBAL CONTROLS ================= */
+      $("#hdMod4IndexBtn").onclick = () => navigateTo("index");
+      $("#mn").onclick = () => {
+        if (window.innerWidth <= 900) {
+          document.body.classList.toggle("mob-open");
+        } else {
+          document.body.classList.toggle("hide");
+        }
+      };
+      $("#sbBackdrop").onclick = () => document.body.classList.remove("mob-open");
+
+      $("#se").oninput = applySearchFilter;
+      $("#seClr").onclick = () => {
+        $("#se").value = "";
+        applySearchFilter();
+        $("#se").focus();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+          e.preventDefault();
+          $("#se").focus();
+        } else if (e.key === "Escape" && document.activeElement === $("#se")) {
+          $("#se").value = "";
+          applySearchFilter();
+          $("#se").blur();
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        currentView = parseViewFromHash();
+        render();
+      });
+      window.addEventListener("popstate", () => {
+        currentView = parseViewFromHash();
+        render();
+      });
+
+      render();
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>

@@ -20,7 +20,7 @@
       version: "2.0",
       nsqfLevel: "3",
       storageKey: "lsc_sca_notes_v1",
-      totalTopics: 24,
+      totalTopics: 32,
       chapters: [
         {
           number: "Module 1 · Chapter 1",
@@ -54,6 +54,17 @@
           totalTopics: 10,
           stats: ["5 Units (3.1–3.5)", "9 Topics + Summary", "14 Flashcards", "57 Practice Questions"],
           unitsSummary: "Unit 3.1 MHE · Unit 3.2 In-Plant Warehouse · Unit 3.3 Sorting · Unit 3.4 Inventory · Unit 3.5 Maintenance"
+        },
+        {
+          number: "Module 4 · Chapter 4",
+          title: "4. Line Feeding Operations",
+          description:
+            "Official LSC Participant Handbook (LSC/N3206) chapter covering MHE selection & types, Kitting process & advantages, JIT line feeding modes, Planning/Routing/Scheduling steps, return of empty/rejected/unused materials, MHE battery care, 14 flashcards, and 53 practice questions & exercises.",
+          href: "Module_4_Line_Feeding_Operations.html",
+          storageKey: "lsc_sca_mod4_v1",
+          totalTopics: 8,
+          stats: ["3 Units (4.1–4.3)", "7 Topics + Summary", "14 Flashcards", "53 Practice Questions"],
+          unitsSummary: "Unit 4.1 Material Handling Equipment · Unit 4.2 Kitting · Unit 4.3 Line Feeding Operations"
         }
       ]
     }
@@ -252,7 +263,7 @@
       '          <div class="hub-meta-cell"><dt>Reference ID</dt><dd>' + escapeHtml(book.referenceId) + "</dd></div>" +
       '          <div class="hub-meta-cell"><dt>Version</dt><dd>' + escapeHtml(book.version) + "</dd></div>" +
       '          <div class="hub-meta-cell"><dt>NSQF Level</dt><dd>Level ' + escapeHtml(book.nsqfLevel) + "</dd></div>" +
-      '          <div class="hub-meta-cell hub-meta-wide"><dt>Subject / Book Scope</dt><dd>' + escapeHtml(book.learningMaterial) + " · Modules 1, 2 &amp; 3 (+ Electives &amp; Modules 10–13 in Student Notes)</dd></div>" +
+      '          <div class="hub-meta-cell hub-meta-wide"><dt>Subject / Book Scope</dt><dd>' + escapeHtml(book.learningMaterial) + " · Modules 1, 2, 3 &amp; 4 (+ Electives in Student Notes)</dd></div>" +
       "        </dl>" +
       '        <div class="hub-progress-box">' +
       '          <div class="hub-progress-row">' +
