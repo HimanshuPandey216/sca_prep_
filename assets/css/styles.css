@@ -1567,6 +1567,14 @@ h1, h2, h3, h4 {
 .hub-chapter-desc {
   font-size: 14px;
   color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.hub-chapter-progress {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 12px;
   margin-bottom: 14px;
 }
 

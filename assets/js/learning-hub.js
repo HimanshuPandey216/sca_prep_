@@ -22,13 +22,26 @@
       totalTopics: 8,
       chapters: [
         {
-          number: "Chapter 1",
+          number: "Module 1 · Chapter 1",
           title: "Supply Chain Associate – Interactive Study Notes",
           description:
             "Interactive study notes covering India's logistics sector, the associate job role, warehouse MHEs, in-plant and transport documents, 14 flashcards, and 52 practice questions across 4 units.",
           href: "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html",
-          stats: ["4 Units", "14 Flashcards", "52 Practice Questions"],
+          storageKey: "lsc_sca_notes_v1",
+          totalTopics: 8,
+          stats: ["4 Units", "8 Topics", "14 Flashcards", "52 Practice Questions"],
           unitsSummary: "Unit 1.1 Components & Sub-Sectors · Unit 1.2 Job Role · Unit 1.3 Warehouse MHEs · Unit 1.4 Documents"
+        },
+        {
+          number: "Module 2 · Chapter 2",
+          title: "2. Loading, Unloading and Receiving",
+          description:
+            "Official LSC Participant Handbook (LSC/N3208) chapter covering MHE and PPE selection, 20-step unloading process, 14-step loading process, 13 operational exceptions, flashcards, and practice exercises.",
+          href: "Module_2_Loading_Unloading_and_Receiving.html",
+          storageKey: "lsc_sca_mod2_v1",
+          totalTopics: 6,
+          stats: ["4 Units", "5 Topics + Summary & Exercise", "Ref: LSC/N3208"],
+          unitsSummary: "Unit 2.1 MHE & PPE · Unit 2.2 Unloading · Unit 2.3 Loading · Unit 2.4 Exceptions Management"
         }
       ]
     }
@@ -60,10 +73,10 @@
       .replace(/"/g, "&quot;");
   }
 
-  function getBookProgress(book) {
+  function getStorageDoneCount(storageKey, maxTotal) {
     let completed = 0;
     try {
-      const raw = localStorage.getItem(book.storageKey);
+      const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.done && typeof parsed.done === "object") {
@@ -73,7 +86,30 @@
     } catch (e) {
       completed = 0;
     }
-    const clamped = Math.min(completed, book.totalTopics);
+    return Math.min(completed, maxTotal);
+  }
+
+  function getChapterProgress(ch, book) {
+    const key = ch.storageKey || book.storageKey;
+    const total = ch.totalTopics || book.totalTopics || 0;
+    const completed = getStorageDoneCount(key, total);
+    const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+    return { completed: completed, total: total, percent: percent };
+  }
+
+  function getBookProgress(book) {
+    if (Array.isArray(book.chapters) && book.chapters.length > 0) {
+      let completed = 0;
+      let total = 0;
+      book.chapters.forEach(function (ch) {
+        const cp = getChapterProgress(ch, book);
+        completed += cp.completed;
+        total += cp.total;
+      });
+      const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+      return { completed: completed, total: total, percent: percent };
+    }
+    const clamped = getStorageDoneCount(book.storageKey, book.totalTopics);
     const percent = book.totalTopics > 0 ? Math.round((clamped / book.totalTopics) * 100) : 0;
     return { completed: clamped, total: book.totalTopics, percent: percent };
   }
@@ -138,6 +174,7 @@
 
     const chaptersHtml = book.chapters
       .map(function (ch) {
+        const chProg = getChapterProgress(ch, book);
         const statsHtml = ch.stats
           .map(function (st) {
             return '<span class="hub-stat-tag">' + escapeHtml(st) + "</span>";
@@ -154,9 +191,16 @@
           '    <div class="hub-chapter-stats">' + statsHtml + "</div>" +
           "  </div>" +
           '  <p class="hub-chapter-desc">' + escapeHtml(ch.description) + "</p>" +
+          '  <div class="hub-chapter-progress">' +
+          '    <div class="hub-progress-row">' +
+          '      <span>Progress: <strong>' + chProg.completed + " of " + chProg.total + " topics completed</strong></span>" +
+          '      <strong class="hub-progress-pct">' + chProg.percent + "%</strong>" +
+          "    </div>" +
+          '    <div class="hub-progress-track"><div class="hub-progress-fill" style="width:' + chProg.percent + '%"></div></div>' +
+          "  </div>" +
           '  <div class="hub-chapter-footer">' +
           '    <span class="hub-chapter-units-summary">' + escapeHtml(ch.unitsSummary) + "</span>" +
-          '    <span class="hub-chapter-cta">' + (progress.completed > 0 ? "Continue Chapter" : "Open Chapter") + " &rarr;</span>" +
+          '    <span class="hub-chapter-cta">' + (chProg.completed > 0 ? "Continue Chapter" : "Open Chapter") + " &rarr;</span>" +
           "  </div>" +
           "</a>"
         );

@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Module 2: Loading, Unloading and Receiving | LSC Participant Handbook</title>
+  <meta name="description" content="Official Module 2 / Chapter 2 (LSC/N3208) Interactive Study Notes for LSC Participant Handbook (LSC/Q3201, NSQF Level 3) – Loading, Unloading and Receiving across Units 2.1 to 2.4, animated process flows, SVG diagrams, flashcards, and exercises.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-soft: #eaf0fa;
+      --card: #ffffff;
+      --ink: #14213d;
+      --mut: #5b6785;
+      --navy: #0b2545;
+      --navy-2: #163d6e;
+      --or: #ff7a1a;
+      --or-2: #e66100;
+      --or-soft: rgba(255, 122, 26, 0.14);
+      --ln: #dde3f0;
+      --ok: #1a9d5c;
+      --ok-soft: rgba(26, 157, 92, 0.14);
+      --bad: #d64045;
+      --bad-soft: rgba(214, 64, 69, 0.12);
+      --shadow-sm: 0 4px 14px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 12px 30px rgba(11, 37, 69, 0.1);
+      --shadow-lg: 0 20px 48px rgba(11, 37, 69, 0.16);
+      --sb-w: 280px;
+      --hd-h: 64px;
+      --tr: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0a1628;
+        --bg-soft: #0f203a;
+        --card: #12233f;
+        --ink: #e8edf8;
+        --mut: #9fb0d0;
+        --ln: #25395e;
+        --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+        --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a1628;
+      --bg-soft: #0f203a;
+      --card: #12233f;
+      --ink: #e8edf8;
+      --mut: #9fb0d0;
+      --ln: #25395e;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--hd-h) + 20px);
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ================= TOP HEADER ================= */
+    header.top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      min-height: var(--hd-h);
+      background: linear-gradient(90deg, #0b2545, #143968);
+      color: #ffffff;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 16px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      box-shadow: 0 4px 20px rgba(7, 19, 37, 0.32);
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .hub-back:hover {
+      background: var(--or);
+      border-color: var(--or);
+      transform: translateY(-1px);
+    }
+
+    .hub-back img {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+    }
+
+    .mod-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e4edfc;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .mod-pill-link:hover,
+    .mod-pill-link.active {
+      background: var(--or);
+      border-color: var(--or);
+      color: #ffffff;
+    }
+
+    .brand-title {
+      flex: 1;
+      font-weight: 800;
+      font-size: 15.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1.8;
+      max-width: 300px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 62px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      outline: none;
+      font-size: 14px;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .search-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .search-wrap input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--or);
+    }
+
+    .search-wrap input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-wrap .mag {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .search-wrap .clr {
+      position: absolute;
+      right: 34px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 13px;
+      display: none;
+      place-items: center;
+    }
+
+    .search-wrap .clr.show {
+      display: grid;
+    }
+
+    .search-wrap kbd {
+      position: absolute;
+      right: 10px;
+      font-size: 11px;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 1px 6px;
+      border-radius: 5px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .ib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 7px 11px;
+      min-width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .ib:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    #pg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      width: 0;
+      transition: width 0.4s ease;
+    }
+
+    /* ================= SIDEBAR ================= */
+    #sb {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sb-w);
+      background: linear-gradient(180deg, #0b2545 0%, #091d36 100%);
+      color: #ffffff;
+      padding: calc(var(--hd-h) + 14px) 14px 20px;
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    body.hide #sb {
+      transform: translateX(-100%);
+    }
+
+    .sb-book-meta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .sb-book-meta strong {
+      display: block;
+      color: #ffb15e;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .sb-book-meta span {
+      color: #cbd7ee;
+    }
+
+    .sb-group-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8faad2;
+      padding: 8px 10px 2px;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #sb a.nav-item,
+    #sb button.nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #cfd8ee;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr), transform var(--tr);
+    }
+
+    #sb a.nav-item:hover,
+    #sb button.nav-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    #sb a.nav-item.active,
+    #sb button.nav-item.active {
+      background: var(--or);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(255, 122, 26, 0.35);
+    }
+
+    .sb-done-mark {
+      font-size: 11px;
+      font-weight: 800;
+      color: #5eead4;
+      flex-shrink: 0;
+    }
+
+    .sb-nav-item.active .sb-done-mark {
+      color: #ffffff;
+    }
+
+    .sb-progress-card {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
+    .sb-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e6eefc;
+    }
+
+    .sb-progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .sb-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      transition: width 0.45s ease;
+    }
+
+    .sb-reset-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #d6e2f8;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr);
+    }
+
+    .sb-reset-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .sb-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 15, 30, 0.55);
+      z-index: 25;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    main {
+      margin-left: var(--sb-w);
+      padding: calc(var(--hd-h) + 22px) 28px 64px;
+      max-width: calc(1140px + var(--sb-w));
+      transition: margin-left 0.3s ease;
+    }
+
+    body.hide main {
+      margin-left: 0;
+      margin-inline: auto;
+      max-width: 1140px;
+    }
+
+    .search-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--or);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+    }
+
+    .search-status-bar.show {
+      display: flex;
+    }
+
+    .search-status-bar button {
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(640px 280px at 90% 0%, rgba(255, 122, 26, 0.28), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 60%, #1d4e89 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 165px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 177, 94, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd3a3;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.5vw, 38px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dce7fa;
+      max-width: 680px;
+    }
+
+    .st {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .st span {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(11, 37, 69, 0.55);
+      color: #ffffff;
+      transition: transform var(--tr), background var(--tr), border-color var(--tr);
+    }
+
+    .hero-btn.primary {
+      background: linear-gradient(135deg, var(--or), var(--or-2));
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(255, 122, 26, 0.35);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      background: var(--or);
+      border-color: var(--or);
+    }
+
+    .hero-thumb {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(5, 14, 30, 0.42);
+      border: 2px solid rgba(255, 177, 94, 0.5);
+    }
+
+    .hero-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* ================= SECTION & TOPIC TILES ================= */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 16px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    h2.unit-title {
+      color: var(--or);
+      margin: 34px 0 10px;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ln);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .unit-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--or-soft);
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .unit-badge {
+      color: #ffb15e;
+    }
+
+    .obj-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .obj-list li {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .topic-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .topic-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr);
+    }
+
+    .topic-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--or);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topic-tile.completed {
+      border-left: 5px solid var(--ok);
+    }
+
+    .topic-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topic-num-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .topic-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--mut);
+    }
+
+    .topic-tile.completed .topic-status-pill {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .topic-tile h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .topic-tile p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mut);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .topic-tile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--ln);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .topic-tile-foot {
+      color: #ffb15e;
+    }
+
+    /* ================= TOPIC DETAIL PAGE & PREV/NEXT BAR ================= */
+    .topic-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 15px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topic-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr), transform var(--tr);
+    }
+
+    .nav-pill-btn:hover:not(:disabled) {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill-btn.primary {
+      background: linear-gradient(135deg, var(--or), var(--or-2));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .nav-pill-btn.primary:hover:not(:disabled) {
+      background: var(--or-2);
+    }
+
+    .nav-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .topic-header-card {
+      background:
+        radial-gradient(520px 220px at 95% 0%, rgba(255, 122, 26, 0.25), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topic-header-card h1 {
+      margin: 6px 0 6px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.2;
+    }
+
+    .topic-header-card p {
+      margin: 0;
+      color: #d6e4fa;
+      max-width: 720px;
+      font-size: 15px;
+    }
+
+    .topic-done-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background var(--tr), border-color var(--tr);
+      flex-shrink: 0;
+    }
+
+    .topic-done-label.is-done {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .topic-done-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* ================= CONTENT BLOCKS, TAGS, TABLES & FLOWS ================= */
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 9px;
+      margin-right: 6px;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .tag.ex {
+      background: var(--or);
+    }
+
+    .tag.warn {
+      background: var(--bad);
+    }
+
+    .rv {
+      background: var(--or-soft);
+      border-left: 4px solid var(--or);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 14px 0 4px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .mhe-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .mhe-cat-card {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 15px;
+      transition: transform var(--tr), border-color var(--tr);
+    }
+
+    .mhe-cat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--or);
+    }
+
+    .mhe-cat-card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    :root[data-theme="dark"] .mhe-cat-card h4 {
+      color: #ffb15e;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      color: var(--ink);
+    }
+
+    .ppe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .ppe-card {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 15px;
+      padding: 16px;
+      text-align: center;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr);
+    }
+
+    .ppe-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--or);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ppe-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0b2545, #163d6e);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+    }
+
+    .ppe-card h4 {
+      margin: 0 0 5px;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    .ppe-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--mut);
+      line-height: 1.5;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+    }
+
+    table.lsc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 520px;
+    }
+
+    table.lsc-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, var(--navy), var(--navy-2));
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    table.lsc-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--ln);
+      vertical-align: top;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    table.lsc-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.lsc-table tbody tr:hover td {
+      background: var(--or-soft);
+    }
+
+    .step-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .proc-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .proc-badge.unloading {
+      background: rgba(14, 165, 233, 0.14);
+      color: #0284c7;
+    }
+
+    .proc-badge.loading {
+      background: var(--or-soft);
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .proc-badge.unloading {
+      color: #7dd3fc;
+    }
+
+    :root[data-theme="dark"] .proc-badge.loading {
+      color: #ffb15e;
+    }
+
+    /* ================= ANIMATED PROCESS FLOWS ================= */
+    .flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .flow-header h3 {
+      margin: 0;
+    }
+
+    .flow-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-btn {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr);
+    }
+
+    .flow-btn:hover,
+    .flow-btn.primary {
+      background: var(--or);
+      color: #ffffff;
+      border-color: var(--or);
+    }
+
+    .fl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .nd {
+      background: var(--bg);
+      border: 2px solid var(--ln);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      min-width: 96px;
+      flex: 1 1 110px;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr), background var(--tr);
+      color: var(--ink);
+    }
+
+    .nd i {
+      display: block;
+      font-style: normal;
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .nd b {
+      font-size: 12.5px;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .nd:hover {
+      border-color: var(--or);
+      transform: translateY(-3px);
+    }
+
+    .nd.on {
+      border-color: var(--or);
+      background: var(--card);
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(255, 122, 26, 0.25);
+    }
+
+    .ar {
+      color: var(--or);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .fi {
+      background: var(--bg);
+      border-left: 4px solid var(--or);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 0;
+      min-height: 50px;
+      color: var(--ink);
+      font-weight: 500;
+      transition: opacity 0.25s ease;
+    }
+
+    /* ================= SVG DIAGRAM BOXES ================= */
+    .svg-box {
+      border-radius: 14px;
+      overflow-x: auto;
+      border: 1px solid var(--ln);
+      margin-top: 12px;
+      background: #0b2545;
+      padding: 12px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes dashAnim {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .anim-dash {
+      stroke-dasharray: 6 6;
+      animation: dashAnim 1.4s linear infinite;
+    }
+
+    /* ================= FLASHCARDS & EXERCISES ================= */
+    .pg {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .fc {
+      perspective: 900px;
+      height: 152px;
+      cursor: pointer;
+    }
+
+    .fc > div {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .fc.f > div {
+      transform: rotateY(180deg);
+    }
+
+    .fc u {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(0deg);
+      text-decoration: none;
+      background: linear-gradient(135deg, #0b2545, #173f73);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .fc u::before {
+      content: "TERM · TAP TO FLIP";
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .fc u + u {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #ff7a1a, #e66100);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .fc u + u::before {
+      content: "DEFINITION";
+      opacity: 0.85;
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-retry {
+      background: var(--navy);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quiz-retry:hover {
+      background: var(--or);
+    }
+
+    .q {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .q b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .q label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background var(--tr);
+    }
+
+    .q label:hover {
+      background: var(--or-soft);
+    }
+
+    .q .go,
+    .fib-btn {
+      margin-top: 8px;
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 16px;
+      font-weight: 700;
+      transition: transform var(--tr), background var(--tr);
+    }
+
+    .q .go:hover:not(:disabled),
+    .fib-btn:hover {
+      background: var(--or-2);
+      transform: translateY(-1px);
+    }
+
+    .q .go:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .fib-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--ln);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14.5px;
+      margin: 4px 8px 4px 0;
+    }
+
+    .fb {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .fb.ok { color: var(--ok); }
+    .fb.no { color: var(--bad); }
+
+    .hid {
+      display: none !important;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      #sb {
+        transform: translateX(-100%);
+      }
+
+      body.mob-open #sb {
+        transform: translateX(0);
+      }
+
+      body.mob-open .sb-backdrop {
+        display: block;
+      }
+
+      main {
+        margin-left: 0;
+        padding: calc(var(--hd-h) + 16px) 16px 48px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-thumb {
+        max-width: 170px;
+      }
+
+      .hub-back span,
+      .mod-pill-link {
+        display: none;
+      }
+
+      .search-wrap {
+        max-width: 210px;
+      }
+    }
+
+    @media print {
+      #sb, header.top-bar, .sb-backdrop, .flow-controls, .quiz-retry, .topic-nav-bar {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <button class="ib" id="mn" type="button" aria-label="Toggle sidebar">☰</button>
+    <a class="hub-back" href="index.html#learning-hub/lsc-q3201" title="Back to LSC Participant Handbook in Learning Hub">
+      <img src="assets/images/logo.svg" alt="SupplyChain Learn">
+      <span>← Handbook</span>
+    </a>
+    <a class="mod-pill-link" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html" title="Open Module 1 / Chapter 1">Module 1</a>
+    <button type="button" class="mod-pill-link active" id="hdMod2IndexBtn" title="Module 2 Topic Index">Module 2</button>
+    <b class="brand-title">📦 2. Loading, Unloading and Receiving</b>
+    <div class="search-wrap">
+      <span class="mag" aria-hidden="true">🔍</span>
+      <input id="se" type="search" placeholder="Search Module 2…" aria-label="Search Module 2 notes" autocomplete="off">
+      <button type="button" class="clr" id="seClr" aria-label="Clear search">&times;</button>
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <button class="ib" id="th" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">🌓</button>
+    <button class="ib" type="button" onclick="window.print()" aria-label="Print notes" title="Print notes">🖨</button>
+    <div id="pg"></div>
+  </header>
+
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+  <nav id="sb" aria-label="Module 2 topics navigation"></nav>
+  <main id="m"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = (s) => document.querySelector(s);
+      const H = (t, c, h) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        e.innerHTML = h || "";
+        return e;
+      };
+
+      const HUB_THEME_KEY = "scl_hub_theme_v1";
+      const MOD2_PROGRESS_KEY = "lsc_sca_mod2_v1";
+
+      /* ================= THEME SYNC ================= */
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(HUB_THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      }
+      initTheme();
+
+      $("#th").onclick = () => {
+        const r = document.documentElement;
+        const next = r.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        r.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem(HUB_THEME_KEY, next);
+        } catch (e) {}
+      };
+
+      /* ================= PROGRESS PERSISTENCE (INDEPENDENT FROM MODULE 1) ================= */
+      let savedState = { done: {} };
+      try {
+        const raw = JSON.parse(localStorage.getItem(MOD2_PROGRESS_KEY));
+        if (raw && typeof raw === "object" && raw.done) {
+          savedState = raw;
+        }
+      } catch (e) {}
+
+      function persistProgress() {
+        try {
+          localStorage.setItem(MOD2_PROGRESS_KEY, JSON.stringify(savedState));
+        } catch (e) {}
+      }
+
+      /* ================= OFFICIAL CHAPTER 2 DATA (LSC/N3208) ================= */
+      const LEARNING_OUTCOMES = [
+        "1. List down the MHE, equipment and PPE used for loading/unloading.",
+        "2. Detail the types of material handling equipment (MHE) used for loading and unloading goods, including the safe handling and operation of tools, ropes, chains, and MHE to ensure safe and efficient unloading and loading processes.",
+        "3. Describe the procedures for inspecting goods for damage or discrepancies, how to cross-check goods against purchase orders, and the importance of documenting discrepancies and reporting them to the supervisor.",
+        "4. Detail about the proper packaging, labelling, and securing of goods for transport.",
+        "5. Describe the importance of ensuring that goods are handled with care and are safe for transportation to prevent damage during the journey.",
+        "6. Explain the importance of using appropriate personal protective equipment (PPE) during receiving, unloading, and loading activities.",
+        "7. Discuss maintaining a clear unloading/loading area to minimize hazards and ensure safety.",
+        "8. Elaborate on the standard operating procedures for loading and unloading goods, including ensuring compliance with schedules, vehicle checks, and appropriate reporting, as well as the importance of efficiency and safety in these operations."
+      ];
+
+      const TOPICS = [
+        {
+          id: "2.1.1",
+          hash: "topic-2-1-1",
+          unitNumber: "Unit 2.1",
+          unitTitle: "Unit 2.1 - MHE and PPE required for Loading and Unloading Process",
+          unitObjectives: [
+            "1. Identify the MHE equipment used for loading/unloading for various types of Goods",
+            "2. Identify the PPE to be used for loading/unloading.",
+            "3. Demonstrate usage of Hand Pallet Truck and Chain Pulley Block."
+          ],
+          number: "2.1.1",
+          title: "Material Handling Equipment",
+          pdfPages: "Pages 30–32",
+          shortDesc: "Core MHE used in loading and unloading across Cartons & Pallets, Drums, White Goods/Consumer Durables, and Heavy Products — plus 4-step operation of Hand Pallet Truck (HPT) and Chain Pulley Block.",
+          highlights: ["4 Product MHE Groups", "HPT 4 Steps (Fig. 2.1.3)", "Chain Pulley 4 Steps (Fig. 2.1.4)"]
+        },
+        {
+          id: "2.1.2",
+          hash: "topic-2-1-2",
+          unitNumber: "Unit 2.1",
+          unitTitle: "Unit 2.1 - MHE and PPE required for Loading and Unloading Process",
+          unitObjectives: [
+            "1. Identify the MHE equipment used for loading/unloading for various types of Goods",
+            "2. Identify the PPE to be used for loading/unloading.",
+            "3. Demonstrate usage of Hand Pallet Truck and Chain Pulley Block."
+          ],
+          number: "2.1.2",
+          title: "Personal Protection Equipment",
+          pdfPages: "Page 33",
+          shortDesc: "Essential PPE items worn by warehouse associates to protect against heavy-load and dock hazards: Helmets, Safety Shoes, Safety Vest, Safety Gloves, Masks, and Safety Belts.",
+          highlights: ["6 Essential PPE Items", "Fig. 2.1.5 Visual Guide", "Workplace Hazard Safety"]
+        },
+        {
+          id: "2.2.1",
+          hash: "topic-2-2-1",
+          unitNumber: "Unit 2.2",
+          unitTitle: "Unit 2.2 - Managing Unloading Process",
+          unitObjectives: [
+            "1. Describe the various steps in unloading process",
+            "2. Explain importance and details of every step."
+          ],
+          number: "2.2.1",
+          title: "Unloading Process",
+          pdfPages: "Pages 34–38",
+          shortDesc: "Complete 20-step inbound unloading SOP (Table 2.2.1): Daily Vehicle Plan, Duty Chart, Gate Inward Register, staging area, Blind Count, GRCL, scanning, putaway/binning, racking, GRN generation, and daily unloading report.",
+          highlights: ["20-Step SOP (Table 2.2.1)", "Daily Vehicle Plan & Duty Chart", "Blind Count, GRCL & GRN"]
+        },
+        {
+          id: "2.3.1",
+          hash: "topic-2-3-1",
+          unitNumber: "Unit 2.3",
+          unitTitle: "Unit 2.3 - Managing Loading Process",
+          unitObjectives: [
+            "1. Describe the various steps in loading process",
+            "2. Explain importance and details of every step involved in loading process."
+          ],
+          number: "2.3.1",
+          title: "Loading Process",
+          pdfPages: "Pages 39–42",
+          shortDesc: "Complete 14-step outbound dispatch SOP (Table 2.3.1): Vehicle Check List, Gate Outward Register, Guard/Supervisor tally count, lashing and strapping, transit documents, bottle seal, and daily dispatch report.",
+          highlights: ["14-Step SOP (Table 2.3.1)", "Vehicle Check List & Outward Register", "Lashing, Transit Docs & Bottle Seal"]
+        },
+        {
+          id: "2.4.1",
+          hash: "topic-2-4-1",
+          unitNumber: "Unit 2.4",
+          unitTitle: "Unit 2.4 - Managing Exceptions during Unloading and Loading Process",
+          unitObjectives: [
+            "1. Explain the procedure for handling exception during unloading/loading process"
+          ],
+          number: "2.4.1",
+          title: "Exceptions Management",
+          pdfPages: "Pages 43–44",
+          shortDesc: "All 13 real-world exceptions (Table 2.4.1) during Unloading and Loading: tampered cartons, dropped goods & insurance, chemical leaks & MSDS, missing MHE/PPE, count mismatches, mutilated barcodes, occupied putaway locations, and unfit vehicles.",
+          highlights: ["13 Exception Cases (Table 2.4.1)", "Chemical Leak MSDS Protocol", "Refusal & Escalation Rules"]
+        },
+        {
+          id: "summary",
+          hash: "topic-summary",
+          unitNumber: "Summary & Exercise",
+          unitTitle: "Chapter 2 Summary, Flashcards & Practice Exercise",
+          unitObjectives: [
+            "Review the complete Module 2 chapter summary (Page 45).",
+            "Test your mastery with 12 key-term flashcards, 4 MCQs, and 4 Fill in the Blanks from the handbook."
+          ],
+          number: "Summary & Exercise",
+          title: "Chapter Summary, Flashcards & Handbook Exercise",
+          pdfPages: "Page 45",
+          shortDesc: "Official LSC Participant Handbook Summary plus interactive flashcards and checked Multiple Choice & Fill-in-the-Blanks exercises.",
+          highlights: ["Official Chapter Summary", "14 Flashcards", "4 MCQs + 4 Fill in the Blanks"]
+        }
+      ];
+
+      const HPT_STEPS = [
+        ["🔍", "Step 1: Inspect", "Inspect the HPT before use. Ensure it is fully functional. Take it close to the Pallet. Check that the load to be lifted on the Pallet is within the capacity of the HPT."],
+        ["⬇️", "Step 2: Lower Prongs", "Stand behind the pallet jack with the hands on the metal steering handle. Press the lever to lower the prongs."],
+        ["📥", "Step 3: Insert Completely", "Once the prongs have been completely lowered, insert them completely underneath the pallet which needs to be moved."],
+        ["⬆️", "Step 4: Pump & Lift", "Once the prongs are positioned underneath the pallet, pull the metal handle and the entire center. Feel some resistance and notice the prongs slowly lift up the pallet. Repeat this several times till prongs are high enough off the floor to move the pallet."]
+      ];
+
+      const CHAIN_STEPS = [
+        ["🛢️", "Step 1: Pre-Check", "Prior to Operations: Ensure Chain Pulley is well lubricated and functional. Verify that the load is well supported and balanced before proceeding."],
+        ["🪝", "Step 2: Seat in Hook Bowl", "Attaching the Load: Attach the lower hook to the load. The load should be seated in the bowl of the hook and should not bear against the tip of the hook or latch."],
+        ["🔄", "Step 3: Lift (Clockwise)", "Lifting the Load: Pull the hand chain clockwise to lift the load."],
+        ["🔽", "Step 4: Lower (Counterclockwise)", "Lowering the load: Pull the chain counterclockwise to lower the load."]
+      ];
+
+      const UNLOAD_FLOW = [
+        ["📋", "1–2. Plan & Duty", "Collect Daily Vehicle Unloading Plan and check Bay Associate Duty Chart from the supervisor."],
+        ["🚜", "3–4. MHE & PPE", "Arrange appropriate MHE for the material and wear required PPE."],
+        ["🚛", "5–7. Dock & Gate In", "Park vehicle at Dock with tyre stoppers, enter in Gate Inward Register, and open doors in driver's presence to check visual damages."],
+        ["📦", "8–9. Unload to Staging", "Unload cargo using suitable MHE into the Staging Area (do not move inside warehouse yet)."],
+        ["🔢", "10–14. Blind Count & GRCL", "Guard/Supervisor performs blind count and tallies with documents; fill Goods Receipt Check List (GRCL), inspect cartons for damage/leaks, report any exceptions."],
+        ["📱", "15–19. Scan & Putaway", "Move cargo to scanning area/scan with scanning gun, confirm putaway/binning location (e.g. 064-2-02), and unload manually or mount pallet on rack via MHE operator."],
+        ["🧾", "20. GRN & Report", "Handover documents to Warehouse Executive to create Goods Receipt Note (GRN) and submit daily unloading report to Supervisor."]
+      ];
+
+      const LOAD_FLOW = [
+        ["📋", "1–2. Plan & Duty", "Obtain daily dispatch/loading plan and check Bay Associate Duty Assignment from Supervisor."],
+        ["🦺", "3–4. MHE & PPE", "Arrange suitable MHE for cargo and wear required PPE."],
+        ["✅", "5–7. Vehicle Check & Gate Out", "Open vehicle with driver and run Vehicle Check List (fit to load); indent at Dock with tyre stoppers; record in Gate Outward Register."],
+        ["📦", "8–9. Load & Tally", "Load material using appropriate MHE and let Security Guard/Supervisor tally count with documents."],
+        ["🪢", "10–11. Lash & Strap", "Complete cargo lashing and strapping so cargo cannot move during transit; inform Supervisor vehicle is ready."],
+        ["🔒", "12–14. Docs, Seal & Report", "Handover Invoice, LR copy, GST documents, Gate Pass & others to driver; seal gate with lock/Bottle seal upon approval; submit daily loaded vehicles report."]
+      ];
+
+      const UNLOAD_STEPS_TABLE = [
+        ["Step 1", "Get the Vehicle unloading plan for the day from the supervisor."],
+        ["Step 2", "Check which Bay Associate Duty has been assigned by the Supervisor."],
+        ["Step 3", "Depending upon the material to be unloaded arrange for appropriate MHE."],
+        ["Step 4", "Depending upon the material to be unloaded wear the appropriate PPE."],
+        ["Step 5", "Park the incoming vehicle at the Dock. Use stoppers like tyres to ensure that it does not hit the bay."],
+        ["Step 6", "Make the entry of the incoming vehicle in the Gate Inward Register. This can be done either by the Associate or the Guard."],
+        ["Step 7", "Open the vehicle in the presence of the driver. See if there are any visual damages to the material on the opening of the vehicle doors."],
+        ["Step 8", "Start Unloading the material. Use the MHE based on the cargo. Refer section 2.1.1."],
+        ["Step 9", "Unload the complete Cargo in the Staging Area. Do not move this inside the warehouse as yet."],
+        ["Step 10", "Let the security Guard or Supervisor complete the Count of the material unloaded. This should be blind without tallying with the documents."],
+        ["Step 11", "Tally Blind Count with the number of boxes on the documents. The number should match."],
+        ["Step 12", "Inform the supervisor about the completion of unloading and let him fill the complete Goods Receipt Check List (GRCL)."],
+        ["Step 13", "Inspect the material for any damages on the cartons, any damages, leaks or spillages."],
+        ["Step 14", "In case of any exception found please inform the Supervisor."],
+        ["Step 15", "Once Supervisor confirms, start moving the cargo to the scanning area."],
+        ["Step 16", "There could be separate designated area for scanning or supervisor may provide the scanning gun for scanning at the staging area itself."],
+        ["Step 17", "Confirm the putaway/Binning location with the supervisor (e.g., Rack 064-2-02, Bay 8)."],
+        ["Step 18", "Move the cargo to the putaway location. In case it can be kept manually unload the material at Binning/Putaway location area."],
+        ["Step 19", "In case the material needs to be racked, call the MHE operator and ask to mount the pallet at the designated rack location."],
+        ["Step 20", "Handover the documents to the WH Executive confirming the completion of unloading/receiving done, for him to create the GRN. Submit daily unloading report to the Supervisor."]
+      ];
+
+      const LOAD_STEPS_TABLE = [
+        ["Step 1", "Get the daily vehicle loading plan from the supervisor (handbook table notes: vehicle plan for the day)."],
+        ["Step 2", "Check which Bay Associate Duty has been assigned by the Supervisor."],
+        ["Step 3", "Depending upon the material to be loaded arrange for appropriate MHE."],
+        ["Step 4", "Depending upon the material to be loaded wear the appropriate PPE."],
+        ["Step 5", "Open the vehicle in the presence of the driver. Run Vehicle check list. Check if vehicle is fit to load."],
+        ["Step 6", "Indent the outgoing vehicle at the Dock. Use stoppers like tyres to ensure that it does not hit the bay."],
+        ["Step 7", "Make the entry of the outbound vehicle in the Gate Outward Register. This can be done either by the Associate or the Guard."],
+        ["Step 8", "Start loading the outbound material. Use the MHE based on the cargo (refer section 2.1.1)."],
+        ["Step 9", "After the loading is complete, let the security Guard or Supervisor count the material loaded. This should be tallying with the documents."],
+        ["Step 10", "After the loading is complete, complete the lashing and strapping of the cargo. Associate needs to ensure that cargo is secured enough, not to move during transit."],
+        ["Step 11", "Once the loading and lashing is complete, inform Supervisor that vehicle is ready to go."],
+        ["Step 12", "Handover all transit documents to the driver like Invoice, LR copy, GST documents, Gate Pass and Others."],
+        ["Step 13", "Once Supervisor approves, close the gate of the vehicle. Seal the gate with lock or Bottle seals (e.g., SAMPLE 1234567)."],
+        ["Step 14", "Prepare the daily report of the vehicles loaded during the day and submit to the supervisor confirming completion of the work."]
+      ];
+
+      const EXCEPTIONS_TABLE = [
+        ["Unloading", "During unloading", "The carton found to be open or tampered", "Inform the supervisor. Open the carton to check the condition of the contents. Count the number of units."],
+        ["Unloading", "During unloading", "The incoming material was found to be damaged", "Handle it carefully not to further damage. Segregate this unit. Inform the Supervisor."],
+        ["Unloading", "During unloading", "Associate drops a material while unloading, which gets damaged.", "Associate should have ideally taken preventive measures to avoid any such occurrence. Now that it has occurred, keep the unit separately. Inform the Supervisor immediately and proceed with Insurance formalities if possible."],
+        ["Unloading", "During unloading", "A liquid/Chemical leaks during unloading process.", "The leak should be confined as far as possible. The leaked unit should be kept separately. In case it is a Chemical, MSDS should be immediately referred to take appropriate action. Inform the Warehouse Manager immediately about the incident. All Safety measures should be immediately taken."],
+        ["Unloading", "During unloading", "Proper MHE not available", "If Associate finds that proper MHE is not available to unload the incoming cargo and manually unloading is either not possible or a safety concern, he should inform the Supervisor and not undertake the unloading operations."],
+        ["Unloading", "During unloading", "Proper PPE not available", "If Associate finds that proper PPE is not available to unload the incoming cargo and unloading the cargo is a safety concern, he should inform the Supervisor and not undertake the unloading operations."],
+        ["Unloading", "At the staging Area", "The blind count numbers are not matching the documented number of pieces", "Count the pieces again. If they are still not tallying inform the supervisor immediately."],
+        ["Unloading", "At the scanning stage", "Bar code is Mutilated. Scanning not possible.", "Inform the Supervisor immediately. The originating location needs to be informed to provide the data so that Bar codes can be reprinted if possible. Keep such units separately."],
+        ["Unloading", "At the Putaway Stage", "The Putaway location already occupied", "The putaway location given is already carrying cargo. The Associate should not, in such a case, unload at any other location. This will multiply the error. He should pause, hold unloading, inform the Supervisor and unload once he gets fresh instructions."],
+        ["Loading", "At the staging Area", "The Packaging or Labelling Not complete", "The Associate should inform the supervisor and should not load till it is complete."],
+        ["Loading", "At the staging Area", "The count of material not tallying with Invoice/Documents", "The Associate should inform the supervisor and should not load till it is rectified."],
+        ["Loading", "At the Loading stage", "Vehicle not appropriate", "If the incoming vehicle fails the vehicle check list and is found to be unfit for loading, it should be refused for loading and the information should be communicated to the supervisor and the Transportation Supervisor."],
+        ["Loading", "At the Loading stage", "MHE or PPE not available", "If the proper MHE or PPE is not available for loading the cargo, it should be informed to the supervisor to take appropriate actions."]
+      ];
+
+      const FLASHCARDS = [
+        ["HPT (Hand Pallet Truck)", "Frequently used MHE to unload, move, and load cartons/pallets: inspect, lower prongs, insert fully under pallet, and pump handle to lift."],
+        ["Chain Pulley Block", "Used for heavy cargo: check lubrication/balance, seat load in bowl of lower hook, pull clockwise to lift, counterclockwise to lower."],
+        ["Forklift with Drum Clamp", "Specialized attachment required to grip and unload cylindrical drums safely."],
+        ["Dock Leveler", "Bridges the gap and height difference between the warehouse dock bay and the truck bed for smooth MHE entry."],
+        ["Gate Inward Register", "Warehouse gate record where incoming vehicle details are logged by the Associate or Security Guard."],
+        ["Blind Count", "Counting unloaded cartons/units without seeing the document quantity first, then tallying against documents to catch shortages/excesses."],
+        ["GRCL (Goods Receipt Check List)", "Checklist filled by the supervisor upon completion of unloading and carton/condition inspection."],
+        ["Putaway List", "Document guiding the associate on moving scanned cargo from the staging area to its designated storage/binning location."],
+        ["GRN (Goods Receipt Note)", "Official system receipt created by the Warehouse Executive after receiving and unloading documents are handed over."],
+        ["Vehicle Check List", "Document used in loading (Step 5) to verify whether an outgoing vehicle is fit to load before dock indenting."],
+        ["Lashing & Strapping", "Securing loaded cargo inside the vehicle so it cannot shift or get damaged during transit."],
+        ["Bottle Seal", "Tamper-evident seal applied to the closed vehicle gate upon supervisor approval after transit documents are handed over."],
+        ["MSDS", "Material Safety Data Sheet — referred immediately for action whenever a chemical or hazardous liquid leaks during unloading/loading."],
+        ["Safety Belts (Harness)", "Essential Personal Protection Equipment (PPE) required when working at heights."]
+      ];
+
+      const MCQS = [
+        {
+          q: "1) The daily unloading plan will not contain the following.",
+          options: ["a) Vehicle number", "b) Unloading bay", "c) Number of cartons", "d) Product description"],
+          ans: 2,
+          exp: "As shown in the handbook's Daily Vehicle Plan (Page 34), the columns are Vehicle Number, Bay, No. of Units, Material (product description), and Time — not 'Number of cartons'."
+        },
+        {
+          q: "2) The document which guides the associate from the staging area to the storage area is",
+          options: ["a) Pick list", "b) Put away List", "c) GRN", "d) Goods receipt check list"],
+          ans: 1,
+          exp: "Steps 17–18 explain confirming the putaway/binning location and moving cargo from staging/scanning to storage using the Putaway List."
+        },
+        {
+          q: "3) If the proper PPE is not available for unloading, associate should",
+          options: [
+            "a) Follow supervisor instruction and go ahead",
+            "b) Try using MHE more carefully",
+            "c) Refuse to unload and bring to the notice of WH in charge",
+            "d) None of the above"
+          ],
+          ans: 2,
+          exp: "Per Table 2.4.1 Exceptions Management: if proper PPE is not available and unloading is a safety concern, inform the Supervisor/WH in charge and do not undertake unloading."
+        },
+        {
+          q: "4) The document to verify the fitness of the vehicle for loading purpose is called",
+          options: ["a) Certificate of Registration (RC)", "b) Lorry receipt", "c) Driver license", "d) Vehicle check list"],
+          ans: 3,
+          exp: "Unit 2.3 Step 5: Open the vehicle in the presence of the driver and run the Vehicle check list to check if the vehicle is fit to load."
+        }
+      ];
+
+      const FIBS = [
+        {
+          prompt: "1. The details of all incoming vehicles are noted at the warehouse gate in the _______________.",
+          accept: ["gate inward register", "inward register"],
+          canonical: "Gate Inward Register",
+          exp: "Unit 2.2 Step 6: Make the entry of the incoming vehicle in the Gate Inward Register."
+        },
+        {
+          prompt: "2. If during the loading or unloading process of chemicals, the drum leaks, ______________ document should be referred for the actions to be taken.",
+          accept: ["msds", "material safety data sheet"],
+          canonical: "MSDS",
+          exp: "Unit 2.4 Table 2.4.1: For liquid/chemical leaks, MSDS (Material Safety Data Sheet) should be immediately referred."
+        },
+        {
+          prompt: "3. The attachment to the forklift required to unload drums is called _____________.",
+          accept: ["drum clamp", "drum clamps"],
+          canonical: "Drum Clamp",
+          exp: "Unit 2.1 Fig. 2.1.1 (Drums): Forklift with Drum Clamp is used to safely handle drums."
+        },
+        {
+          prompt: "4. PPE required when working on heights is _______________.",
+          accept: ["safety belt", "safety belts", "safety harness", "harness"],
+          canonical: "Safety Belts",
+          exp: "Unit 2.1 Fig. 2.1.5 highlights Safety Belts (full-body safety belt/harness) for working at heights."
+        }
+      ];
+
+      /* ================= ROUTING STATE ================= */
+      function parseViewFromHash() {
+        const h = (window.location.hash || "").replace(/^#/, "");
+        if (!h || h === "index") return "index";
+        const found = TOPICS.find((t) => t.hash === h);
+        return found ? found.hash : "index";
+      }
+
+      let currentView = parseViewFromHash();
+      let activeTimers = [];
+
+      function clearFlowTimers() {
+        activeTimers.forEach((id) => clearInterval(id));
+        activeTimers = [];
+      }
+
+      function navigateTo(viewHash) {
+        currentView = viewHash;
+        try {
+          history.pushState(null, "", "#" + viewHash);
+        } catch (e) {
+          window.location.hash = viewHash;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.body.classList.remove("mob-open");
+      }
+
+      function updateProgressUI() {
+        const total = TOPICS.length;
+        const done = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const pg = $("#pg");
+        if (pg) pg.style.width = pct + "%";
+        const lbl = $("#sbProgLbl");
+        const fill = $("#sbProgFill");
+        if (lbl) lbl.textContent = done + " / " + total + " (" + pct + "%)";
+        if (fill) fill.style.width = pct + "%";
+
+        const idxLbl = $("#idxProgText");
+        const idxPct = $("#idxProgPct");
+        if (idxLbl) idxLbl.textContent = done + " of " + total + " topics completed";
+        if (idxPct) idxPct.textContent = pct + "%";
+
+        buildSidebar();
+      }
+
+      function toggleTopicDone(topicId, checked) {
+        if (checked) {
+          savedState.done[topicId] = true;
+        } else {
+          delete savedState.done[topicId];
+        }
+        persistProgress();
+        updateProgressUI();
+      }
+
+      /* ================= INTERACTIVE ANIMATED FLOW BUILDER ================= */
+      function buildAnimatedFlow(title, tagText, steps) {
+        const w = H("div", "section-card");
+        w.innerHTML =
+          '<div class="flow-header">' +
+          '  <div><h3 style="margin:0 0 4px">' + title + '</h3><span class="tag ex">' + tagText + '</span><small style="color:var(--mut)">Click any stage or use controls</small></div>' +
+          '  <div class="flow-controls">' +
+          '    <button type="button" class="flow-btn" data-act="prev">◀ Prev</button>' +
+          '    <button type="button" class="flow-btn primary" data-act="play">⏸ Pause</button>' +
+          '    <button type="button" class="flow-btn" data-act="next">Next ▶</button>' +
+          "  </div>" +
+          "</div>";
+
+        const fl = H("div", "fl");
+        const fi = H("p", "fi", steps[0][2]);
+        let idx = 0;
+        let playing = true;
+
+        const nodes = steps.map((st, j) => {
+          const n = H("div", "nd", "<i>" + st[0] + "</i><b>" + st[1] + "</b>");
+          n.onclick = () => selectStep(j);
+          fl.append(n);
+          if (j < steps.length - 1) fl.append(H("span", "ar", "➜"));
+          return n;
+        });
+
+        function selectStep(j) {
+          idx = (j + steps.length) % steps.length;
+          nodes.forEach((n, y) => n.classList.toggle("on", y === idx));
+          fi.style.opacity = "0.4";
+          fi.textContent = steps[idx][2];
+          requestAnimationFrame(() => { fi.style.opacity = "1"; });
+        }
+
+        selectStep(0);
+        const timer = setInterval(() => {
+          if (playing) selectStep(idx + 1);
+        }, 3000);
+        activeTimers.push(timer);
+
+        const playBtn = w.querySelector('[data-act="play"]');
+        w.querySelector('[data-act="prev"]').onclick = () => selectStep(idx - 1);
+        w.querySelector('[data-act="next"]').onclick = () => selectStep(idx + 1);
+        playBtn.onclick = () => {
+          playing = !playing;
+          playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+        };
+
+        w.append(fl, fi);
+        return w;
+      }
+
+      /* ================= SIDEBAR ================= */
+      function buildSidebar() {
+        const sb = $("#sb");
+        sb.innerHTML = "";
+
+        sb.append(
+          H(
+            "div",
+            "sb-book-meta",
+            "<strong>LSC Participant Handbook</strong><span>Module 2 · Ref: LSC/N3208<br>LSC/Q3201 · v2.0 · NSQF Level 3</span>"
+          )
+        );
+
+        const nav = H("div", "sb-nav");
+
+        const idxBtn = H(
+          "button",
+          "nav-item" + (currentView === "index" ? " active" : ""),
+          "<span>🏠 Module 2 Index</span>"
+        );
+        idxBtn.type = "button";
+        idxBtn.onclick = () => navigateTo("index");
+        nav.append(idxBtn);
+
+        let lastUnit = "";
+        TOPICS.forEach((t) => {
+          if (t.unitNumber !== lastUnit) {
+            nav.append(H("div", "sb-group-lbl", t.unitNumber));
+            lastUnit = t.unitNumber;
+          }
+          const isDone = !!savedState.done[t.id];
+          const btn = H(
+            "button",
+            "nav-item sb-nav-item" + (currentView === t.hash ? " active" : ""),
+            "<span>" + (t.id === "summary" ? "📝 " : t.number + " · ") + t.title + "</span>" +
+            (isDone ? '<span class="sb-done-mark">✓</span>' : "")
+          );
+          btn.type = "button";
+          btn.onclick = () => navigateTo(t.hash);
+          nav.append(btn);
+        });
+
+        nav.append(H("div", "sb-group-lbl", "Switch Module / Book"));
+        const m1Link = H("a", "nav-item", "<span>← Module 1 (Chapter 1)</span>");
+        m1Link.href = "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html";
+        nav.append(m1Link);
+
+        const hbLink = H("a", "nav-item", "<span>📚 Back to Handbook</span>");
+        hbLink.href = "index.html#learning-hub/lsc-q3201";
+        nav.append(hbLink);
+
+        sb.append(nav);
+
+        const total = TOPICS.length;
+        const done = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        const progCard = H(
+          "div",
+          "sb-progress-card",
+          '<div class="sb-progress-head"><span>Module 2 Progress</span><span id="sbProgLbl">' + done + " / " + total + " (" + pct + '%)</span></div>' +
+          '<div class="sb-progress-bar"><div class="sb-progress-fill" id="sbProgFill" style="width:' + pct + '%"></div></div>' +
+          '<button type="button" class="sb-reset-btn" id="resetMod2Btn">Reset Module 2 Progress</button>'
+        );
+        progCard.querySelector("#resetMod2Btn").onclick = () => {
+          savedState.done = {};
+          persistProgress();
+          updateProgressUI();
+          render();
+        };
+        sb.append(progCard);
+      }
+
+      /* ================= TOPIC SPECIFIC CONTENT BUILDERS ================= */
+      function buildNavStrip(topicIdx) {
+        const prev = topicIdx > 0 ? TOPICS[topicIdx - 1] : null;
+        const next = topicIdx < TOPICS.length - 1 ? TOPICS[topicIdx + 1] : null;
+
+        const bar = H("div", "topic-nav-bar");
+        const left = H("div", "topic-nav-group");
+        const backIdx = H("button", "nav-pill-btn", "← Back to Module 2 Index");
+        backIdx.type = "button";
+        backIdx.onclick = () => navigateTo("index");
+
+        const backHb = H("a", "nav-pill-btn", "📚 Handbook");
+        backHb.href = "index.html#learning-hub/lsc-q3201";
+
+        const mod1Btn = H("a", "nav-pill-btn", "Module 1");
+        mod1Btn.href = "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html";
+
+        left.append(backIdx, backHb, mod1Btn);
+
+        const right = H("div", "topic-nav-group");
+        const prevBtn = H("button", "nav-pill-btn", prev ? "◀ Prev: " + prev.number : "◀ Previous Topic");
+        prevBtn.type = "button";
+        if (!prev) {
+          prevBtn.disabled = true;
+        } else {
+          prevBtn.onclick = () => navigateTo(prev.hash);
+        }
+
+        const nextBtn = H("button", "nav-pill-btn primary", next ? "Next: " + next.number + " ▶" : "Finish · Index ▶");
+        nextBtn.type = "button";
+        nextBtn.onclick = () => navigateTo(next ? next.hash : "index");
+
+        right.append(prevBtn, nextBtn);
+        bar.append(left, right);
+        return bar;
+      }
+
+      function renderTopicContent(topic, container) {
+        // Unit Objectives Box
+        container.append(
+          H(
+            "div",
+            "section-card sx",
+            '<h3 style="margin:0 0 8px">' + topic.unitTitle + " — Objectives</h3>" +
+            '<ul class="obj-list">' + topic.unitObjectives.map((o) => "<li>" + o + "</li>").join("") + "</ul>"
+          )
+        );
+
+        if (topic.id === "2.1.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Definition & Importance</span>' +
+              '<h3 style="margin:8px 0 8px">What is Material Handling Equipment (MHE) in Loading & Unloading?</h3>' +
+              "<p>MHE are critical for warehouse operations. The two most fundamental operations in the warehouse are <strong>loading and unloading</strong>. A warehouse is a <em>flow-through place</em>, where inventory comes, stays for some time and moves out. Unloading and loading are continuous, everyday activities and one of the most important activities for associates.</p>" +
+              "<p>An associate needs to understand <strong>which MHE to use for which kind of products</strong> (Figs. 2.1.1 & 2.1.2).</p>" +
+              '<div class="mhe-cat-grid">' +
+              '  <div class="mhe-cat-card"><h4>1. Cartons and Pallets</h4><div class="chip-list"><span class="chip">Pallets</span><span class="chip">Hand Pallet Truck</span><span class="chip">Forklift</span><span class="chip">Dock Leveler</span><span class="chip">Pallet Strapping Belt</span><span class="chip">Lashing Belts</span></div></div>' +
+              '  <div class="mhe-cat-card"><h4>2. Drums</h4><div class="chip-list"><span class="chip">Pallets</span><span class="chip">Hand Pallet Truck</span><span class="chip">Forklift with Drum Clamp</span><span class="chip">Dock Leveler</span><span class="chip">Drum Trolley</span><span class="chip">Drum Strapping Belts</span></div></div>' +
+              '  <div class="mhe-cat-card"><h4>3. White Goods / Consumer Durables</h4><div class="chip-list"><span class="chip">Pallets</span><span class="chip">Hand Pallet Truck</span><span class="chip">Forklift</span><span class="chip">Dock Leveler</span><span class="chip">Hand Trolley</span><span class="chip">Strapping Belts</span></div></div>' +
+              '  <div class="mhe-cat-card"><h4>4. Heavy Products</h4><div class="chip-list"><span class="chip">Pallets</span><span class="chip">Chain Pulley Block</span><span class="chip">Forklift</span><span class="chip">Dock Leveler</span><span class="chip">Slings</span><span class="chip">Hoists</span></div></div>' +
+              "</div>"
+            )
+          );
+
+          container.append(buildAnimatedFlow("Fig. 2.1.3 · Steps to Use Hand Pallet Truck (HPT)", "4-Step MHE Operation", HPT_STEPS));
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<h3 style="margin:0 0 8px">Visual Guide · Hand Pallet Truck (HPT) &amp; Chain Pulley Hook Safety</h3>' +
+              '<div class="svg-box"><svg viewBox="0 0 700 185" fill="none">' +
+              '<rect x="12" y="14" width="326" height="156" rx="12" fill="#132b4f" stroke="#ff7a1a" stroke-width="1.6"/>' +
+              '<text x="175" y="36" text-anchor="middle" fill="#ffb15e" font-size="12" font-weight="800" font-family="sans-serif">HAND PALLET TRUCK (HPT) WORKFLOW</text>' +
+              '<rect x="34" y="106" width="120" height="22" rx="4" fill="#d97706" stroke="#fde68a"/>' +
+              '<text x="94" y="121" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="sans-serif">PALLET LOAD</text>' +
+              '<rect x="36" y="132" width="116" height="10" rx="3" fill="#94a3b8"/>' +
+              '<path d="M180 62 V136 H76" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<circle cx="176" cy="145" r="8" fill="#38bdf8"/><circle cx="88" cy="145" r="6" fill="#38bdf8"/>' +
+              '<text x="242" y="74" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">1. Inspect capacity</text>' +
+              '<text x="242" y="94" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">2. Lower prongs</text>' +
+              '<text x="242" y="114" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">3. Insert fully</text>' +
+              '<text x="242" y="134" fill="#5eead4" font-size="10" font-weight="700" font-family="sans-serif">4. Pump handle to lift</text>' +
+              '<rect x="362" y="14" width="326" height="156" rx="12" fill="#132b4f" stroke="#5eead4" stroke-width="1.6"/>' +
+              '<text x="525" y="36" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="800" font-family="sans-serif">CHAIN PULLEY BLOCK · HOOK SEATING</text>' +
+              '<line x1="450" y1="50" x2="450" y2="88" stroke="#cbd5e1" stroke-width="4" class="anim-dash"/>' +
+              '<path d="M450 88 C450 110, 422 110, 422 132 C422 148, 456 154, 466 138" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+              '<circle cx="444" cy="136" r="10" fill="#14b8a6" stroke="#ffffff" stroke-width="1.5"/>' +
+              '<text x="536" y="76" fill="#5eead4" font-size="10.5" font-weight="800" font-family="sans-serif">✓ Seated in HOOK BOWL</text>' +
+              '<text x="536" y="96" fill="#fca5a5" font-size="10" font-weight="700" font-family="sans-serif">✕ Never bear on tip/latch</text>' +
+              '<text x="536" y="118" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">↻ Clockwise = LIFT</text>' +
+              '<text x="536" y="138" fill="#7dd3fc" font-size="10" font-weight="700" font-family="sans-serif">↺ Counterclockwise = LOWER</text>' +
+              "</svg></div>" +
+              '<div class="rv">⚡ Important Point to Remember: Always verify load weight stays within HPT capacity, seat heavy loads inside the bowl of the chain pulley hook (never on the tip or latch), and pull clockwise to lift / counterclockwise to lower.</div>'
+            )
+          );
+
+          container.append(buildAnimatedFlow("Fig. 2.1.4 · Steps to Use Chain Pulley Block", "Heavy Cargo MHE", CHAIN_STEPS));
+        }
+
+        if (topic.id === "2.1.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Definition & Safety Rule</span>' +
+              '<h3 style="margin:8px 0 8px">What is Personal Protection Equipment (PPE)?</h3>' +
+              "<p>PPE are equipment or clothing to be worn by associates to protect against the hazards of the workplace. Loading and unloading activities demand dealing with various kinds of material including heavy loads. <strong>It is imperative for an associate to wear appropriate PPE while conducting loading and unloading operations.</strong></p>" +
+              '<div class="ppe-grid">' +
+              '  <div class="ppe-card"><div class="ppe-icon">🪖</div><h4>1. Helmets</h4><p>Protects the head against falling cartons, overhead rack operations, and dock impacts.</p></div>' +
+              '  <div class="ppe-card"><div class="ppe-icon">🥾</div><h4>2. Safety Shoes</h4><p>Steel-toe protection against dropped pallets, heavy cargo, and rolling MHE wheels.</p></div>' +
+              '  <div class="ppe-card"><div class="ppe-icon">🦺</div><h4>3. Safety Vest</h4><p>High-visibility jacket ensuring forklift operators and incoming truck drivers clearly spot bay associates.</p></div>' +
+              '  <div class="ppe-card"><div class="ppe-icon">🧤</div><h4>4. Safety Gloves</h4><p>Protects hands against sharp carton edges, metal strapping, rough pallets, and chemical residues.</p></div>' +
+              '  <div class="ppe-card"><div class="ppe-icon">😷</div><h4>5. Masks</h4><p>Protects against warehouse dust, airborne powder, fumes, and chemical vapours during unloading.</p></div>' +
+              '  <div class="ppe-card"><div class="ppe-icon">🪢</div><h4>6. Safety Belts</h4><p>Full-body fall-arrest harness / safety belt mandatory when working on heights (truck tops, high racking).</p></div>' +
+              "</div>" +
+              '<div class="rv">⚡ Crucial Safety Rule (Unit 2.4 & Exercise): If proper PPE is not available and loading/unloading poses a safety concern, the associate MUST refuse to unload/load and immediately inform the Supervisor / Warehouse In-charge.</div>'
+            )
+          );
+        }
+
+        if (topic.id === "2.2.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Scope & Importance</span>' +
+              '<h3 style="margin:8px 0 8px">What is the Unloading Process?</h3>' +
+              "<p>Unloading is the start of warehouse operations. It brings in the cargo to be stored, processed and further dispatched. Being step one of the cycle, it is essential that it is done in the right manner.</p>" +
+              "<p><strong>Scope of unloading activities:</strong> Parking of the incoming vehicle → unloading → staging → quality check → scanning → put away to the right location → updating the records in the system to generate the <strong>Goods Receipt Note (GRN)</strong>.</p>"
+            )
+          );
+
+          container.append(buildAnimatedFlow("Unloading Workflow Overview (Steps 1–20)", "7 Operational Phases", UNLOAD_FLOW));
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Handbook Sample Forms (Page 34)</span>' +
+              '<h3 style="margin:8px 0 10px">Daily Vehicle Plan &amp; Associate Duty Chart</h3>' +
+              '<div class="mhe-cat-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">' +
+              '  <div>' +
+              '    <p style="margin:0 0 6px"><strong>Daily Vehicle Plan (Date: 07-02-2020)</strong></p>' +
+              '    <div class="table-wrap"><table class="lsc-table" style="min-width:100%"><thead><tr><th>Vehicle Number</th><th>Bay</th><th>No. of Units</th><th>Material</th><th>Time</th></tr></thead><tbody>' +
+              "      <tr><td>UP16BA2199</td><td>4</td><td>1000</td><td>Detergents</td><td>10.30</td></tr>" +
+              "      <tr><td>NL16BA2200</td><td>3</td><td>500</td><td>Multiple</td><td>12.00</td></tr>" +
+              "      <tr><td>HR19BA8956</td><td>5</td><td>125</td><td>Air Conditioners</td><td>11.30</td></tr>" +
+              "    </tbody></table></div>" +
+              "  </div>" +
+              '  <div>' +
+              '    <p style="margin:0 0 6px"><strong>Duty Chart (Date: 07-02-2020)</strong></p>' +
+              '    <div class="table-wrap"><table class="lsc-table" style="min-width:100%"><thead><tr><th>Associate Name</th><th>Bay</th><th>Shift</th></tr></thead><tbody>' +
+              "      <tr><td>Umang</td><td>4</td><td>9.30 to 6.00</td></tr>" +
+              "      <tr><td>Munnilal</td><td>3</td><td>9.30 to 6.00</td></tr>" +
+              "      <tr><td>Ishwar</td><td>5</td><td>9.30 to 6.00</td></tr>" +
+              "    </tbody></table></div>" +
+              "  </div>" +
+              "</div>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<h3 style="margin:0 0 10px">Table 2.2.1 · Complete 20-Step Unloading Process</h3>' +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:95px">Step</th><th>Official Action &amp; Details</th></tr></thead><tbody>' +
+              UNLOAD_STEPS_TABLE.map((row) => '<tr><td><span class="step-badge">' + row[0] + "</span></td><td>" + row[1] + "</td></tr>").join("") +
+              "</tbody></table></div>" +
+              '<div class="rv">⚡ Key Documents in Unloading: <strong>Daily Vehicle Plan</strong> (Step 1) → <strong>Gate Inward Register</strong> (Step 6) → <strong>Goods Receipt Check List [GRCL]</strong> (Step 12) → <strong>Putaway List / Binning Location</strong> (e.g. 064-2-02, Steps 17–18) → <strong>GRN &amp; Daily Unloading Report</strong> (Step 20).</div>'
+            )
+          );
+        }
+
+        if (topic.id === "2.3.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Scope & Importance</span>' +
+              '<h3 style="margin:8px 0 8px">What is the Loading Process?</h3>' +
+              "<p>Loading process is the <strong>reverse of unloading process</strong>. It is the dispatch of the material from the warehouse to the final customer or production units.</p>" +
+              "<p><strong>Why Loading is Critical:</strong> It defines the service level to the final customer. Proper loading ensures there is <strong>no damage to the cargo during transit</strong>. Because loading moves material outside the warehouse, it is mandatory that there are <strong>no excess or short dispatches of inventory</strong>.</p>"
+            )
+          );
+
+          container.append(buildAnimatedFlow("Loading Workflow Overview (Steps 1–14)", "6 Dispatch Phases", LOAD_FLOW));
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<h3 style="margin:0 0 10px">Table 2.3.1 · Complete 14-Step Loading Process</h3>' +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:95px">Step</th><th>Official Action &amp; Details</th></tr></thead><tbody>' +
+              LOAD_STEPS_TABLE.map((row) => '<tr><td><span class="step-badge">' + row[0] + "</span></td><td>" + row[1] + "</td></tr>").join("") +
+              "</tbody></table></div>" +
+              '<div class="rv">⚡ Transit Security & Documents: Always verify vehicle fitness with the <strong>Vehicle Check List</strong> (Step 5), lash and strap cargo so it cannot move (Step 10), handover <strong>Invoice, LR copy, GST documents, Gate Pass &amp; Others</strong> (Step 12), and lock with a <strong>Bottle Seal</strong> (Step 13) upon Supervisor approval.</div>'
+            )
+          );
+        }
+
+        if (topic.id === "2.4.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag warn">Real-World Logistics Control</span>' +
+              '<h3 style="margin:8px 0 8px">Managing Exceptions during Unloading and Loading</h3>' +
+              "<p>In real life and particularly in logistics operations, not everything happens as scripted. Several exceptions happen during the process. Associates must never hide, improvise, or proceed unsafely when an exception arises — follow Table 2.4.1 strictly.</p>" +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px" id="exFilterBtns">' +
+              '  <button type="button" class="flow-btn primary" data-ex="all">All 13 Exceptions</button>' +
+              '  <button type="button" class="flow-btn" data-ex="Unloading">Unloading Exceptions (9)</button>' +
+              '  <button type="button" class="flow-btn" data-ex="Loading">Loading Exceptions (4)</button>' +
+              "</div>"
+            )
+          );
+
+          const exTableCard = H("div", "section-card sx");
+          exTableCard.innerHTML =
+            '<h3 style="margin:0 0 10px">Table 2.4.1 · Complete Exceptions Management Reference</h3>' +
+            '<div class="table-wrap"><table class="lsc-table" id="exTable"><thead><tr><th>Process</th><th>Stage</th><th>Exception</th><th>How to Handle</th></tr></thead><tbody>' +
+            EXCEPTIONS_TABLE.map((r) =>
+              '<tr data-proc="' + r[0] + '"><td><span class="proc-badge ' + r[0].toLowerCase() + '">' + r[0] + "</span></td><td><strong>" + r[1] + "</strong></td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>"
+            ).join("") +
+            "</tbody></table></div>" +
+            '<div class="rv">⚡ Three Golden Exception Rules: (1) If Chemical leaks → Confine, separate, check <strong>MSDS</strong>, notify Warehouse Manager immediately. (2) If Putaway location is already occupied → <strong>Pause &amp; hold unloading</strong>; never pick another rack yourself. (3) If Vehicle/MHE/PPE fails → Refuse/stop and escalate to Supervisor.</div>';
+          container.append(exTableCard);
+
+          setTimeout(() => {
+            const btns = container.querySelectorAll("#exFilterBtns button");
+            const rows = container.querySelectorAll("#exTable tbody tr");
+            btns.forEach((b) => {
+              b.onclick = () => {
+                btns.forEach((x) => x.classList.remove("primary"));
+                b.classList.add("primary");
+                const f = b.getAttribute("data-ex");
+                rows.forEach((tr) => {
+                  tr.style.display = f === "all" || tr.getAttribute("data-proc") === f ? "" : "none";
+                });
+              };
+            });
+          }, 0);
+        }
+
+        if (topic.id === "summary") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Official Summary (Page 45)</span>' +
+              '<h3 style="margin:8px 0 8px">Chapter Summary</h3>' +
+              "<p>The basic handling of material handling equipment and personal protective equipment is explained in this chapter. Various usage of tools like ropes, chains to lash the big cargoes are demonstrated here. Breakage and spillage of hazardous and liquid cargo should be handled carefully. The necessary safety precautions, DO's and DON'T's be followed while operating MHE's, parking it and during other checks are clearly explained in this chapter.</p>"
+            )
+          );
+
+          // Flashcards
+          const fcSection = H("div", "section-card sx");
+          fcSection.innerHTML =
+            '<div class="fc-toolbar"><div><h3 style="margin:0">Interactive Key-Term Flashcards (' + FLASHCARDS.length + ' cards)</h3><small style="color:var(--mut)">Tap any card to flip between term and definition.</small></div><div style="display:flex;gap:8px"><button type="button" class="flow-btn" id="flipAllFc">Flip all</button><button type="button" class="flow-btn" id="resetFc">Reset cards</button></div></div>';
+          const grid = H("div", "pg");
+          const fcCards = FLASHCARDS.map((fc) => {
+            const card = H("div", "fc", "<div><u>" + fc[0] + "</u><u>" + fc[1] + "</u></div>");
+            card.onclick = () => card.classList.toggle("f");
+            grid.append(card);
+            return card;
+          });
+          fcSection.append(grid);
+          container.append(fcSection);
+
+          fcSection.querySelector("#flipAllFc").onclick = () => {
+            const anyUnflipped = fcCards.some((c) => !c.classList.contains("f"));
+            fcCards.forEach((c) => c.classList.toggle("f", anyUnflipped));
+          };
+          fcSection.querySelector("#resetFc").onclick = () => fcCards.forEach((c) => c.classList.remove("f"));
+
+          // Official Exercise: MCQs & Fill in the Blanks
+          const exCard = H("div", "section-card sx");
+          exCard.innerHTML = '<span class="tag ex">Official Handbook Exercise (Page 45)</span><h3 style="margin:8px 0 12px">Multiple Choice Questions &amp; Fill in the Blanks</h3>';
+
+          let sc = 0;
+          let attempted = 0;
+          const totalQ = MCQS.length;
+
+          const topBar = H("div", "quiz-top", '<b>MCQ Score: <span id="m2McqScore">0 / 0</span> of ' + totalQ + '</b><button type="button" class="quiz-retry" id="m2ResetQuiz">↻ Reset Exercise</button>');
+          exCard.append(topBar);
+          const quizBox = H("div");
+          exCard.append(quizBox);
+
+          function renderExercises() {
+            sc = 0;
+            attempted = 0;
+            quizBox.innerHTML = "";
+            const scEl = topBar.querySelector("#m2McqScore");
+            scEl.textContent = "0 / 0";
+
+            MCQS.forEach((item, idx) => {
+              const qEl = H("div", "q");
+              qEl.innerHTML =
+                "<b>" + item.q + "</b>" +
+                item.options.map((opt, j) => '<label><input type="radio" name="m2q_' + idx + '" value="' + j + '"><span>' + opt + "</span></label>").join("") +
+                '<button type="button" class="go">Check Answer</button><div class="fb"></div>';
+              const btn = qEl.querySelector(".go");
+              const fb = qEl.querySelector(".fb");
+              btn.onclick = () => {
+                const picked = qEl.querySelector("input:checked");
+                if (!picked) {
+                  fb.className = "fb no";
+                  fb.textContent = "Please choose an option first.";
+                  return;
+                }
+                const ok = Number(picked.value) === item.ans;
+                attempted++;
+                if (ok) sc++;
+                btn.disabled = true;
+                qEl.querySelectorAll("input").forEach((r) => (r.disabled = true));
+                fb.className = "fb " + (ok ? "ok" : "no");
+                fb.textContent = (ok ? "✅ Correct! " : "❌ Correct answer: " + item.options[item.ans] + ". ") + item.exp;
+                scEl.textContent = sc + " / " + attempted;
+              };
+              quizBox.append(qEl);
+            });
+
+            const fibTitle = H("h4", "", "Fill in the Blanks");
+            fibTitle.style.marginTop = "20px";
+            quizBox.append(fibTitle);
+
+            FIBS.forEach((fib, idx) => {
+              const fEl = H("div", "q");
+              fEl.innerHTML =
+                "<b>" + fib.prompt + "</b>" +
+                '<input type="text" class="fib-input" id="m2fib_' + idx + '" placeholder="Type your answer...">' +
+                '<button type="button" class="fib-btn">Check Blank</button>' +
+                '<div class="fb"></div>';
+              const inp = fEl.querySelector(".fib-input");
+              const btn = fEl.querySelector(".fib-btn");
+              const fb = fEl.querySelector(".fb");
+              btn.onclick = () => {
+                const val = inp.value.trim().toLowerCase().replace(/\s+/g, " ");
+                if (!val) {
+                  fb.className = "fb no";
+                  fb.textContent = "Enter an answer or click again after typing.";
+                  return;
+                }
+                const ok = fib.accept.some((a) => val.includes(a));
+                fb.className = "fb " + (ok ? "ok" : "no");
+                fb.textContent = (ok ? "✅ Correct! " : "❌ Expected answer: " + fib.canonical + ". ") + fib.exp;
+              };
+              quizBox.append(fEl);
+            });
+          }
+
+          renderExercises();
+          topBar.querySelector("#m2ResetQuiz").onclick = renderExercises;
+          container.append(exCard);
+        }
+      }
+
+      /* ================= SEARCH FILTERING ================= */
+      function applySearchFilter() {
+        const q = ($("#se").value || "").trim().toLowerCase();
+        $("#seClr").classList.toggle("show", q.length > 0);
+        const statusBar = $("#seStatusBar");
+        let matched = 0;
+        const nodes = document.querySelectorAll(".sx");
+        nodes.forEach((n) => {
+          const ok = !q || n.textContent.toLowerCase().includes(q);
+          n.classList.toggle("hid", !ok);
+          if (ok) matched++;
+        });
+        if (statusBar) {
+          if (q) {
+            statusBar.classList.add("show");
+            $("#seStatusTxt").textContent = 'Showing ' + matched + ' matching sections/tiles for "' + $("#se").value.trim() + '"';
+          } else {
+            statusBar.classList.remove("show");
+          }
+        }
+      }
+
+      /* ================= MAIN RENDERER ================= */
+      function render() {
+        clearFlowTimers();
+        const m = $("#m");
+        m.innerHTML = "";
+        buildSidebar();
+
+        const searchStatus = H(
+          "div",
+          "search-status-bar",
+          '<span id="seStatusTxt">Filtering notes…</span><button type="button" id="seReset">Show all</button>'
+        );
+        searchStatus.id = "seStatusBar";
+        m.append(searchStatus);
+        searchStatus.querySelector("#seReset").onclick = () => {
+          $("#se").value = "";
+          applySearchFilter();
+        };
+
+        const topicIdx = TOPICS.findIndex((t) => t.hash === currentView);
+
+        if (topicIdx === -1) {
+          // MODULE 2 INDEX VIEW
+          const doneCount = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+          const pct = Math.round((doneCount / TOPICS.length) * 100);
+
+          const hero = H(
+            "section",
+            "hero",
+            '<div class="hero-grid">' +
+            '  <div>' +
+            '    <span class="hero-kicker">📘 Module 2 / Chapter 2 · LSC/N3208 · LSC/Q3201 v2.0 · NSQF Level 3</span>' +
+            '    <h1>2. Loading, Unloading and Receiving</h1>' +
+            '    <p>Official LSC Participant Handbook notes covering MHE & PPE selection, 20-step inbound unloading, 14-step outbound loading, 13 operational exceptions, and practice exercises.</p>' +
+            '    <div class="st">' +
+            '      <span>📘 4 Units</span>' +
+            '      <span>📑 5 Core Topics + Summary</span>' +
+            '      <span>✅ <strong id="idxProgText">' + doneCount + ' of ' + TOPICS.length + ' topics completed</strong> (<strong id="idxProgPct">' + pct + '%</strong>)</span>' +
+            "    </div>" +
+            '    <div class="hero-actions">' +
+            '      <button type="button" class="hero-btn primary" id="startMod2Btn">Start Topic 2.1.1 →</button>' +
+            '      <a class="hero-btn" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html">← Open Module 1</a>' +
+            '      <a class="hero-btn" href="index.html#learning-hub/lsc-q3201">📚 Back to Handbook</a>' +
+            "    </div>" +
+            "  </div>" +
+            '  <div class="hero-thumb">' +
+            '    <img src="assets/images/lsc-participant-handbook-cover.jpg" alt="LSC Participant Handbook cover">' +
+            "  </div>" +
+            "</div>"
+          );
+          hero.querySelector("#startMod2Btn").onclick = () => navigateTo(TOPICS[0].hash);
+          m.append(hero);
+
+          // Key Learning Outcomes
+          m.append(
+            H(
+              "section",
+              "section-card sx",
+              '<span class="tag">Official Key Learning Outcomes (Page 29)</span>' +
+              '<h2 style="margin:8px 0 8px;font-size:1.3rem">At the end of the module, the participant will be able to:</h2>' +
+              '<ol class="obj-list" style="list-style:none;padding-left:0">' +
+              LEARNING_OUTCOMES.map((lo) => '<li style="padding:7px 10px;background:var(--bg);border:1px solid var(--ln);border-radius:10px">' + lo + "</li>").join("") +
+              "</ol>"
+            )
+          );
+
+          // Group Topic Tiles by exact PDF Unit sequence
+          const unitGroups = [];
+          TOPICS.forEach((t) => {
+            let grp = unitGroups.find((g) => g.unitTitle === t.unitTitle);
+            if (!grp) {
+              grp = { unitTitle: t.unitTitle, topics: [] };
+              unitGroups.push(grp);
+            }
+            grp.topics.push(t);
+          });
+
+          unitGroups.forEach((grp) => {
+            m.append(
+              H(
+                "h2",
+                "unit-title",
+                "<span>" + grp.unitTitle + '</span><span class="unit-badge">' + grp.topics.length + (grp.topics.length === 1 ? " topic" : " topics") + "</span>"
+              )
+            );
+
+            const grid = H("div", "topic-tiles-grid");
+            grp.topics.forEach((t) => {
+              const isDone = !!savedState.done[t.id];
+              const tile = H(
+                "button",
+                "topic-tile sx" + (isDone ? " completed" : ""),
+                '<div class="topic-tile-top">' +
+                '  <span class="topic-num-pill">' + (t.id === "summary" ? "Wrap-Up" : "Topic " + t.number) + "</span>" +
+                '  <span class="topic-status-pill">' + (isDone ? "✓ Completed" : "○ Not completed") + "</span>" +
+                "</div>" +
+                "<h3>" + (t.id === "summary" ? t.title : t.number + " " + t.title) + "</h3>" +
+                "<p>" + t.shortDesc + "</p>" +
+                '<div class="chip-list">' + t.highlights.map((h) => '<span class="chip">' + h + "</span>").join("") + "</div>" +
+                '<div class="topic-tile-foot"><span>' + t.pdfPages + "</span><span>Open Topic →</span></div>"
+              );
+              tile.type = "button";
+              tile.onclick = () => navigateTo(t.hash);
+              grid.append(tile);
+            });
+            m.append(grid);
+          });
+        } else {
+          // FOCUSED TOPIC LEARNING VIEW
+          const topic = TOPICS[topicIdx];
+          const isDone = !!savedState.done[topic.id];
+
+          m.append(buildNavStrip(topicIdx));
+
+          const hdr = H(
+            "div",
+            "topic-header-card",
+            '<div>' +
+            '  <span class="hero-kicker">📘 ' + topic.unitTitle + " · " + topic.pdfPages + "</span>" +
+            "  <h1>" + (topic.id === "summary" ? topic.title : topic.number + " " + topic.title) + "</h1>" +
+            "  <p>" + topic.shortDesc + "</p>" +
+            "</div>" +
+            '<label class="topic-done-label' + (isDone ? " is-done" : "") + '" id="topicDoneLabel">' +
+            '  <input type="checkbox" id="topicDoneCheck"' + (isDone ? " checked" : "") + ">" +
+            '  <span id="topicDoneText">' + (isDone ? "Completed ✓" : "Mark Topic Completed") + "</span>" +
+            "</label>"
+          );
+
+          const cb = hdr.querySelector("#topicDoneCheck");
+          const lbl = hdr.querySelector("#topicDoneLabel");
+          const txt = hdr.querySelector("#topicDoneText");
+          cb.onchange = (e) => {
+            const c = e.target.checked;
+            toggleTopicDone(topic.id, c);
+            lbl.classList.toggle("is-done", c);
+            txt.textContent = c ? "Completed ✓" : "Mark Topic Completed";
+          };
+
+          m.append(hdr);
+
+          renderTopicContent(topic, m);
+
+          m.append(buildNavStrip(topicIdx));
+        }
+
+        applySearchFilter();
+      }
+
+      /* ================= GLOBAL CONTROLS ================= */
+      $("#hdMod2IndexBtn").onclick = () => navigateTo("index");
+      $("#mn").onclick = () => {
+        if (window.innerWidth <= 900) {
+          document.body.classList.toggle("mob-open");
+        } else {
+          document.body.classList.toggle("hide");
+        }
+      };
+      $("#sbBackdrop").onclick = () => document.body.classList.remove("mob-open");
+
+      $("#se").oninput = applySearchFilter;
+      $("#seClr").onclick = () => {
+        $("#se").value = "";
+        applySearchFilter();
+        $("#se").focus();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+          e.preventDefault();
+          $("#se").focus();
+        } else if (e.key === "Escape" && document.activeElement === $("#se")) {
+          $("#se").value = "";
+          applySearchFilter();
+          $("#se").blur();
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        currentView = parseViewFromHash();
+        render();
+      });
+      window.addEventListener("popstate", () => {
+        currentView = parseViewFromHash();
+        render();
+      });
+
+      render();
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>
