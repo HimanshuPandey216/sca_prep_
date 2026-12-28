@@ -1507,7 +1507,7 @@
           title: "Material Handling Equipment",
           pdfPages: "Pages 30–32",
           shortDesc: "Core MHE used in loading and unloading across Cartons & Pallets, Drums, White Goods/Consumer Durables, and Heavy Products — plus 4-step operation of Hand Pallet Truck (HPT) and Chain Pulley Block.",
-          highlights: ["4 Product MHE Groups", "HPT 4 Steps (Fig. 2.1.3)", "Chain Pulley 4 Steps (Fig. 2.1.4)"]
+          highlights: ["4 Product MHE Groups", "HPT & Chain Pulley Steps", "10 Practice Questions"]
         },
         {
           id: "2.1.2",
@@ -1523,7 +1523,7 @@
           title: "Personal Protection Equipment",
           pdfPages: "Page 33",
           shortDesc: "Essential PPE items worn by warehouse associates to protect against heavy-load and dock hazards: Helmets, Safety Shoes, Safety Vest, Safety Gloves, Masks, and Safety Belts.",
-          highlights: ["6 Essential PPE Items", "Fig. 2.1.5 Visual Guide", "Workplace Hazard Safety"]
+          highlights: ["6 Essential PPE Items", "Workplace Hazard Safety", "6 Practice Questions"]
         },
         {
           id: "2.2.1",
@@ -1538,7 +1538,7 @@
           title: "Unloading Process",
           pdfPages: "Pages 34–38",
           shortDesc: "Complete 20-step inbound unloading SOP (Table 2.2.1): Daily Vehicle Plan, Duty Chart, Gate Inward Register, staging area, Blind Count, GRCL, scanning, putaway/binning, racking, GRN generation, and daily unloading report.",
-          highlights: ["20-Step SOP (Table 2.2.1)", "Daily Vehicle Plan & Duty Chart", "Blind Count, GRCL & GRN"]
+          highlights: ["20-Step SOP (Table 2.2.1)", "Blind Count, GRCL & GRN", "10 Practice Questions"]
         },
         {
           id: "2.3.1",
@@ -1553,7 +1553,7 @@
           title: "Loading Process",
           pdfPages: "Pages 39–42",
           shortDesc: "Complete 14-step outbound dispatch SOP (Table 2.3.1): Vehicle Check List, Gate Outward Register, Guard/Supervisor tally count, lashing and strapping, transit documents, bottle seal, and daily dispatch report.",
-          highlights: ["14-Step SOP (Table 2.3.1)", "Vehicle Check List & Outward Register", "Lashing, Transit Docs & Bottle Seal"]
+          highlights: ["14-Step SOP (Table 2.3.1)", "Lashing & Bottle Seal", "8 Practice Questions"]
         },
         {
           id: "2.4.1",
@@ -1567,7 +1567,7 @@
           title: "Exceptions Management",
           pdfPages: "Pages 43–44",
           shortDesc: "All 13 real-world exceptions (Table 2.4.1) during Unloading and Loading: tampered cartons, dropped goods & insurance, chemical leaks & MSDS, missing MHE/PPE, count mismatches, mutilated barcodes, occupied putaway locations, and unfit vehicles.",
-          highlights: ["13 Exception Cases (Table 2.4.1)", "Chemical Leak MSDS Protocol", "Refusal & Escalation Rules"]
+          highlights: ["13 Exception Cases (Table 2.4.1)", "MSDS & Refusal Rules", "6 Practice Questions"]
         },
         {
           id: "summary",
@@ -1576,13 +1576,13 @@
           unitTitle: "Chapter 2 Summary, Flashcards & Practice Exercise",
           unitObjectives: [
             "Review the complete Module 2 chapter summary (Page 45).",
-            "Test your mastery with 12 key-term flashcards, 4 MCQs, and 4 Fill in the Blanks from the handbook."
+            "Test your mastery with 14 key-term flashcards, the official 8-item Handbook Exercise, and a 20-question Mixed Chapter Test."
           ],
           number: "Summary & Exercise",
           title: "Chapter Summary, Flashcards & Handbook Exercise",
           pdfPages: "Page 45",
-          shortDesc: "Official LSC Participant Handbook Summary plus interactive flashcards and checked Multiple Choice & Fill-in-the-Blanks exercises.",
-          highlights: ["Official Chapter Summary", "14 Flashcards", "4 MCQs + 4 Fill in the Blanks"]
+          shortDesc: "Official LSC Participant Handbook Summary plus 14 interactive flashcards, 8 Handbook Exercise items, and a 20-question Mixed Chapter Test.",
+          highlights: ["14 Flashcards", "Handbook Exercise (8 items)", "20-Q Mixed Chapter Test"]
         }
       ];
 
@@ -1749,6 +1749,60 @@
           canonical: "Safety Belts",
           exp: "Unit 2.1 Fig. 2.1.5 highlights Safety Belts (full-body safety belt/harness) for working at heights."
         }
+      ];
+
+      /* ================= MODULE 2 PRACTICE QUESTION BANK (40 QUESTIONS) ================= */
+      const TF_OPTS = ["True", "False"];
+      const M2_Q = [
+        // Topic 2.1.1 – Material Handling Equipment (10)
+        ["2.1.1", "What are the two most fundamental operations in a warehouse?", ["Packing and billing", "Loading and unloading", "Forecasting and auditing", "Advertising and selling"], 1, "Unit 2.1.1: The two most fundamental operations in the warehouse are loading and unloading."],
+        ["2.1.1", "Which specialized MHE attachment is paired with a forklift for handling drums?", ["Side-loader arm", "Forklift with Drum Clamp", "Rotary car dumper", "Grain bucket"], 1, "Fig. 2.1.1 (Drums) specifically uses Forklift with Drum Clamp and Drum Trolley."],
+        ["2.1.1", "To lift and lower heavy cargo that cannot be lifted manually, a warehouse uses:", ["Chain Pulley Block, Slings, and Hoists", "Pallet strapping belt only", "Hand trolley only", "Barcode scanning gun"], 0, "Fig. 2.1.2 (Heavy Products) uses Chain Pulley Block, Slings, Hoists, Forklift, Dock Leveler, and Pallets."],
+        ["2.1.1", "Which MHE bridges the dock edge and truck floor across all four product categories?", ["Drum Trolley", "Dock Leveler", "Hand Trolley", "Bottle Seal"], 1, "Figs. 2.1.1 & 2.1.2 show Dock Leveler across Cartons/Pallets, Drums, White Goods, and Heavy Products."],
+        ["2.1.1", "What is Step 1 before using a Hand Pallet Truck (HPT)?", ["Pump the handle immediately", "Inspect the HPT, ensure it is functional, and verify load capacity", "Insert prongs halfway", "Pull the load sideways"], 1, "Fig. 2.1.3 Step 1: Inspect the HPT before use, ensure it is functional, and check that load is within HPT capacity."],
+        ["2.1.1", "When operating an HPT, pressing the lever on the steering handle lifts the prongs upward.", TF_OPTS, 1, "False — Step 2 states pressing the lever lowers the prongs; pulling/pumping the metal handle in Step 4 lifts the pallet."],
+        ["2.1.1", "In Step 3 of using an HPT, the prongs must be:", ["Left halfway under the edge", "Completely lowered and inserted completely underneath the pallet", "Raised before entering", "Placed on top of cartons"], 1, "Fig. 2.1.3 Step 3: Insert the completely lowered prongs completely underneath the pallet."],
+        ["2.1.1", "When attaching a load to a Chain Pulley Block, where should the load sit?", ["Against the tip of the hook", "On the safety latch", "Seated firmly in the bowl of the lower hook", "Tied around the hand chain"], 2, "Fig. 2.1.4 Step 2: The load should be seated in the bowl of the hook and should not bear against the tip or latch."],
+        ["2.1.1", "Which direction should you pull the Chain Pulley Block hand chain to LIFT a load?", ["Clockwise", "Counterclockwise", "Sideways", "Downward jerk"], 0, "Fig. 2.1.4 Step 3: Pull the hand chain clockwise to lift the load."],
+        ["2.1.1", "To lower a heavy load using a Chain Pulley Block, pull the hand chain counterclockwise.", TF_OPTS, 0, "True — Fig. 2.1.4 Step 4: Pull the chain counterclockwise to lower the load."],
+
+        // Topic 2.1.2 – Personal Protection Equipment (6)
+        ["2.1.2", "PPE stands for:", ["Pallet Protection Equipment", "Personal Protection Equipment", "Product Packaging Element", "Primary Process Evaluation"], 1, "Unit 2.1.2: PPE stands for Personal Protection Equipment."],
+        ["2.1.2", "Why is wearing appropriate PPE imperative during loading and unloading?", ["To speed up truck driving", "To protect the associate against workplace hazards and heavy loads", "To replace MHE", "Only for supervisor visits"], 1, "Unit 2.1.2: PPE protects associates from workplace hazards when handling heavy loads."],
+        ["2.1.2", "Which PPE item from Fig. 2.1.5 is required specifically when working at heights?", ["Masks", "Safety Belts", "Safety Gloves", "Safety Vest"], 1, "Unit 2.1.2 Fig. 2.1.5 & Exercise: Safety Belts are required when working at heights."],
+        ["2.1.2", "Which PPE ensures forklift operators and dock drivers clearly spot warehouse associates?", ["Masks", "Safety Vest", "Safety Shoes", "Helmets"], 1, "A high-visibility Safety Vest makes dock associates clearly visible around moving MHE and trucks."],
+        ["2.1.2", "Fig. 2.1.5 lists six key PPE items: Helmets, Safety Shoes, Safety Vest, Safety Gloves, Masks, and Safety Belts.", TF_OPTS, 0, "True — all six appear in Fig. 2.1.5 on page 33."],
+        ["2.1.2", "If proper PPE is unavailable, an associate should still unload cargo cautiously to avoid delays.", TF_OPTS, 1, "False — Unit 2.4 & Exercise: refuse to unload if it poses a safety concern and inform the Supervisor."],
+
+        // Topic 2.2.1 – Unloading Process (10)
+        ["2.2.1", "What is the final system document generated at the end of the unloading process scope?", ["Lorry Receipt (LR)", "Goods Receipt Note (GRN)", "Pick List", "Gate Outward Pass"], 1, "Unit 2.2.1: Scope ends with updating records in the system to generate the GRN (Step 20)."],
+        ["2.2.1", "In Step 2 of unloading, how does an associate know which bay duty is assigned to them?", ["From the Duty Chart / Supervisor assignment", "By asking the truck driver", "From the customer invoice", "From the bottle seal"], 0, "Unit 2.2 Step 2: Check which Bay Associate Duty has been assigned by the Supervisor (Duty Chart)."],
+        ["2.2.1", "Why are tyre stoppers placed when parking an incoming vehicle at the dock (Step 5)?", ["To keep the tyres warm", "To ensure the vehicle does not hit the bay", "To replace the brake system", "To check tire air pressure"], 1, "Table 2.2.1 Step 5: Use stoppers like tyres to ensure that the incoming vehicle does not hit the bay."],
+        ["2.2.1", "Where is the incoming vehicle logged upon arrival (Step 6)?", ["Daily Loaded Report", "Gate Inward Register", "Vehicle Check List", "Quarantine Log"], 1, "Table 2.2.1 Step 6: Enter the incoming vehicle in the Gate Inward Register (by Associate or Guard)."],
+        ["2.2.1", "In whose presence should the incoming vehicle doors be opened to check visual damage (Step 7)?", ["In the presence of the driver", "Alone at night", "Only after putaway", "Customer representative"], 0, "Table 2.2.1 Step 7: Open the vehicle in the presence of the driver and check for visual damages."],
+        ["2.2.1", "Immediately after unloading in Step 9, where is the complete cargo kept?", ["Directly on top racks", "In the Staging Area (not inside the warehouse yet)", "On an outgoing truck", "At the security gate"], 1, "Table 2.2.1 Step 9: Unload the complete cargo in the Staging Area before moving inside."],
+        ["2.2.1", "What is a 'Blind Count' (Step 10)?", ["Counting boxes in the dark", "Counting unloaded cargo without tallying with documents first", "Skipping small boxes", "Copying numbers from the invoice"], 1, "Table 2.2.1 Step 10: Guard or Supervisor counts unloaded material blind without looking at documents first, then tallies in Step 11."],
+        ["2.2.1", "Which form does the supervisor fill after completion of unloading (Step 12)?", ["Goods Receipt Check List (GRCL)", "Bottle Seal Slip", "Gate Outward Register", "Safety Harness Log"], 0, "Table 2.2.1 Step 12: Inform supervisor on completion of unloading so he fills the Goods Receipt Check List (GRCL)."],
+        ["2.2.1", "In Step 19, when unloaded material needs to be placed on high racks, who mounts the pallet?", ["The truck driver", "The MHE operator", "The security guard", "The supplier"], 1, "Table 2.2.1 Step 19: Call the MHE operator and ask to mount the pallet at the designated rack location."],
+        ["2.2.1", "An associate should move unloaded cargo directly into racks before blind count and scanning are completed.", TF_OPTS, 1, "False — cargo stays in Staging Area for blind count, GRCL, quality inspection, and scanning first."],
+
+        // Topic 2.3.1 – Loading Process (8)
+        ["2.3.1", "Why is proper loading critical to warehouse operations?", ["It defines service level, prevents transit damage, and avoids excess or short dispatches", "It replaces inventory audits", "It eliminates PPE rules", "It generates a GRN"], 0, "Unit 2.3.1: Proper loading defines customer service level, avoids transit damage, and prevents excess or short dispatches."],
+        ["2.3.1", "What check is performed in the driver's presence in Step 5 before loading an outgoing vehicle?", ["Blind count", "Vehicle check list (checking if vehicle is fit to load)", "Pallet wrapping only", "GRCL"], 1, "Table 2.3.1 Step 5: Open the vehicle in presence of driver and run Vehicle check list to verify fitness to load."],
+        ["2.3.1", "Which register records the outbound vehicle details at the gate (Step 7)?", ["Gate Inward Register", "Gate Outward Register", "Purchase Order Register", "MSDS Register"], 1, "Table 2.3.1 Step 7: Make the entry of the outbound vehicle in the Gate Outward Register."],
+        ["2.3.1", "After loading is complete, what is done in Step 10 so cargo does not move during transit?", ["Scanning barcodes again", "Lashing and strapping of the cargo", "Opening the dock leveler", "Filing a GRN"], 1, "Table 2.3.1 Step 10: Complete lashing and strapping so cargo is secured enough not to move during transit."],
+        ["2.3.1", "Which transit documents are handed over to the driver in Step 12?", ["Only blank sheets", "Invoice, LR copy, GST documents, Gate Pass and Others", "Duty Chart and GRN", "Putaway List only"], 1, "Table 2.3.1 Step 12: Handover Invoice, LR copy, GST documents, Gate Pass and Others to the driver."],
+        ["2.3.1", "After Supervisor approval in Step 13, how is the closed vehicle gate secured?", ["Left unlocked for inspection", "Sealed with lock or Bottle seals", "Tied with cardboard", "Marked with chalk only"], 1, "Table 2.3.1 Step 13: Once Supervisor approves, close the gate and seal it with lock or Bottle seals."],
+        ["2.3.1", "During loading (Step 9), the Security Guard or Supervisor counts loaded material to tally with documents.", TF_OPTS, 0, "True — Table 2.3.1 Step 9."],
+        ["2.3.1", "What is the last step (Step 14) of the Loading Process?", ["Generate GRN", "Prepare the daily report of vehicles loaded during the day and submit to supervisor", "Blind count incoming boxes", "Check putaway rack 064-2-02"], 1, "Table 2.3.1 Step 14: Prepare daily report of vehicles loaded during the day and submit to supervisor."],
+
+        // Topic 2.4.1 – Exceptions Management (6)
+        ["2.4.1", "If a liquid or chemical leaks during unloading, what document must be referred to immediately?", ["Putaway List", "MSDS (Material Safety Data Sheet)", "Vehicle Check List", "Gate Outward Register"], 1, "Table 2.4.1: Confine leak, separate unit, refer MSDS immediately for chemicals, inform Warehouse Manager, and take all safety measures."],
+        ["2.4.1", "What should an associate do if an assigned Putaway location is already occupied?", ["Unload at any empty rack nearby", "Pause, hold unloading, inform Supervisor and wait for fresh instructions", "Leave cargo outside dock", "Throw away the old cargo"], 1, "Table 2.4.1: Never unload at any other location (it multiplies the error). Pause, hold unloading, and get fresh instructions."],
+        ["2.4.1", "If an associate drops material while unloading and it gets damaged, what must they do?", ["Hide it behind pallets", "Keep the unit separately, inform Supervisor immediately, and proceed with Insurance formalities if possible", "Load it into another vehicle", "Fix it with tape silently"], 1, "Table 2.4.1 Row 3: Keep unit separately, inform Supervisor immediately, and proceed with Insurance formalities if possible."],
+        ["2.4.1", "If a carton's barcode is mutilated and scanning is not possible at the scanning stage:", ["Guess the SKU code", "Inform Supervisor immediately, keep unit separately, and request originating location data for barcode reprint", "Send it back to staging without note", "Deliver it without scanning"], 1, "Table 2.4.1: Inform Supervisor immediately, request originating location for data to reprint barcodes, keep separately."],
+        ["2.4.1", "If the count of outbound material at staging does not tally with Invoice/Documents, the associate should:", ["Inform the supervisor and NOT load until rectified", "Load quickly and adjust later", "Leave one box behind silently", "Skip Gate Outward Register"], 0, "Table 2.4.1: Inform the supervisor and do not load until the discrepancy is rectified."],
+        ["2.4.1", "If an outgoing vehicle fails the Vehicle Check List at loading stage, who must be informed besides the supervisor?", ["The Transportation Supervisor (after refusing the vehicle for loading)", "Only the security guard", "The raw material vendor", "No one"], 0, "Table 2.4.1: Refuse unfit vehicle for loading and communicate to the supervisor and the Transportation Supervisor."]
       ];
 
       /* ================= ROUTING STATE ================= */
@@ -2290,7 +2344,96 @@
           renderExercises();
           topBar.querySelector("#m2ResetQuiz").onclick = renderExercises;
           container.append(exCard);
+
+          // Mixed 20-Question Chapter Test (matching Chapter 1 #ts)
+          const chTestWrap = H("div", "section-card sx");
+          chTestWrap.innerHTML =
+            '<span class="tag">Chapter Test – Mixed Questions</span>' +
+            '<h3 style="margin:8px 0 6px">Module 2 Chapter Test (20 Random Questions)</h3>' +
+            '<p style="margin:0 0 12px;color:var(--mut);font-size:14.5px">Test yourself across all 4 units (MHE &amp; PPE, Unloading, Loading, and Exceptions Management) with 20 randomly drawn questions.</p>' +
+            '<button type="button" class="go" id="startMod2ChTest" style="background:var(--or);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:700">Start a new 20-question test</button>' +
+            '<div id="mod2ChTestBox" style="margin-top:14px"></div>';
+          const testBox = chTestWrap.querySelector("#mod2ChTestBox");
+          chTestWrap.querySelector("#startMod2ChTest").onclick = () => {
+            const picked = [...M2_Q].sort(() => Math.random() - 0.5).slice(0, 20);
+            testBox.innerHTML = "";
+            testBox.append(buildInteractiveQuiz("Module 2 Mixed Chapter Test", "20 Questions", picked, "chtest"));
+          };
+          container.append(chTestWrap);
         }
+
+        // Topic-level Practice Questions (Topics 2.1.1 – 2.4.1, matching Chapter 1 per-unit practice)
+        const topicQuestions = M2_Q.filter((q) => q[0] === topic.id);
+        if (topicQuestions.length > 0) {
+          container.append(
+            buildInteractiveQuiz(
+              "Practice – Topic " + topic.number + " (" + topic.title + ")",
+              topicQuestions.length + " questions",
+              topicQuestions,
+              "tpq_" + topic.id.replace(/\./g, "_")
+            )
+          );
+        }
+      }
+
+      /* ================= REUSABLE INTERACTIVE QUIZ (MATCHES CHAPTER 1) ================= */
+      function buildInteractiveQuiz(heading, badgeText, qList, uidPrefix) {
+        const card = H("div", "section-card sx");
+        card.innerHTML =
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">' +
+          '  <h3 style="margin:0">' + heading + '</h3>' +
+          '  <span class="unit-badge">' + badgeText + '</span>' +
+          "</div>";
+
+        const body = H("div");
+        card.append(body);
+
+        function renderQ() {
+          let sc = 0;
+          let n = 0;
+          body.innerHTML = "";
+
+          const hd = H(
+            "div",
+            "quiz-top",
+            '<b>Score: <span class="q-sc">0 / 0</span> of ' + qList.length + '</b><button type="button" class="quiz-retry">↻ Reset Quiz</button>'
+          );
+          const scSpan = hd.querySelector(".q-sc");
+          hd.querySelector(".quiz-retry").onclick = renderQ;
+          body.append(hd);
+
+          qList.forEach((q, i) => {
+            const d = H("div", "q");
+            const rName = uidPrefix + "_" + i + "_" + Math.floor(Math.random() * 10000);
+            d.innerHTML =
+              "<b>" + (i + 1) + ". " + q[1] + "</b>" +
+              q[2].map((opt, j) => '<label><input type="radio" name="' + rName + '" value="' + j + '"><span>' + opt + "</span></label>").join("") +
+              '<button type="button" class="go">Submit</button><div class="fb"></div>';
+
+            const b = d.querySelector(".go");
+            const fb = d.querySelector(".fb");
+            b.onclick = () => {
+              const r = d.querySelector("input:checked");
+              if (!r) {
+                fb.className = "fb no";
+                fb.textContent = "Pick an option first.";
+                return;
+              }
+              const ok = Number(r.value) === q[3];
+              n++;
+              if (ok) sc++;
+              b.disabled = true;
+              d.querySelectorAll("input").forEach((x) => (x.disabled = true));
+              fb.className = "fb " + (ok ? "ok" : "no");
+              fb.textContent = (ok ? "✅ Correct. " : "❌ Not quite. Answer: " + q[2][q[3]] + ". ") + q[4];
+              scSpan.textContent = sc + " / " + n;
+            };
+            body.append(d);
+          });
+        }
+
+        renderQ();
+        return card;
       }
 
       /* ================= SEARCH FILTERING ================= */

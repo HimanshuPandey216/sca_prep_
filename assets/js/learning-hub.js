@@ -8,10 +8,11 @@
   const LIBRARY_BOOKS = [
     {
       id: "lsc-q3201",
-      title: "LSC Participant Handbook",
-      learningMaterial: "Supply Chain Associate",
+      title: "Supply Chain Associate",
+      handbookName: "LSC Participant Handbook",
+      learningMaterial: "Supply Chain Associate (Participant Handbook)",
       cover: "assets/images/lsc-participant-handbook-cover.jpg",
-      coverAlt: "LSC Participant Handbook cover — Logistics Skill Council Supply Chain Associate NSQF Level 3",
+      coverAlt: "Supply Chain Associate — LSC Participant Handbook cover (NSQF Level 3)",
       sector: "Logistics",
       subSector: "Supply Chain",
       occupation: "In-plant Logistics, Transport Management",
@@ -19,7 +20,7 @@
       version: "2.0",
       nsqfLevel: "3",
       storageKey: "lsc_sca_notes_v1",
-      totalTopics: 8,
+      totalTopics: 20,
       chapters: [
         {
           number: "Module 1 · Chapter 1",
@@ -36,12 +37,24 @@
           number: "Module 2 · Chapter 2",
           title: "2. Loading, Unloading and Receiving",
           description:
-            "Official LSC Participant Handbook (LSC/N3208) chapter covering MHE and PPE selection, 20-step unloading process, 14-step loading process, 13 operational exceptions, flashcards, and practice exercises.",
+            "Official LSC Participant Handbook (LSC/N3208) chapter covering MHE and PPE selection, 20-step unloading process, 14-step loading process, 13 operational exceptions, 14 flashcards, and 48 practice questions & exercises.",
           href: "Module_2_Loading_Unloading_and_Receiving.html",
           storageKey: "lsc_sca_mod2_v1",
           totalTopics: 6,
-          stats: ["4 Units", "5 Topics + Summary & Exercise", "Ref: LSC/N3208"],
+          stats: ["4 Units", "5 Topics + Summary", "14 Flashcards", "48 Practice Questions"],
           unitsSummary: "Unit 2.1 MHE & PPE · Unit 2.2 Unloading · Unit 2.3 Loading · Unit 2.4 Exceptions Management"
+        },
+        {
+          number: "Module 3 · Chapter 3",
+          title: "Handling Raw Material at In-Plant Warehouse",
+          description:
+            "Complete chapter notes covering Material Handling principles & MHE types, in-plant warehouse storage & damaged receipts, 9-step SOP sorting, inventory counting, and warehouse cleaning & pest control.",
+          href: "notes-module-3.html",
+          storageKey: "scl_student_notes_v1",
+          moduleSubKey: "mod3",
+          totalTopics: 6,
+          stats: ["5 Units (3.1–3.5)", "6 Study Sections", "SOP & MHE Visuals"],
+          unitsSummary: "Unit 3.1 MHE · Unit 3.2 In-Plant Warehouse · Unit 3.3 Sorting · Unit 3.4 Inventory · Unit 3.5 Maintenance"
         }
       ]
     }
@@ -73,13 +86,15 @@
       .replace(/"/g, "&quot;");
   }
 
-  function getStorageDoneCount(storageKey, maxTotal) {
+  function getStorageDoneCount(storageKey, maxTotal, moduleSubKey) {
     let completed = 0;
     try {
       const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.done && typeof parsed.done === "object") {
+        if (moduleSubKey && parsed && parsed.modules && Array.isArray(parsed.modules[moduleSubKey])) {
+          completed = parsed.modules[moduleSubKey].length;
+        } else if (parsed && parsed.done && typeof parsed.done === "object") {
           completed = Object.values(parsed.done).filter(Boolean).length;
         }
       }
@@ -92,7 +107,7 @@
   function getChapterProgress(ch, book) {
     const key = ch.storageKey || book.storageKey;
     const total = ch.totalTopics || book.totalTopics || 0;
-    const completed = getStorageDoneCount(key, total);
+    const completed = getStorageDoneCount(key, total, ch.moduleSubKey);
     const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
     return { completed: completed, total: total, percent: percent };
   }
@@ -135,7 +150,7 @@
       '    <div class="hub-info-col">' +
       '      <div class="hub-book-top">' +
       '        <div>' +
-      '          <span class="hub-kicker">Featured Handbook · ' + escapeHtml(book.learningMaterial) + "</span>" +
+      '          <span class="hub-kicker">' + escapeHtml(book.handbookName || "LSC Participant Handbook") + ' · ' + escapeHtml(book.referenceId) + "</span>" +
       '          <h3 class="hub-book-title">' + escapeHtml(book.title) + "</h3>" +
       "        </div>" +
       '        <button type="button" class="hub-open-btn" data-open-book="' + escapeHtml(book.id) + '">' +
@@ -161,7 +176,7 @@
       "        </div>" +
       '        <div class="hub-progress-track"><div class="hub-progress-fill" style="width:' + progress.percent + '%"></div></div>' +
       "      </div>" +
-      '      <div class="hub-click-hint">Click to open this handbook and view chapters &rarr;</div>' +
+      '      <div class="hub-click-hint">Click to open this Supply Chain Associate book and view Module 1, Module 2, Module 3 &amp; chapters &rarr;</div>' +
       "    </div>" +
       "  </div>" +
       "</article>"
@@ -227,10 +242,19 @@
       "      </div>" +
       '      <div class="hub-info-col">' +
       '        <div>' +
-      '          <span class="hub-kicker">' + escapeHtml(book.sector) + " · " + escapeHtml(book.subSector) + "</span>" +
+      '          <span class="hub-kicker">' + escapeHtml(book.handbookName || "LSC Participant Handbook") + " · " + escapeHtml(book.sector) + " · " + escapeHtml(book.subSector) + "</span>" +
       '          <h3 class="hub-book-title">' + escapeHtml(book.title) + "</h3>" +
-      '          <p class="hub-interior-sub">Learning Material: <strong>' + escapeHtml(book.learningMaterial) + "</strong> · Occupation: " + escapeHtml(book.occupation) + "</p>" +
+      '          <p class="hub-interior-sub">Subject &amp; Qualification Details — Complete chapter modules organized in sequential order</p>' +
       "        </div>" +
+      '        <dl class="hub-meta-grid">' +
+      '          <div class="hub-meta-cell"><dt>Sector</dt><dd>' + escapeHtml(book.sector) + "</dd></div>" +
+      '          <div class="hub-meta-cell"><dt>Sub-Sector</dt><dd>' + escapeHtml(book.subSector) + "</dd></div>" +
+      '          <div class="hub-meta-cell"><dt>Occupation</dt><dd>' + escapeHtml(book.occupation) + "</dd></div>" +
+      '          <div class="hub-meta-cell"><dt>Reference ID</dt><dd>' + escapeHtml(book.referenceId) + "</dd></div>" +
+      '          <div class="hub-meta-cell"><dt>Version</dt><dd>' + escapeHtml(book.version) + "</dd></div>" +
+      '          <div class="hub-meta-cell"><dt>NSQF Level</dt><dd>Level ' + escapeHtml(book.nsqfLevel) + "</dd></div>" +
+      '          <div class="hub-meta-cell hub-meta-wide"><dt>Subject / Book Scope</dt><dd>' + escapeHtml(book.learningMaterial) + " · Modules 1, 2 &amp; 3 (+ Electives &amp; Modules 10–13 in Student Notes)</dd></div>" +
+      "        </dl>" +
       '        <div class="hub-progress-box">' +
       '          <div class="hub-progress-row">' +
       '            <span>Book Progress: <strong>' + progress.completed + " of " + progress.total + " topics completed</strong></span>" +
@@ -297,13 +321,18 @@
     const query = (hubSearchInput ? hubSearchInput.value : "").trim().toLowerCase();
     const filtered = LIBRARY_BOOKS.filter(function (book) {
       if (!query) return true;
+      const chapterHay = (book.chapters || [])
+        .map(function (c) { return [c.number, c.title, c.unitsSummary].join(" "); })
+        .join(" ");
       const hay = [
         book.title,
+        book.handbookName,
         book.learningMaterial,
         book.sector,
         book.subSector,
         book.occupation,
-        book.referenceId
+        book.referenceId,
+        chapterHay
       ]
         .join(" ")
         .toLowerCase();
