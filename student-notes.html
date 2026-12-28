@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Notes Hub — Structured interactive chapter notes for Module 3, Module 10, Module 11, Module 12, and Module 13 in Supply Chain Associate training.">
+  <title>Student Notes | SupplyChain Learn</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/student-notes.css">
+</head>
+<body>
+  <a class="skip-link" href="#snChaptersGrid">Skip to Student Notes Chapters</a>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="SupplyChain Learn Home">
+        <img class="brand-logo" src="assets/images/logo.svg" alt="SupplyChain Learn Logo" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">SupplyChain Learn</span>
+          <span class="brand-tag">Your Complete Supply Chain Study Hub</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="index.html#materials">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span>Back to Dashboard</span>
+        </a>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg id="themeIconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sn-main">
+    <!-- ================= HERO ================= -->
+    <section class="sn-hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap sn-hero-inner">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Digital Study Book · 5 Core SCA Chapters (Ascending Order)
+        </span>
+        <h1>Student <span class="accent">Notes</span></h1>
+        <p class="sn-hero-sub">
+          Complete chapter-wise Supply Chain Associate study notes organized strictly in ascending module order (Modules 3, 10, 11, 12, and 13). Each chapter features visual workflow diagrams, practical warehouse and factory examples, highlighted definitions, tables, key takeaways, and quick revision summaries.
+        </p>
+
+        <div class="sn-hero-stats">
+          <div class="sn-stat">
+            <div class="sn-stat-val">5 Modules</div>
+            <div class="sn-stat-lbl">Order: 3 → 10 → 11 → 12 → 13</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">18 Units</div>
+            <div class="sn-stat-lbl">Structured Topic-Wise Notes</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">Visual Flows</div>
+            <div class="sn-stat-lbl">SVG Diagrams, Tables &amp; Examples</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">23 Sections</div>
+            <div class="sn-stat-lbl">Tracked Study Progress</div>
+          </div>
+        </div>
+
+        <div class="sn-progress-panel">
+          <div class="sn-progress-row">
+            <span id="snHubProgressText">0 of 23 total study sections completed</span>
+            <span id="snHubProgressPct">0%</span>
+          </div>
+          <div class="sn-progress-track" aria-hidden="true">
+            <div class="sn-progress-fill" id="snHubProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER TILES IN ASCENDING ORDER ================= -->
+    <section class="sn-hub-section">
+      <div class="wrap">
+        <div class="sn-hub-toolbar">
+          <div class="search-input-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="snHubSearch"
+              placeholder="Search modules by number, topic, or keyword (e.g., MHE, Automotive, ESD, Pharma, ABC, Forecasting)..."
+              aria-label="Filter student notes modules"
+            >
+            <button type="button" class="clear-btn" id="snHubClearBtn" aria-label="Clear module filter">Clear</button>
+          </div>
+          <span class="sn-order-pill" id="snHubMatchCount">Showing 5 of 5 modules (Order: 3, 10, 11, 12, 13)</span>
+        </div>
+
+        <div class="sn-chapters-grid" id="snChaptersGrid">
+          <!-- CHAPTER 1 IN LIST: MODULE 3 -->
+          <a
+            href="notes-module-3.html"
+            class="sn-chapter-tile sn-reveal"
+            data-mod="3"
+            data-mod-key="mod3"
+            data-search="module 3 handling raw material in-plant warehouse mhe sorting segregation inventory counting cleaning pest control fifo fefo wms"
+          >
+            <div class="sn-tile-banner">
+              <div class="sn-tile-banner-top">
+                <span class="sn-mod-badge">Module 3</span>
+                <span class="sn-seq-pill">Units 3.1 – 3.5</span>
+              </div>
+              <div class="sn-tile-art" aria-hidden="true">
+                <svg viewBox="0 0 280 110" fill="none">
+                  <!-- Racks -->
+                  <rect x="18" y="18" width="64" height="74" rx="6" fill="#0b1f3a" stroke="#7dd3fc" stroke-width="1.5"/>
+                  <line x1="18" y1="42" x2="82" y2="42" stroke="#7dd3fc" stroke-width="1.4"/>
+                  <line x1="18" y1="68" x2="82" y2="68" stroke="#7dd3fc" stroke-width="1.4"/>
+                  <rect x="26" y="24" width="20" height="14" rx="2" fill="#14b8a6"/>
+                  <rect x="52" y="24" width="22" height="14" rx="2" fill="#38bdf8"/>
+                  <rect x="26" y="48" width="24" height="16" rx="2" fill="#f59e0b"/>
+                  <rect x="54" y="48" width="20" height="16" rx="2" fill="#14b8a6"/>
+                  <!-- Animated flow arrow -->
+                  <path d="M92 55 H132" stroke="#5eead4" stroke-width="2.4" class="sn-flow-line"/>
+                  <path d="M126 49 L134 55 L126 61" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Forklift & Pallet -->
+                  <rect x="142" y="64" width="54" height="24" rx="5" fill="#0f766e" stroke="#5eead4" stroke-width="1.4"/>
+                  <path d="M196 34 V86 M196 78 H228" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="204" y="54" width="22" height="20" rx="3" fill="#38bdf8" stroke="#e2f1ff" stroke-width="1.2"/>
+                  <circle cx="154" cy="90" r="6" fill="#0b1f3a" stroke="#e2f1ff" stroke-width="2"/>
+                  <circle cx="186" cy="90" r="6" fill="#0b1f3a" stroke="#e2f1ff" stroke-width="2"/>
+                  <!-- Thermometer / Cold & Ambient badge -->
+                  <rect x="234" y="20" width="32" height="68" rx="8" fill="#0b1f3a" stroke="#5eead4" stroke-width="1.4"/>
+                  <circle cx="250" cy="40" r="7" fill="#38bdf8"/>
+                  <text x="250" y="66" text-anchor="middle" fill="#5eead4" font-size="8.5" font-weight="800" font-family="sans-serif">SOP</text>
+                  <text x="250" y="78" text-anchor="middle" fill="#e2f1ff" font-size="7.5" font-weight="700" font-family="sans-serif">9-STEP</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="sn-tile-body">
+              <h2 class="sn-tile-title">Module 3 – Handling Raw Material at In-Plant Warehouse</h2>
+              <p class="sn-tile-desc">
+                Learn how raw materials are received, verified, sorted as per SOP, transported with MHE, stored in cold or ambient sub-stores, counted during inventory audits, and protected through warehouse cleaning and pest control.
+              </p>
+              <div class="sn-tile-tags">
+                <span class="sn-tile-tag">10 MHE Principles</span>
+                <span class="sn-tile-tag">In-Plant Storage</span>
+                <span class="sn-tile-tag">9-Step Sorting</span>
+                <span class="sn-tile-tag">Cleaning &amp; Pest Control</span>
+              </div>
+              <div class="sn-tile-progress">
+                <div class="sn-tile-progress-top">
+                  <span class="sn-tile-progress-label">Ready to study</span>
+                  <span class="sn-tile-progress-pct">0%</span>
+                </div>
+                <div class="sn-tile-bar"><div class="sn-tile-bar-fill"></div></div>
+              </div>
+              <span class="sn-tile-cta">
+                <span>Open Module 3 Notes</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- CHAPTER 2 IN LIST: MODULE 10 -->
+          <a
+            href="notes-module-10.html"
+            class="sn-chapter-tile sn-reveal"
+            data-mod="10"
+            data-mod-key="mod10"
+            data-search="module 10 automotive component handling powertrain chassis engine transmission brakes sequencing sop jit cycle counting safety stock vmi discrepancy escalation"
+          >
+            <div class="sn-tile-banner">
+              <div class="sn-tile-banner-top">
+                <span class="sn-mod-badge">Module 10</span>
+                <span class="sn-seq-pill">Units 10.1 – 10.4</span>
+              </div>
+              <div class="sn-tile-art" aria-hidden="true">
+                <svg viewBox="0 0 280 110" fill="none">
+                  <!-- Car chassis silhouette -->
+                  <path d="M26 70 L42 46 H104 L126 60 H156 C164 60 168 65 168 72 V78 H22 V70 Z" fill="#0b1f3a" stroke="#7dd3fc" stroke-width="1.8"/>
+                  <circle cx="52" cy="80" r="11" fill="#0f172a" stroke="#5eead4" stroke-width="2.4"/>
+                  <circle cx="52" cy="80" r="4" fill="#38bdf8"/>
+                  <circle cx="136" cy="80" r="11" fill="#0f172a" stroke="#5eead4" stroke-width="2.4"/>
+                  <circle cx="136" cy="80" r="4" fill="#38bdf8"/>
+                  <!-- Gear & sequence flow -->
+                  <circle cx="212" cy="40" r="16" fill="#0b1f3a" stroke="#fbbf24" stroke-width="2"/>
+                  <circle cx="212" cy="40" r="6" fill="#fbbf24"/>
+                  <rect x="182" y="68" width="80" height="24" rx="6" fill="#0b1f3a" stroke="#5eead4" stroke-width="1.4"/>
+                  <text x="222" y="84" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="800" font-family="sans-serif">1 → 2 → 3 SEQ</text>
+                  <path d="M168 42 H190" stroke="#5eead4" stroke-width="2.2" class="sn-flow-line"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="sn-tile-body">
+              <h2 class="sn-tile-title">Module 10 – Automotive Component Handling</h2>
+              <p class="sn-tile-desc">
+                Explore vehicle systems and assemblies, the 6-step component handling workflow, assembly-line sequencing as per SOP, JIT and cycle-counting inventory verification, and the 8-step deviation reporting &amp; escalation process.
+              </p>
+              <div class="sn-tile-tags">
+                <span class="sn-tile-tag">Vehicle Assemblies</span>
+                <span class="sn-tile-tag">7-Step Sequencing</span>
+                <span class="sn-tile-tag">JIT &amp; VMI</span>
+                <span class="sn-tile-tag">8-Step Escalation</span>
+              </div>
+              <div class="sn-tile-progress">
+                <div class="sn-tile-progress-top">
+                  <span class="sn-tile-progress-label">Ready to study</span>
+                  <span class="sn-tile-progress-pct">0%</span>
+                </div>
+                <div class="sn-tile-bar"><div class="sn-tile-bar-fill"></div></div>
+              </div>
+              <span class="sn-tile-cta">
+                <span>Open Module 10 Notes</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- CHAPTER 3 IN LIST: MODULE 11 -->
+          <a
+            href="notes-module-11.html"
+            class="sn-chapter-tile sn-reveal"
+            data-mod="11"
+            data-mod-key="mod11"
+            data-search="module 11 electronics component handling resistor capacitor ic pcb smt esd electrostatic discharge segregation line feeding agv temperature humidity"
+          >
+            <div class="sn-tile-banner">
+              <div class="sn-tile-banner-top">
+                <span class="sn-mod-badge">Module 11</span>
+                <span class="sn-seq-pill">Units 11.1 – 11.3</span>
+              </div>
+              <div class="sn-tile-art" aria-hidden="true">
+                <svg viewBox="0 0 280 110" fill="none">
+                  <!-- PCB board -->
+                  <rect x="20" y="18" width="128" height="74" rx="10" fill="#0b1f3a" stroke="#5eead4" stroke-width="1.6"/>
+                  <!-- IC chip -->
+                  <rect x="54" y="34" width="44" height="36" rx="4" fill="#0f766e" stroke="#7dd3fc" stroke-width="1.5"/>
+                  <text x="76" y="55" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="sans-serif">IC</text>
+                  <line x1="42" y1="42" x2="54" y2="42" stroke="#fbbf24" stroke-width="2"/>
+                  <line x1="42" y1="52" x2="54" y2="52" stroke="#fbbf24" stroke-width="2"/>
+                  <line x1="42" y1="62" x2="54" y2="62" stroke="#fbbf24" stroke-width="2"/>
+                  <line x1="98" y1="42" x2="110" y2="42" stroke="#fbbf24" stroke-width="2"/>
+                  <line x1="98" y1="52" x2="110" y2="52" stroke="#fbbf24" stroke-width="2"/>
+                  <line x1="98" y1="62" x2="110" y2="62" stroke="#fbbf24" stroke-width="2"/>
+                  <!-- Circuit trace -->
+                  <path d="M110 52 H134 V76" stroke="#38bdf8" stroke-width="2" class="sn-flow-line"/>
+                  <!-- Temp & ESD card -->
+                  <rect x="164" y="20" width="96" height="70" rx="10" fill="#0b1f3a" stroke="#7dd3fc" stroke-width="1.5"/>
+                  <text x="212" y="42" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="800" font-family="sans-serif">20–25 °C</text>
+                  <text x="212" y="58" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="700" font-family="sans-serif">40–60% RH</text>
+                  <rect x="180" y="67" width="64" height="14" rx="4" fill="#f59e0b"/>
+                  <text x="212" y="77" text-anchor="middle" fill="#0b1f3a" font-size="8" font-weight="800" font-family="sans-serif">ESD SAFE</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="sn-tile-body">
+              <h2 class="sn-tile-title">Module 11 – Electronics Component Handling</h2>
+              <p class="sn-tile-desc">
+                Master passive and active electronic components, ESD protection and controlled storage (20–25 °C, 40–60% RH), the 7-step I→C→L→P→S→H→D segregation process, and JIT line feeding operations plus handbook exercises.
+              </p>
+              <div class="sn-tile-tags">
+                <span class="sn-tile-tag">ESD Protection</span>
+                <span class="sn-tile-tag">7-Step Segregation</span>
+                <span class="sn-tile-tag">SMT Line Feeding</span>
+                <span class="sn-tile-tag">Handbook Answers</span>
+              </div>
+              <div class="sn-tile-progress">
+                <div class="sn-tile-progress-top">
+                  <span class="sn-tile-progress-label">Ready to study</span>
+                  <span class="sn-tile-progress-pct">0%</span>
+                </div>
+                <div class="sn-tile-bar"><div class="sn-tile-bar-fill"></div></div>
+              </div>
+              <span class="sn-tile-cta">
+                <span>Open Module 11 Notes</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- CHAPTER 4 IN LIST: MODULE 12 -->
+          <a
+            href="notes-module-12.html"
+            class="sn-chapter-tile sn-reveal"
+            data-mod="12"
+            data-mod-key="mod12"
+            data-search="module 12 sca pharmaceutical manufacturing tablet dedusting mis report quality inspection management qms validation raw material storage rejection handling status label quarantine labelling kpis"
+          >
+            <div class="sn-tile-banner">
+              <div class="sn-tile-banner-top">
+                <span class="sn-mod-badge">Module 12 · Word + PPT</span>
+                <span class="sn-seq-pill">12.1 – 12.4</span>
+              </div>
+              <div class="sn-tile-art" aria-hidden="true">
+                <svg viewBox="0 0 280 110" fill="none">
+                  <!-- Deduster / Tablet press -->
+                  <rect x="18" y="20" width="94" height="70" rx="10" fill="#0b1f3a" stroke="#7dd3fc" stroke-width="1.5"/>
+                  <ellipse cx="46" cy="44" rx="12" ry="7" fill="#e2f1ff"/>
+                  <ellipse cx="78" cy="56" rx="12" ry="7" fill="#5eead4"/>
+                  <text x="65" y="79" text-anchor="middle" fill="#bae6fd" font-size="8.5" font-weight="800" font-family="sans-serif">DEDUSTER + QC</text>
+                  <!-- Flow -->
+                  <path d="M116 55 H140" stroke="#5eead4" stroke-width="2.2" class="sn-flow-line"/>
+                  <!-- 4 Pharma Status Tags -->
+                  <rect x="146" y="18" width="116" height="74" rx="10" fill="#0b1f3a" stroke="#5eead4" stroke-width="1.4"/>
+                  <rect x="155" y="27" width="46" height="22" rx="5" fill="#ffffff"/>
+                  <text x="178" y="41" text-anchor="middle" fill="#0f172a" font-size="7" font-weight="800" font-family="sans-serif">QUARANTINE</text>
+                  <rect x="207" y="27" width="46" height="22" rx="5" fill="#16a34a"/>
+                  <text x="230" y="41" text-anchor="middle" fill="#ffffff" font-size="7" font-weight="800" font-family="sans-serif">APPROVED</text>
+                  <rect x="155" y="57" width="46" height="22" rx="5" fill="#eab308"/>
+                  <text x="178" y="71" text-anchor="middle" fill="#0f172a" font-size="7" font-weight="800" font-family="sans-serif">RETEST</text>
+                  <rect x="207" y="57" width="46" height="22" rx="5" fill="#dc2626"/>
+                  <text x="230" y="71" text-anchor="middle" fill="#ffffff" font-size="7" font-weight="800" font-family="sans-serif">REJECTED</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="sn-tile-body">
+              <h2 class="sn-tile-title">Module 12 – SCA (Pharmaceutical Manufacturing &amp; Warehouse Operations)</h2>
+              <p class="sn-tile-desc">
+                Combined study notes from both Word &amp; PPT covering tablet dedusting and MIS reports, quality inspection &amp; QMS pillars, process validation, raw material storage &amp; rejection handling, status labels, warehouse analyst KPIs, and pharmaceutical labelling best practices.
+              </p>
+              <div class="sn-tile-tags">
+                <span class="sn-tile-tag">Dedusting &amp; MIS</span>
+                <span class="sn-tile-tag">QMS &amp; Validation</span>
+                <span class="sn-tile-tag">Quarantine &amp; Rejection</span>
+                <span class="sn-tile-tag">Labelling KPIs</span>
+              </div>
+              <div class="sn-tile-progress">
+                <div class="sn-tile-progress-top">
+                  <span class="sn-tile-progress-label">Ready to study</span>
+                  <span class="sn-tile-progress-pct">0%</span>
+                </div>
+                <div class="sn-tile-bar"><div class="sn-tile-bar-fill"></div></div>
+              </div>
+              <span class="sn-tile-cta">
+                <span>Open Module 12 Notes</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- CHAPTER 5 IN LIST: MODULE 13 -->
+          <a
+            href="notes-module-13.html"
+            class="sn-chapter-tile sn-reveal"
+            data-mod="13"
+            data-mod-key="mod13"
+            data-search="module 13 basic inventory analysis forecasting mis report cogs gross profit abc ved fsn analysis worked example delphi time series exponential smoothing ets"
+          >
+            <div class="sn-tile-banner">
+              <div class="sn-tile-banner-top">
+                <span class="sn-mod-badge">Module 13</span>
+                <span class="sn-seq-pill">Units 13.1 – 13.2</span>
+              </div>
+              <div class="sn-tile-art" aria-hidden="true">
+                <svg viewBox="0 0 280 110" fill="none">
+                  <!-- ABC Bar Chart -->
+                  <rect x="20" y="18" width="114" height="74" rx="10" fill="#0b1f3a" stroke="#5eead4" stroke-width="1.5"/>
+                  <rect x="34" y="30" width="22" height="46" rx="4" fill="#14b8a6"/>
+                  <rect x="64" y="48" width="22" height="28" rx="4" fill="#38bdf8"/>
+                  <rect x="94" y="60" width="22" height="16" rx="4" fill="#fbbf24"/>
+                  <text x="45" y="86" text-anchor="middle" fill="#e2f1ff" font-size="8" font-weight="800" font-family="sans-serif">A</text>
+                  <text x="75" y="86" text-anchor="middle" fill="#e2f1ff" font-size="8" font-weight="800" font-family="sans-serif">B</text>
+                  <text x="105" y="86" text-anchor="middle" fill="#e2f1ff" font-size="8" font-weight="800" font-family="sans-serif">C</text>
+                  <!-- Trend forecasting line -->
+                  <rect x="148" y="18" width="112" height="74" rx="10" fill="#0b1f3a" stroke="#7dd3fc" stroke-width="1.5"/>
+                  <path d="M162 72 L184 58 L206 63 L228 40 L248 28" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <circle cx="184" cy="58" r="3.5" fill="#fbbf24"/>
+                  <circle cx="228" cy="40" r="3.5" fill="#fbbf24"/>
+                  <text x="204" y="84" text-anchor="middle" fill="#bae6fd" font-size="8" font-weight="700" font-family="sans-serif">VED · FSN · ETS</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="sn-tile-body">
+              <h2 class="sn-tile-title">Module 13 – Basic Inventory Analysis and Forecasting (3+)</h2>
+              <p class="sn-tile-desc">
+                Learn MIS reporting steps, inventory accounting entries, COGS &amp; gross profit formulas, physical inventory controls, ABC, VED and FSN classification with worked 10-SKU calculations, and Delphi, Time-Series and Exponential Smoothing (ETS) forecasting.
+              </p>
+              <div class="sn-tile-tags">
+                <span class="sn-tile-tag">MIS &amp; COGS Accounting</span>
+                <span class="sn-tile-tag">ABC / VED / FSN</span>
+                <span class="sn-tile-tag">10-SKU Worked Table</span>
+                <span class="sn-tile-tag">Delphi &amp; ETS</span>
+              </div>
+              <div class="sn-tile-progress">
+                <div class="sn-tile-progress-top">
+                  <span class="sn-tile-progress-label">Ready to study</span>
+                  <span class="sn-tile-progress-pct">0%</span>
+                </div>
+                <div class="sn-tile-bar"><div class="sn-tile-bar-fill"></div></div>
+              </div>
+              <span class="sn-tile-cta">
+                <span>Open Module 13 Notes</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="sn-empty-hub" id="snEmptyHub" role="status" aria-live="polite">
+          <h3>No matching chapter modules found</h3>
+          <p>Try searching for <strong>Module 3</strong>, <strong>Automotive</strong>, <strong>Electronics</strong>, <strong>Dedusting</strong>, or <strong>Forecasting</strong>.</p>
+          <button type="button" class="btn btn-primary" id="snHubResetBtn" style="margin-top:12px;">Show All 5 Chapters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">SupplyChain Learn</div>
+        <div class="footer-tag">Your Complete Supply Chain Study Hub · Student Notes</div>
+      </div>
+      <div class="footer-quote">"Learn the concepts. Understand the processes. Explore the industry."</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#materials">Study Materials</a>
+        <a href="notes-module-3.html">Module 3</a>
+        <a href="notes-module-13.html">Module 13</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/student-notes.js"></script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Module 13: Basic Inventory Analysis and Forecasting (3+) — Complete Supply Chain Associate Student Notes covering MIS Reports, COGS Accounting, Physical Inventory, ABC/VED/FSN Analysis, Worked 10-SKU Calculations, Delphi, Time Series, and Exponential Smoothing.">
+  <title>Module 13 – Basic Inventory Analysis and Forecasting (3+) | Student Notes</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/student-notes.css">
+</head>
+<body data-module-key="mod13">
+  <a class="skip-link" href="#mainNotes">Skip to Module 13 Notes</a>
+
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="SupplyChain Learn Home">
+        <img class="brand-logo" src="assets/images/logo.svg" alt="SupplyChain Learn Logo" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">SupplyChain Learn</span>
+          <span class="brand-tag">Student Notes · Module 13</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="student-notes.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span>Back to Student Notes</span>
+        </a>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg id="themeIconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sn-main" id="mainNotes">
+    <section class="sn-hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap sn-hero-inner">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Student Notes · Chapter 5 of 5 (Ascending Order) · Module 13
+        </span>
+        <h1>Module 13: <span class="accent">Basic Inventory Analysis and Forecasting (3+)</span></h1>
+        <p class="sn-hero-sub">
+          Master MIS report preparation, inventory accounting entries (purchases, sales, COGS, and adjustments), physical inventory rules, ABC, VED, and FSN stock classification with worked SKU examples, and Delphi, Time-Series, and Exponential Smoothing (ETS) demand forecasting.
+        </p>
+
+        <div class="sn-hero-stats">
+          <div class="sn-stat">
+            <div class="sn-stat-val">2 Units</div>
+            <div class="sn-stat-lbl">Units 13.1 &amp; 13.2</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">ABC · VED · FSN</div>
+            <div class="sn-stat-lbl">3 Inventory Classification Models</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">6 Formulas</div>
+            <div class="sn-stat-lbl">COGS, Profit, ABC &amp; FSN Math</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">3 Methods</div>
+            <div class="sn-stat-lbl">Delphi · Time Series · ETS</div>
+          </div>
+        </div>
+
+        <div class="sn-progress-panel">
+          <div class="sn-progress-row">
+            <span id="snChapterProgressText">0 of 3 sections completed</span>
+            <span id="snChapterProgressPct">0%</span>
+          </div>
+          <div class="sn-progress-track" aria-hidden="true">
+            <div class="sn-progress-fill" id="snChapterProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sn-workspace">
+      <div class="wrap">
+        <div class="sn-controls-card">
+          <div class="search-input-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="snTopicSearch" placeholder="Filter Module 13 topics (e.g., MIS, COGS, ABC, VED, FSN, Delphi, ETS)..." aria-label="Search Module 13 topics">
+            <button type="button" class="clear-btn" id="snTopicClearBtn">Clear</button>
+          </div>
+          <div class="sn-controls-actions">
+            <span class="sn-filter-count" id="snTopicMatchCount">Showing 4 of 4 sections</span>
+          </div>
+        </div>
+
+        <div class="sn-layout">
+          <aside class="sn-sidebar" aria-label="Module 13 Table of Contents">
+            <div class="sn-sidebar-title">
+              <span>Table of Contents</span>
+              <span>Mod 13</span>
+            </div>
+            <ul class="sn-toc-list">
+              <li><a class="sn-toc-link" href="#mod13-intro"><span class="sn-toc-num">0</span><span>Chapter Introduction</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-13-1"><span class="sn-toc-num">13.1</span><span>MIS Report &amp; Recording Inventory</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-13-2"><span class="sn-toc-num">13.2</span><span>ABC, VED, FSN &amp; Forecasting</span></a></li>
+              <li><a class="sn-toc-link" href="#mod13-summary"><span class="sn-toc-num">★</span><span>Formulas, Facts &amp; Key Terms</span></a></li>
+            </ul>
+
+            <div class="sn-sidebar-nav-card">
+              <div class="sn-sidebar-title" style="margin-bottom:4px;">Chapters (Ascending)</div>
+              <a class="sn-mini-link" href="notes-module-3.html"><span>Module 3 – Raw Material</span><span>1/5</span></a>
+              <a class="sn-mini-link" href="notes-module-10.html"><span>Module 10 – Automotive</span><span>2/5</span></a>
+              <a class="sn-mini-link" href="notes-module-11.html"><span>Module 11 – Electronics</span><span>3/5</span></a>
+              <a class="sn-mini-link" href="notes-module-12.html"><span>Module 12 – SCA</span><span>4/5</span></a>
+              <a class="sn-mini-link is-current" href="notes-module-13.html"><span>Module 13 – Inventory</span><span>5/5</span></a>
+            </div>
+          </aside>
+
+          <div class="sn-content-col">
+            <!-- INTRO -->
+            <article class="sn-card sn-reveal" id="mod13-intro">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Chapter Introduction · Module at a Glance</span>
+                  <h2>Overview &amp; Learning Objectives</h2>
+                </div>
+              </div>
+              <p>
+                Inventory decisions determine profitability, cash flow, and customer availability. Module 13 turns raw warehouse counts and financial entries into clear management intelligence — teaching you how to compile MIS reports, record purchases/sales/COGS accurately, prioritise SKUs using ABC, VED, and FSN models, and project future demand using proven qualitative and quantitative forecasting methods.
+              </p>
+
+              <h3>By the End of This Module You Should Be Able To:</h3>
+              <div class="sn-obj-grid">
+                <div class="sn-obj-item"><span class="sn-obj-dot">1</span><span>Prepare an MIS report and record inventory details accurately.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">2</span><span>Explain the steps of inventory analysis and the ABC, VED and FSN methods.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">3</span><span>Describe inventory forecasting and the main methods: Delphi, time series and exponential smoothing.</span></div>
+              </div>
+
+              <h3>Module Structure at a Glance</h3>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Unit</th><th>What It Covers</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>13.1 Preparing MIS Report and Recording Inventory Details</strong></td><td>MIS reports; recording purchases, sales and cost of goods sold; physical inventory; correcting inventory errors</td></tr>
+                    <tr><td><strong>13.2 ABC, VED and FSN Analysis</strong></td><td>ABC, VED and FSN analysis; inventory forecasting and its methods</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- UNIT 13.1 -->
+            <article class="sn-card sn-reveal" id="unit-13-1">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 13.1</span>
+                  <h2>Preparing MIS Report and Recording Inventory Details</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u13_1">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>13.1.1 Preparing an MIS Report</h3>
+              <div class="sn-def-card" style="margin-bottom:14px;">
+                <div class="sn-def-term">Management Information System (MIS) Report</div>
+                <p class="sn-def-text">Turns raw business data into information managers use to make decisions. Prepared manually (often via Microsoft Excel) or with MIS software — requiring complete, accurate raw data and skilled reporting staff.</p>
+              </div>
+
+              <h4>Seven Steps to Prepare an MIS Report</h4>
+              <ol>
+                <li>Gather raw data from the various departments.</li>
+                <li>Decide the structure of the report.</li>
+                <li>Decide the headings of the rows and columns.</li>
+                <li>Segregate and sort the data under those headings.</li>
+                <li>Filter out data that is not relevant to the report or the decision.</li>
+                <li>Build a dashboard template using Excel formulas and pivot tables.</li>
+                <li>Extract the final results using Excel selection tools.</li>
+              </ol>
+
+              <h4>Why MIS Reports Are Important</h4>
+              <ul>
+                <li>Businesses need performance data often, not just at year-end (e.g., investor expansion decisions).</li>
+                <li>Management can take daily, weekly, monthly or annual reports to track and predict performance.</li>
+                <li>An organised MIS removes inaccuracy, duplication and redundancy of data.</li>
+              </ul>
+
+              <h4>Seven Benefits of MIS Reports</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Benefit</th><th>Key Idea</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Data management</strong></td><td>Organised data is easy to retrieve on time; a uniform data-entry method helps enforce quality benchmarks</td></tr>
+                    <tr><td><strong>Visual representation</strong></td><td>Information shown as graphs, bars, pivot tables and pie charts is easier to analyse</td></tr>
+                    <tr><td><strong>Comparative analysis</strong></td><td>Historical data (revenue, profit, productivity, investment, expenditure) shows strengths and weaknesses over the years</td></tr>
+                    <tr><td><strong>Trend analysis</strong></td><td>Positive and negative trends in sales, production, customer service, finance and HR become visible</td></tr>
+                    <tr><td><strong>Information sharing</strong></td><td>The same data can be customised for different levels (e.g., monthly sales for a sales manager vs. revenue projections for head of finance)</td></tr>
+                    <tr><td><strong>Long-term planning</strong></td><td>Past, present and speculative reports are combined to build long-term strategy</td></tr>
+                    <tr><td><strong>Identifying problems</strong></td><td>Report templates help executives spot problem areas in each department</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>Five Common Types of MIS Reports</h4>
+              <ul>
+                <li><strong>Summary reports:</strong> Overview of aggregate data (sales figures, receivables, payables, CTC).</li>
+                <li><strong>Budgets:</strong> For the whole organisation and each department (cash flow, HR, CSR, marketing, sales).</li>
+                <li><strong>Cash flow statements:</strong> Daily, weekly and monthly tracking of cash transactions and balances by accounts.</li>
+                <li><strong>Inventory reports:</strong> Track stock so the supply chain is not disrupted; support purchasing, sales, pricing and inventory-planning decisions.</li>
+                <li><strong>Predictive data:</strong> Built on past data and trends to estimate demand, inventory requirements and other key factors.</li>
+              </ul>
+              <p><em>Other useful reports:</em> performance review, exception, ad-hoc, variance analysis, revenue, cost control, cost of goods, fund flow, on-demand, orders-in-hand, financial, production, budgeted vs. actual profit, machine utilisation, ideal timelines, and abnormal losses reports.</p>
+
+              <h3>13.1.2 Recording Inventory Details</h3>
+              <p><strong>Inventory</strong> is any tangible asset, product or other item kept for resale and sold later, recorded by departments that sell goods and receive payment (internal or external).</p>
+
+              <h4>Setting Up the Records (4 Essentials)</h4>
+              <ul>
+                <li><strong>Sales operating account:</strong> Tracks inventory sales to customers, reconciles inventory value after a physical count, and tracks extra costs of selling and managing stock.</li>
+                <li><strong>Inventory object code (asset):</strong> Used after a physical inventory to record/reconcile inventory value and move COGS to the operating account.</li>
+                <li><strong>Inventory tracking system:</strong> Tracks purchases (inventory object code) and sales (sales object code in operating account), moving sold costs via a COGS transaction.</li>
+                <li><strong>Physical inventory controls:</strong> Set receiving/shipping procedures; restrict stock access; ensure staff know the items; lock storerooms when activities stop and lock high-value items separately; label and organise stock cleanly; separate defective/obsolete items on a waste sheet.</li>
+              </ul>
+
+              <h4>Purchasing &amp; Receiving vs. Recording Goods Sold</h4>
+              <p>Buy using purchase orders; match packing/receiving slip with invoice and actual goods; record inventory purchase as a <strong>debit (D)</strong> on the inventory object code (handbook example: <strong>code 1600 “Inventories”, 100/-</strong>).</p>
+
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Type of Sale</th><th>Accounting Entries</th><th>Handbook Example</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Internal customer (internal billing, IB)</strong></td><td>Operating account shows income (C); the customer’s account shows an expense (D)</td><td>150/- on each side</td></tr>
+                    <tr><td><strong>External customer – cash or cheque</strong></td><td>Money received is a debit (D); external sales income and sales tax are credits (C)</td><td>Sales 150/- + sales tax 12/- (so 162/- received)</td></tr>
+                    <tr><td><strong>External customer – on credit</strong></td><td>Sales income (C) and sales tax (C) are credited; accounts receivable is booked as a debit (D)</td><td>Receivable 162/-</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>Cost of Goods Sold (COGS) and Profit</h4>
+              <div class="sn-formula-box">
+                <div><strong>COGS</strong> = Beginning inventory + Purchases − Ending inventory</div>
+                <div><strong>Gross profit</strong> = Sales − COGS</div>
+              </div>
+              <p>
+                Calculated over the same time frame (handbook example sets year-end deadline of <strong>June 30</strong>). To record COGS, reduce <strong>(C)</strong> the inventory object code and charge <strong>(D)</strong> the COGS object code (handbook example: 100/-).
+              </p>
+
+              <div class="sn-example-box">
+                <div class="sn-example-title">Handbook Accounting Illustration</div>
+                <p>Beginning inventory <strong>40,000</strong> + Purchases <strong>25,000</strong> − Ending inventory <strong>30,000</strong> = <strong>COGS of 35,000</strong>. If Sales = <strong>50,000</strong>, then Gross profit = 50,000 − 35,000 = <strong>15,000</strong>.</p>
+              </div>
+
+              <h4>Performing a Physical Inventory (Annual Count – 7 Rules)</h4>
+              <ol>
+                <li>Stop shipping and receiving while counting.</li>
+                <li>Count using inventory tracking sheets.</li>
+                <li>At least two people count; a third person spot-checks completed sheets.</li>
+                <li>Include entries with a count of 0.</li>
+                <li>Do <strong>not</strong> include items sold but not yet shipped, items received but not documented, or obsolete/broken items.</li>
+                <li>Mark items as they are counted to avoid double-counting.</li>
+                <li>Record adjustment entries in the general ledger and keep a digital copy of reconciliations for internal and external auditors.</li>
+              </ol>
+
+              <h4>Rectifying Issues in Inventory</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Issue</th><th>What It Means</th><th>Adjustment Entry</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Inventory shortage</strong></td><td>Fewer items on hand than records show, or too little COGS applied</td><td>Reduce (C) Inventory object code; increase (D) Inventory Over/Short (example: 10/-)</td></tr>
+                    <tr><td><strong>Inventory overage</strong></td><td>More stock on hand than records show; operating account over-charged for COGS</td><td>Raise (D) Inventory object code; lower (C) Inventory Over/Short</td></tr>
+                    <tr><td><strong>Inventory devaluation</strong></td><td>Goods not sold lose value over time (depreciation of inventory)</td><td>Decrease (C) Inventory object code; increase (D) Cost of Goods Sold (example: 100/-)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 13.1</div>
+                <ul>
+                  <li>Prepare MIS reports in <strong>7 structured steps</strong> and leverage 5 standard report types for ongoing performance visibility.</li>
+                  <li>Remember the core accounting identity: <strong>COGS = Beginning + Purchases − Ending</strong>, and during annual counts stop receiving/shipping and count zero-stock rows too.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- UNIT 13.2 -->
+            <article class="sn-card sn-reveal" id="unit-13-2">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 13.2</span>
+                  <h2>ABC, VED, FSN Analysis &amp; Inventory Forecasting</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u13_2">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>13.2.1 ABC, VED and FSN Analysis</h3>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Method</th><th>Classifies Stock By</th><th>Groups</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>ABC</strong></td><td>Value and significance to the company (sales volume or profitability)</td><td>Class A, B, C</td></tr>
+                    <tr><td><strong>VED</strong></td><td>Importance to operations</td><td>Vital, Essential, Desirable</td></tr>
+                    <tr><td><strong>FSN</strong></td><td>Speed of movement (rate of consumption and turnover)</td><td>Fast-moving, Slow-moving, Non-moving</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sn-visual-figure">
+                <div class="sn-visual-head">
+                  <span class="sn-visual-badge">Visual Analytics · ABC Revenue Share, FSN Turnover &amp; Time-Series Trend</span>
+                </div>
+                <div class="sn-visual-svg-wrap">
+                  <svg viewBox="0 0 720 180" fill="none">
+                    <!-- Panel 1: ABC -->
+                    <rect x="14" y="14" width="222" height="152" rx="12" fill="#132b4f" stroke="#5eead4" stroke-width="1.4"/>
+                    <text x="125" y="36" text-anchor="middle" fill="#5eead4" font-size="11.5" font-weight="800" font-family="sans-serif">ABC ANALYSIS (VALUE)</text>
+                    <rect x="42" y="54" width="42" height="78" rx="5" fill="#14b8a6"/>
+                    <text x="63" y="48" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="800" font-family="sans-serif">70–80%</text>
+                    <text x="63" y="148" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Class A</text>
+
+                    <rect x="104" y="88" width="42" height="44" rx="5" fill="#38bdf8"/>
+                    <text x="125" y="148" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Class B</text>
+
+                    <rect x="166" y="112" width="42" height="20" rx="5" fill="#fbbf24"/>
+                    <text x="187" y="148" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Class C</text>
+
+                    <!-- Panel 2: FSN -->
+                    <rect x="250" y="14" width="220" height="152" rx="12" fill="#132b4f" stroke="#38bdf8" stroke-width="1.4"/>
+                    <text x="360" y="36" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="800" font-family="sans-serif">FSN TURNOVER RATIO</text>
+                    <rect x="268" y="54" width="184" height="28" rx="6" fill="#0f766e"/>
+                    <text x="360" y="72" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family="sans-serif">F (Fast): Ratio &gt; 3 · 10–15% stock</text>
+                    <rect x="268" y="90" width="184" height="28" rx="6" fill="#0284c7"/>
+                    <text x="360" y="108" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family="sans-serif">S (Slow): Ratio 1–3 · 30–35% stock</text>
+                    <rect x="268" y="126" width="184" height="28" rx="6" fill="#475569"/>
+                    <text x="360" y="144" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">N (Non): Ratio &lt; 1 · 60–65% stock</text>
+
+                    <!-- Panel 3: Time Series -->
+                    <rect x="484" y="14" width="222" height="152" rx="12" fill="#132b4f" stroke="#fbbf24" stroke-width="1.4"/>
+                    <text x="595" y="36" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="800" font-family="sans-serif">FORECASTING (ETS)</text>
+                    <path d="M504 126 Q532 94 556 108 T612 78 T678 48" stroke="#5eead4" stroke-width="2.8" fill="none"/>
+                    <line x1="504" y1="128" x2="682" y2="54" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 4"/>
+                    <text x="595" y="148" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="700" font-family="sans-serif">Error · Trend · Season (A, M, N)</text>
+                  </svg>
+                </div>
+                <p class="sn-visual-caption">Combining ABC value prioritisation, VED operational criticality, and FSN consumption speed guides working-capital allocation and ETS forecasting accuracy.</p>
+              </div>
+
+              <h4>ABC Analysis</h4>
+              <p>Ranks items by significance using demand, cost and risk data (Class A highest impact ~<strong>70–80% of revenue</strong>, then B and C; some firms use A–F).</p>
+              <div class="sn-formula-box">
+                <div><strong>Annual usage value per product</strong> = (Annual number of items sold) × (Cost per item)</div>
+                <div><strong>% Impact</strong> = (Annual item cost ÷ Total spent on all items) × 100</div>
+              </div>
+              <p><strong>6 Steps:</strong> (1) Identify objective (lower procurement cost or raise cash flow); (2) Collect annual expenditure / weighted cost; (3) Sort decreasingly; (4) Calculate % sales impact; (5) Sort into buy classes for contract/vendor actions (don’t follow 80/20 rigidly); (6) Review classes periodically.</p>
+              <p><strong>10 Benefits:</strong> Inventory optimisation; better forecasting; better pricing signals; informed supplier negotiations; strategic resource allocation; better customer service; product life cycle management; tight control of high-cost items; sensible turnover &amp; storage savings; simplified supply chain management.</p>
+
+              <h4>VED Analysis</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Category</th><th>Meaning</th><th>Handling</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Vital</strong></td><td>Crucial items; a shortage can hamper production</td><td>Always keep extra stock</td></tr>
+                    <tr><td><strong>Essential</strong></td><td>Next to vital; a shortage causes a temporary loss</td><td>Keep adequate stock</td></tr>
+                    <tr><td><strong>Desirable</strong></td><td>Optional items not needed to run operations</td><td>Lowest priority</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>FSN Analysis &amp; Worked 10-SKU Handbook Example</h4>
+              <p><strong>FSN</strong> stands for <strong>Fast-moving, Slow-moving, and Non-moving</strong>, classifying stock by quantity, consumption rate, and utilisation rate.</p>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Category</th><th>Movement</th><th>Inventory Turnover Ratio</th><th>Share of Total Inventory</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Fast-moving (F)</strong></td><td>Moves quickly; needs frequent replenishment</td><td>Greater than 3</td><td>10–15%</td></tr>
+                    <tr><td><strong>Slow-moving (S)</strong></td><td>Moves slowly through the supply chain</td><td>Between 1 and 3</td><td>30–35%</td></tr>
+                    <tr><td><strong>Non-moving (N)</strong></td><td>Rarely moves</td><td>Below 1</td><td>60–65%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sn-formula-box">
+                <div><strong>Average stay</strong> = Cumulative inventory holding days ÷ (Total quantity received + Opening balance)</div>
+                <div><strong>Consumption rate</strong> = Total issue quantity ÷ Total period duration</div>
+                <div><strong>% Average stay</strong> = (Cumulative average stay of item ÷ Cumulative average stay of all items) × 100</div>
+                <div><strong>% Consumption rate</strong> = (Cumulative consumption rate of item ÷ Cumulative consumption rate of all items) × 100</div>
+              </div>
+              <p><strong>Classification bands:</strong> By average stay (longest stay first): ~<strong>70%</strong> → Non-moving, <strong>20%</strong> → Slow-moving, <strong>10% or less</strong> → Fast-moving. By consumption rate (fastest first): ~<strong>70%</strong> → Fast-moving, <strong>20%</strong> → Slow-moving, <strong>10% or less</strong> → Non-moving. Combine both for final FSN status.</p>
+
+              <div class="sn-example-box">
+                <div class="sn-example-title">Worked Example (Handbook) · SKU 01 Over 10 Days</div>
+                <p>Opening balance = <strong>40</strong>, Total receipts = <strong>85</strong>, Total issues = <strong>65</strong>, Cumulative holding days = <strong>596</strong>:</p>
+                <ul>
+                  <li><strong>Average stay:</strong> 596 ÷ (85 + 40) = 596 ÷ 125 ≈ <strong>4.76 days</strong></li>
+                  <li><strong>Consumption rate:</strong> 65 ÷ 10 = <strong>6.5 units per day</strong></li>
+                </ul>
+              </div>
+
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>SKU</th><th>Average Stay (days)</th><th>Consumption Rate</th><th>FSN (Consumption)</th><th>FSN (Avg Stay)</th><th>Final FSN</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>01</strong></td><td>4.76</td><td>6.5</td><td>F</td><td>F</td><td><strong>F</strong></td></tr>
+                    <tr><td><strong>02</strong></td><td>6.5</td><td>4.2</td><td>F</td><td>S</td><td><strong>F</strong></td></tr>
+                    <tr><td><strong>03</strong></td><td>8</td><td>3</td><td>S</td><td>N</td><td><strong>S</strong></td></tr>
+                    <tr><td><strong>04</strong></td><td>3.63</td><td>7</td><td>F</td><td>F</td><td><strong>F</strong></td></tr>
+                    <tr><td><strong>05</strong></td><td>7.69</td><td>5.23</td><td>F</td><td>N</td><td><strong>S</strong></td></tr>
+                    <tr><td><strong>06</strong></td><td>10</td><td>1.23</td><td>N</td><td>N</td><td><strong>N</strong></td></tr>
+                    <tr><td><strong>07</strong></td><td>12.45</td><td>2.5</td><td>N</td><td>N</td><td><strong>N</strong></td></tr>
+                    <tr><td><strong>08</strong></td><td>6.76</td><td>5.64</td><td>F</td><td>S</td><td><strong>F</strong></td></tr>
+                    <tr><td><strong>09</strong></td><td>9.6</td><td>3.39</td><td>S</td><td>N</td><td><strong>S</strong></td></tr>
+                    <tr><td><strong>10</strong></td><td>5.14</td><td>7.86</td><td>F</td><td>S</td><td><strong>F</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>13.2.2 Inventory Forecasting (Demand Planning)</h3>
+              <p>
+                <strong>Inventory forecasting (demand planning)</strong> works out future stock needs by studying historical data, trends, and upcoming events — supported by simulations and futures markets. Setting a reorder point is only one part of forecasting.
+              </p>
+
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Forecasting Type</th><th>How It Works</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Trend forecasting</strong></td><td>Extrapolates demand shifts over time from historical sales while excluding seasonal effects and inconsistencies; customer data supports promotions</td></tr>
+                    <tr><td><strong>Graphical forecasting</strong></td><td>Plots sales peaks and valleys with slanted trend lines to reveal directions easily</td></tr>
+                    <tr><td><strong>Qualitative forecasting</strong></td><td>Used when there is no historical data; uses focus groups and market research directly with customers</td></tr>
+                    <tr><td><strong>Quantitative forecasting</strong></td><td>Uses historical numerical data (more data gives better accuracy), such as time-series forecasting</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sn-note-box">
+                <strong>Choosing the Right Method &amp; Wild Cards:</strong> Established firms start with quantitative data; younger firms start with qualitative market data; best forecasts combine both. Watch out for <strong>wild cards</strong> — unanticipated trends or market upheavals (fashion shifts, global epidemics) addressed through scenario planning and extreme-need scenarios.
+              </div>
+
+              <p><strong>Benefits of forecasting:</strong> Cost savings (bulk discounts without surplus holding cost); customer and supplier satisfaction; back-end improvements (automated reordering); strategic insights across KPIs and profit margins.</p>
+
+              <h4>Three Popular Forecasting Methods</h4>
+              <div class="sn-steps-grid">
+                <div class="sn-step-card">
+                  <span class="sn-step-num">1</span>
+                  <div class="sn-step-body">
+                    <h5>Delphi Method (1950s RAND Corp — Olaf Helmer &amp; Norman Dalkey)</h5>
+                    <p>Group forecasts outperform individual ones. Five phases: (1) gather expert panel; (2) assign problems; (3) collect initial predictions &amp; reasons; (4) share summaries so experts revise across rounds until consensus; (5) combine into final projection.</p>
+                  </div>
+                </div>
+                <div class="sn-step-card">
+                  <span class="sn-step-num">2</span>
+                  <div class="sn-step-body">
+                    <h5>Time Series Model</h5>
+                    <p>Predicts future values over time and extrapolates patterns beyond training data (unlike most ML by default). Four components: <strong>Secular trend</strong> (long-term movement), <strong>Seasonal fluctuations</strong>, <strong>Cyclical variations</strong> (regular, non-seasonal), and <strong>Irregular variations</strong>.</p>
+                  </div>
+                </div>
+                <div class="sn-step-card">
+                  <span class="sn-step-num">3</span>
+                  <div class="sn-step-body">
+                    <h5>Exponential Smoothing (ETS)</h5>
+                    <p>Weighted averages where recent observations carry the highest weight (decaying exponentially for older data). Combines <strong>ETS (Error, Trend, Season)</strong> as Additive (A), Multiplicative (M), or None (N) — e.g., <strong>ETS(A, N, N)</strong> = Simple Exponential Smoothing with additive error.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 13.2</div>
+                <ul>
+                  <li>Use <strong>ABC</strong> for spend value (A ≈ 70–80%), <strong>VED</strong> for operational criticality, and <strong>FSN</strong> (both average stay &amp; consumption rate) for stock velocity.</li>
+                  <li>Match forecasting to data maturity: combine quantitative models (<strong>Time Series, ETS</strong>) with qualitative insights (<strong>Delphi</strong>) and scenario-plan for wild cards.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- SUMMARY & QUICK REVISION -->
+            <article class="sn-card sn-reveal" id="mod13-summary">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Chapter Summary · Quick Revision</span>
+                  <h2>Formulas, Numbers &amp; Key Terms</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u13_sum">
+                  <span>Mark Summary Read</span>
+                </label>
+              </div>
+
+              <p>
+                <strong>Chapter Summary:</strong> Module 13 completes the Supply Chain Associate toolkit with data-driven inventory control: structuring accurate MIS reports, accounting cleanly for purchases, sales, COGS, and annual physical counts, classifying items across ABC/VED/FSN dimensions, and selecting qualitative or quantitative forecasting models to balance customer demand with working capital.
+              </p>
+
+              <h3>Essential Formulas</h3>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Topic</th><th>Formula</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Cost of goods sold (COGS)</strong></td><td>Beginning inventory + Purchases − Ending inventory</td></tr>
+                    <tr><td><strong>Gross profit</strong></td><td>Sales − Cost of goods sold</td></tr>
+                    <tr><td><strong>ABC – annual usage value</strong></td><td>Annual number of items sold × Cost per item</td></tr>
+                    <tr><td><strong>ABC – % impact</strong></td><td>(Annual item cost ÷ Total spent on all items) × 100</td></tr>
+                    <tr><td><strong>FSN – average stay</strong></td><td>Cumulative inventory holding days ÷ (Total quantity received + Opening balance)</td></tr>
+                    <tr><td><strong>FSN – consumption rate</strong></td><td>Total issue quantity ÷ Total period duration</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Numbers and Facts to Remember</h3>
+              <ul>
+                <li>MIS report: <strong>7 steps</strong> to prepare, <strong>5 common types</strong>.</li>
+                <li>Physical inventory: done <strong>every year</strong>; at least <strong>2 counters plus a 3rd person</strong> for spot checks; include items with a count of 0.</li>
+                <li>Shortage → inventory credited (reduced); overage → inventory debited (raised); devaluation → inventory credited, COGS debited.</li>
+                <li>ABC: Class A items give about <strong>70–80%</strong> of revenue.</li>
+                <li>VED: <strong>Vital – Essential – Desirable</strong>.</li>
+                <li>FSN turnover ratio: <strong>F above 3</strong>, <strong>S between 1 and 3</strong>, <strong>N below 1</strong>; shares of stock about <strong>10–15%</strong>, <strong>30–35%</strong>, <strong>60–65%</strong>.</li>
+                <li>Forecasting types: trend, graphical, qualitative, quantitative.</li>
+                <li>Delphi: 1950s, RAND Corporation, Helmer and Dalkey, expert panel with a facilitator, repeated rounds until consensus.</li>
+                <li>Time series: 4 components (secular trend, seasonal, cyclical, irregular).</li>
+                <li>Exponential smoothing: recent data weighted most; ETS = Error, Trend, Season; A, M or N.</li>
+              </ul>
+
+              <h3>Key Terms</h3>
+              <div class="sn-def-grid">
+                <div class="sn-def-card"><div class="sn-def-term">Inventory</div><p class="sn-def-text">Tangible assets or products held for resale.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Demand planning</div><p class="sn-def-text">Another name for inventory forecasting.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Reorder point</div><p class="sn-def-text">The stock level that triggers a new order (only one part of forecasting).</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Wild cards</div><p class="sn-def-text">Unanticipated trends or upheavals that suddenly change demand.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Turnover ratio</div><p class="sn-def-text">How quickly stock is sold and replaced; used to separate fast, slow and non-moving items.</p></div>
+              </div>
+            </article>
+
+            <div class="sn-empty-hub" id="snTopicEmpty" role="status" aria-live="polite">
+              <h3>No matching sections in Module 13</h3>
+              <p>Clear your filter to view all units in this chapter.</p>
+              <button type="button" class="btn btn-primary" id="snTopicResetBtn" style="margin-top:12px;">Show All Sections</button>
+            </div>
+
+            <nav class="sn-pager" aria-label="Module Navigation">
+              <a class="sn-pager-btn" href="notes-module-12.html">← Previous: Module 12 – SCA</a>
+              <a class="sn-pager-btn is-primary" href="student-notes.html">Back to All 5 Student Notes →</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">SupplyChain Learn</div>
+        <div class="footer-tag">Student Notes · Module 13</div>
+      </div>
+      <div class="footer-quote">"Learn the concepts. Understand the processes. Explore the industry."</div>
+      <div class="footer-links">
+        <a href="student-notes.html">Student Notes</a>
+        <a href="index.html">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/student-notes.js"></script>
+</body>
+</html>

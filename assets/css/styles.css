@@ -700,6 +700,10 @@ h1, h2, h3, h4 {
   background: linear-gradient(135deg, #0b1f3a 0%, #153c73 54%, #0891b2 100%);
 }
 
+.material-card[data-accent="indigo"] .card-banner {
+  background: linear-gradient(135deg, #0b1f3a 0%, #1b3b73 54%, #0f766e 100%);
+}
+
 .material-card-link {
   cursor: pointer;
 }

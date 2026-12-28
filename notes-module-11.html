@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Module 11: Electronics Component Handling — Complete Supply Chain Associate Student Notes covering Electronic Components, ESD & Climate Storage, I-C-L-P-S-H-D Segregation, Line Feeding, and Handbook Exercise Answers.">
+  <title>Module 11 – Electronics Component Handling | Student Notes</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/student-notes.css">
+</head>
+<body data-module-key="mod11">
+  <a class="skip-link" href="#mainNotes">Skip to Module 11 Notes</a>
+
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="SupplyChain Learn Home">
+        <img class="brand-logo" src="assets/images/logo.svg" alt="SupplyChain Learn Logo" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">SupplyChain Learn</span>
+          <span class="brand-tag">Student Notes · Module 11</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="student-notes.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span>Back to Student Notes</span>
+        </a>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg id="themeIconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sn-main" id="mainNotes">
+    <section class="sn-hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap sn-hero-inner">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Student Notes · Chapter 3 of 5 (Ascending Order) · Module 11
+        </span>
+        <h1>Module 11: <span class="accent">Electronics Component Handling</span></h1>
+        <p class="sn-hero-sub">
+          This module explains what electronic components are, how to handle and store them safely (static, dirt, heat and moisture can damage them), how to separate them by type (segregation), and how to deliver them to the production line at the right time (line feeding).
+        </p>
+
+        <div class="sn-hero-stats">
+          <div class="sn-stat">
+            <div class="sn-stat-val">3 Units</div>
+            <div class="sn-stat-lbl">Units 11.1 to 11.3</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">20–25 °C</div>
+            <div class="sn-stat-lbl">Ideal Storage Temperature (68–77 °F)</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">40–60% RH</div>
+            <div class="sn-stat-lbl">Ideal Relative Humidity</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">I→C→L→P→S→H→D</div>
+            <div class="sn-stat-lbl">7-Step Segregation Process</div>
+          </div>
+        </div>
+
+        <div class="sn-progress-panel">
+          <div class="sn-progress-row">
+            <span id="snChapterProgressText">0 of 4 sections completed</span>
+            <span id="snChapterProgressPct">0%</span>
+          </div>
+          <div class="sn-progress-track" aria-hidden="true">
+            <div class="sn-progress-fill" id="snChapterProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sn-workspace">
+      <div class="wrap">
+        <div class="sn-controls-card">
+          <div class="search-input-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="snTopicSearch" placeholder="Filter Module 11 topics (e.g., ESD, resistor, JEDEC, segregation, SMT, AGV)..." aria-label="Search Module 11 topics">
+            <button type="button" class="clear-btn" id="snTopicClearBtn">Clear</button>
+          </div>
+          <div class="sn-controls-actions">
+            <span class="sn-filter-count" id="snTopicMatchCount">Showing 5 of 5 sections</span>
+          </div>
+        </div>
+
+        <div class="sn-layout">
+          <aside class="sn-sidebar" aria-label="Module 11 Table of Contents">
+            <div class="sn-sidebar-title">
+              <span>Table of Contents</span>
+              <span>Mod 11</span>
+            </div>
+            <ul class="sn-toc-list">
+              <li><a class="sn-toc-link" href="#mod11-intro"><span class="sn-toc-num">0</span><span>Chapter Introduction</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-11-1"><span class="sn-toc-num">11.1</span><span>Electronic Component Handling</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-11-2"><span class="sn-toc-num">11.2</span><span>Segregation Process</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-11-3"><span class="sn-toc-num">11.3</span><span>Line Feeding</span></a></li>
+              <li><a class="sn-toc-link" href="#mod11-summary"><span class="sn-toc-num">★</span><span>Quick Revision &amp; Answers</span></a></li>
+            </ul>
+
+            <div class="sn-sidebar-nav-card">
+              <div class="sn-sidebar-title" style="margin-bottom:4px;">Chapters (Ascending)</div>
+              <a class="sn-mini-link" href="notes-module-3.html"><span>Module 3 – Raw Material</span><span>1/5</span></a>
+              <a class="sn-mini-link" href="notes-module-10.html"><span>Module 10 – Automotive</span><span>2/5</span></a>
+              <a class="sn-mini-link is-current" href="notes-module-11.html"><span>Module 11 – Electronics</span><span>3/5</span></a>
+              <a class="sn-mini-link" href="notes-module-12.html"><span>Module 12 – SCA</span><span>4/5</span></a>
+              <a class="sn-mini-link" href="notes-module-13.html"><span>Module 13 – Inventory</span><span>5/5</span></a>
+            </div>
+          </aside>
+
+          <div class="sn-content-col">
+            <!-- INTRO -->
+            <article class="sn-card sn-reveal" id="mod11-intro">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Chapter Introduction · Module at a Glance</span>
+                  <h2>Overview &amp; Learning Objectives</h2>
+                </div>
+              </div>
+              <p>
+                Electronics manufacturing demands precision down to microscopic circuits. Even an invisible spark of static electricity (ESD), a fingerprint smudge, or slightly elevated warehouse humidity can silently ruin expensive integrated circuits and printed circuit boards. Module 11 equips you with safe component handling standards, scientific segregation procedures, and efficient JIT line feeding.
+              </p>
+
+              <h3>By the End of This Module You Should Be Able To:</h3>
+              <div class="sn-obj-grid">
+                <div class="sn-obj-item"><span class="sn-obj-dot">1</span><span>State the storage needs of electronic components: temperature, humidity control and anti-static precautions for sensitive items such as PCBs and ICs.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">2</span><span>Explain why adherence to certifications such as ISO 9001:2015 and AS9100 should be checked before handling, storing or shipping components.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">3</span><span>Explain why clean work areas (and cleanroom standards where needed) prevent contamination from dust, grease or fingerprints.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">4</span><span>Dispose of packaging such as plastic films and anti-static bags as per the SOP.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">5</span><span>Explain why pest control (rodents, insects) matters in the warehouse.</span></div>
+              </div>
+
+              <h3>Module Structure at a Glance</h3>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Unit</th><th>What It Covers</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>11.1 Electronic Component Handling Process</strong></td><td>What the components are; their characteristics and properties; 6 handling guidelines; storage conditions; benefits</td></tr>
+                    <tr><td><strong>11.2 Segregation Process</strong></td><td>What segregation is and why; 3 ways; 7 steps; benefits</td></tr>
+                    <tr><td><strong>11.3 Line Feeding</strong></td><td>Electronics manufacturing stages; line feeding; transport options; 7 steps; benefits</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- UNIT 11.1 -->
+            <article class="sn-card sn-reveal" id="unit-11-1">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 11.1</span>
+                  <h2>Electronic Component Handling Process</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u11_1">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>11.1.1 What Are Electronic Components?</h3>
+              <p>
+                Electronic components are the basic building blocks used to create electronic circuits and devices. They control and manage the flow of electricity in everything from simple calculators to computers, smartphones and vehicles, and their choice and design decide how reliable and well-performing a system is.
+              </p>
+
+              <h4>Common Electronic Components</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Component</th><th>What It Does</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Resistor</strong></td><td>Controls the flow of electricity by limiting the current</td></tr>
+                    <tr><td><strong>Capacitor</strong></td><td>Stores electrical energy and smooths out voltage fluctuations</td></tr>
+                    <tr><td><strong>Inductor</strong></td><td>Stores energy in a magnetic field and controls the flow of electricity</td></tr>
+                    <tr><td><strong>Diode</strong></td><td>Lets current flow in only one direction</td></tr>
+                    <tr><td><strong>Transistor</strong></td><td>Amplifies signals and switches electrical currents</td></tr>
+                    <tr><td><strong>Integrated Circuit (IC)</strong></td><td>A small chip with many transistors and other parts that performs a specific function</td></tr>
+                    <tr><td><strong>Connector</strong></td><td>Connects different components in a circuit</td></tr>
+                    <tr><td><strong>Switch</strong></td><td>Controls the flow of electricity</td></tr>
+                    <tr><td><strong>LED (light-emitting diode)</strong></td><td>Used as an indicator or lighting element</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>Characteristics &amp; Properties of Electronic Components</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Characteristic</th><th>Simple Meaning</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Size</strong></td><td>From tiny surface-mount parts to larger through-hole parts</td></tr>
+                    <tr><td><strong>Functionality</strong></td><td>Amplify signals, regulate voltage, store data, switch signals, convert energy</td></tr>
+                    <tr><td><strong>Material</strong></td><td>Metals, semiconductors, ceramics and plastics</td></tr>
+                    <tr><td><strong>Resistance</strong></td><td>Opposition to current; measured in <strong>ohms</strong></td></tr>
+                    <tr><td><strong>Capacitance</strong></td><td>Ability to store charge; measured in <strong>farads</strong></td></tr>
+                    <tr><td><strong>Inductance</strong></td><td>Ability to store energy in a magnetic field; measured in <strong>henrys</strong></td></tr>
+                    <tr><td><strong>Temperature sensitivity</strong></td><td>Changes in temperature affect performance and lifespan</td></tr>
+                    <tr><td><strong>Durability</strong></td><td>Built to withstand temperature, humidity and shock</td></tr>
+                    <tr><td><strong>Standards</strong></td><td>Made to industry standards such as <strong>JEDEC, MIL-STD and RoHS</strong></td></tr>
+                    <tr><td><strong>Interchangeability</strong></td><td>Parts with the same specification can be used in place of each other</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Property</th><th>Simple Meaning</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Conductivity</strong></td><td>Made of materials (metals, semiconductors) that conduct current</td></tr>
+                    <tr><td><strong>Resistance</strong></td><td>Some parts resist current; the value can be adjusted to the circuit</td></tr>
+                    <tr><td><strong>Capacitance</strong></td><td>Stores charge to filter or regulate voltage</td></tr>
+                    <tr><td><strong>Inductance</strong></td><td>Stores energy in a magnetic field to filter or regulate current</td></tr>
+                    <tr><td><strong>Voltage rating</strong></td><td>The maximum voltage a part can take before failing</td></tr>
+                    <tr><td><strong>Current rating</strong></td><td>The maximum current a part can handle before failing</td></tr>
+                    <tr><td><strong>Temperature sensitivity</strong></td><td>Performance and life change with temperature</td></tr>
+                    <tr><td><strong>Frequency response</strong></td><td>Capacitors and inductors behave differently at high frequencies</td></tr>
+                    <tr><td><strong>Polarity</strong></td><td>Diodes and electrolytic capacitors must be connected in the correct direction</td></tr>
+                    <tr><td><strong>Package type</strong></td><td>Through-hole, surface mount or ball grid array (BGA); affects size and board fit</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>11.1.2 Handling Process &amp; Warehouse Storage Conditions</h3>
+              <ol>
+                <li><strong>ESD protection:</strong> Components are sensitive to static electricity and can be damaged by electrostatic discharge (ESD). Wear an ESD wrist strap or ESD-safe gloves.</li>
+                <li><strong>Cleanliness:</strong> Keep the work area and your hands clean. Dirt and moisture can cause corrosion and short circuits.</li>
+                <li><strong>Component storage:</strong> Store in a clean, dry place away from heat and moisture. Keep components in their original packaging or anti-static containers until needed.</li>
+                <li><strong>Handling components:</strong> Avoid touching leads or terminals. Hold the component by its body, or by its edges if it has no body.</li>
+                <li><strong>Placement and soldering:</strong> Place components correctly and in the right orientation; do not overheat them while soldering.</li>
+                <li><strong>Testing:</strong> Always test components before using them in a circuit to check that they work.</li>
+              </ol>
+
+              <div class="sn-example-box">
+                <div class="sn-example-title">Standard Warehouse Storage Conditions</div>
+                <ul>
+                  <li><strong>Temperature:</strong> <strong>20 °C to 25 °C</strong> (<strong>68 °F to 77 °F</strong>). High temperature makes components degrade and fail early; low temperature makes them brittle and prone to cracking.</li>
+                  <li><strong>Relative Humidity:</strong> <strong>40% to 60%</strong>. Moisture causes corrosion and other damage, so 40–60% humidity is considered ideal.</li>
+                </ul>
+              </div>
+
+              <p><strong>Benefits of a well-managed handling process:</strong> Avoiding damage (ESD, moisture, heat); maintaining quality (defect-free); increasing reliability; reducing waste; saving costs (less rework); meeting regulatory requirements.</p>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 11.1</div>
+                <ul>
+                  <li>Electrical units to recall: Resistance = <strong>ohms</strong>, Capacitance = <strong>farads</strong>, Inductance = <strong>henrys</strong>.</li>
+                  <li>Keep warehouse climate strictly at <strong>20–25 °C</strong> and <strong>40–60% RH</strong>, use ESD wrist straps/gloves, and hold parts by the body or edges rather than leads.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- UNIT 11.2 -->
+            <article class="sn-card sn-reveal" id="unit-11-2">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 11.2</span>
+                  <h2>Segregation Process</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u11_2">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>11.2.1 What Is Segregation of Electronic Components?</h3>
+              <p>
+                <strong>Segregation</strong> means separating different types of electronic components from each other, either physically or electronically. The aim is to prevent interference and contamination, protect sensitive parts from damage or loss, and make sure parts are stored and handled so their reliability and function are preserved.
+              </p>
+
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Reason</th><th>Simple Meaning</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Compatibility</strong></td><td>Different components have different electrical and physical characteristics; mixing them can cause contamination and damage</td></tr>
+                    <tr><td><strong>ESD protection</strong></td><td>Separating components reduces the risk of static build-up</td></tr>
+                    <tr><td><strong>Storage</strong></td><td>Each type may need different temperature, humidity and air flow</td></tr>
+                    <tr><td><strong>Handling</strong></td><td>Each type may need a different handling technique</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>Three Ways to Achieve Segregation</h4>
+              <ul>
+                <li><strong>Physical segregation:</strong> Keep different types physically apart (example: sensitive analog components separated from noisy digital components to prevent interference).</li>
+                <li><strong>Electrical segregation:</strong> Isolate parts electrically, using isolated power supplies, ground planes or other forms of electrical isolation.</li>
+                <li><strong>Functional segregation:</strong> Separate different functions into sub-circuits or modules (example: a power supply kept separate from the main circuit to prevent interference or damage).</li>
+              </ul>
+
+              <h3>11.2.2 The Segregation Process – 7 Steps (Memory Aid: I → C → L → P → S → H → D)</h3>
+
+              <div class="sn-visual-figure">
+                <div class="sn-visual-head">
+                  <span class="sn-visual-badge">Memory Aid Flowchart · 7-Step Segregation Pipeline</span>
+                </div>
+                <div class="sn-visual-svg-wrap">
+                  <svg viewBox="0 0 720 120" fill="none">
+                    <rect x="8" y="28" width="88" height="62" rx="9" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="52" y="54" text-anchor="middle" fill="#5eead4" font-size="16" font-weight="800" font-family="sans-serif">I</text>
+                    <text x="52" y="73" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700" font-family="sans-serif">Identify</text>
+                    <path d="M98 59 H110" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+
+                    <rect x="112" y="28" width="88" height="62" rx="9" fill="#132b4f" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="156" y="54" text-anchor="middle" fill="#7dd3fc" font-size="16" font-weight="800" font-family="sans-serif">C</text>
+                    <text x="156" y="73" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700" font-family="sans-serif">Classify</text>
+                    <path d="M202 59 H214" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+
+                    <rect x="216" y="28" width="88" height="62" rx="9" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="260" y="54" text-anchor="middle" fill="#5eead4" font-size="16" font-weight="800" font-family="sans-serif">L</text>
+                    <text x="260" y="73" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700" font-family="sans-serif">Label</text>
+                    <path d="M306 59 H318" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+
+                    <rect x="320" y="28" width="88" height="62" rx="9" fill="#132b4f" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="364" y="54" text-anchor="middle" fill="#7dd3fc" font-size="16" font-weight="800" font-family="sans-serif">P</text>
+                    <text x="364" y="73" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700" font-family="sans-serif">Package</text>
+                    <path d="M410 59 H422" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+
+                    <rect x="424" y="28" width="88" height="62" rx="9" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="468" y="54" text-anchor="middle" fill="#5eead4" font-size="16" font-weight="800" font-family="sans-serif">S</text>
+                    <text x="468" y="73" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700" font-family="sans-serif">Store</text>
+                    <path d="M514 59 H526" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+
+                    <rect x="528" y="28" width="88" height="62" rx="9" fill="#132b4f" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="572" y="54" text-anchor="middle" fill="#fbbf24" font-size="16" font-weight="800" font-family="sans-serif">H</text>
+                    <text x="572" y="73" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700" font-family="sans-serif">Handle</text>
+                    <path d="M618 59 H630" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+
+                    <rect x="632" y="28" width="80" height="62" rx="9" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="672" y="54" text-anchor="middle" fill="#5eead4" font-size="16" font-weight="800" font-family="sans-serif">D</text>
+                    <text x="672" y="73" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700" font-family="sans-serif">Document</text>
+                  </svg>
+                </div>
+                <p class="sn-visual-caption">Seven segregation stages in sequence: <strong>Identification → Classification → Labelling → Packaging → Storage → Handling → Documentation</strong>.</p>
+              </div>
+
+              <ol>
+                <li><strong>Identification:</strong> Find out which types of components need to be separated, by reviewing each component’s specifications and characteristics.</li>
+                <li><strong>Classification:</strong> Group components into categories by electrical and physical characteristics, storage needs and handling needs.</li>
+                <li><strong>Labelling:</strong> Label each category clearly (labels, colour coding or other means) to prevent mix-ups.</li>
+                <li><strong>Packaging:</strong> Protect from physical damage, ESD and contamination using anti-static packaging, vacuum-sealed bags or other protective material.</li>
+                <li><strong>Storage:</strong> Clean, dry place away from heat, moisture and ESD; designate separate shelves for each category.</li>
+                <li><strong>Handling:</strong> Wear ESD-safe gloves, avoid contact with metal objects, and hold components by their bodies or edges.</li>
+                <li><strong>Documentation:</strong> Record identification, classification, labelling, packaging, storage and handling so the process is consistent, repeatable and can be used as a reference.</li>
+              </ol>
+
+              <p><strong>Benefits of segregation:</strong> Avoiding contamination; reducing manufacturing errors; better inventory management (prevents shortages and overstocking); improving traceability; enhancing quality control; meeting regulatory requirements.</p>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 11.2</div>
+                <ul>
+                  <li>Segregation protects compatibility, ESD control, climate needs, and custom handling through <strong>Physical, Electrical, or Functional</strong> separation.</li>
+                  <li>Remember <strong>I → C → L → P → S → H → D</strong> — identifying component types is always the <strong>first step</strong>, not the third.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- UNIT 11.3 -->
+            <article class="sn-card sn-reveal" id="unit-11-3">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 11.3</span>
+                  <h2>Line Feeding</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u11_3">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>11.3.1 Electronics Manufacturing (6 Stages)</h3>
+              <p>Electronics manufacturing is the process of designing, producing and assembling electronic devices and components:</p>
+              <ol>
+                <li><strong>Design and development:</strong> Concept design, choosing components, schematic diagram, PCB (printed circuit board) layout and technical drawings.</li>
+                <li><strong>Procurement of components:</strong> Buying active and passive components (transistors, resistors, capacitors, ICs) from suppliers, or making them in-house.</li>
+                <li><strong>Production:</strong> Making individual components and sub-assemblies: PCB fabrication, component assembly, surface-mount technology (SMT) and manual assembly.</li>
+                <li><strong>Assembly:</strong> Joining sub-assemblies into the final product: fitting components on the PCB, assembling mechanical parts and testing.</li>
+                <li><strong>Testing:</strong> Functional, reliability and environmental testing.</li>
+                <li><strong>Packaging:</strong> Protective container, labelling and required documents for shipment.</li>
+              </ol>
+              <p><strong>Characteristics of electronics manufacturing:</strong> Precision and accuracy; constant innovation; complexity; standardisation; rigorous quality control; environmental considerations (hazardous materials and energy use); global supply chains.</p>
+
+              <h3>11.3.2 Line Feeding Operations of Electronic Components</h3>
+              <div class="sn-def-card" style="margin-bottom:14px;">
+                <div class="sn-def-term">Line Feeding</div>
+                <p class="sn-def-text">Delivering electronic components to the production line at the exact time they are needed. Designed to improve supply chain management and production efficiency.</p>
+              </div>
+
+              <h4>Characteristics of Line Feeding</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Characteristic</th><th>Simple Meaning</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Just-in-time delivery</strong></td><td>Components arrive exactly when needed, which keeps inventory and waste low</td></tr>
+                    <tr><td><strong>High volume</strong></td><td>Large quantities support high-volume manufacturing</td></tr>
+                    <tr><td><strong>Real-time tracking</strong></td><td>Components, inventory levels and delivery schedules are tracked live</td></tr>
+                    <tr><td><strong>Customisation</strong></td><td>Custom packaging or labelling to suit the customer or process</td></tr>
+                    <tr><td><strong>Quality control</strong></td><td>Strict checks that parts are defect-free and meet specifications</td></tr>
+                    <tr><td><strong>Efficiency</strong></td><td>Reduce downtime by delivering in a timely and organised way</td></tr>
+                    <tr><td><strong>Flexibility</strong></td><td>Adapt to changes in production schedules or component needs</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>Three Ways to Transport Components</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Method</th><th>When It Is Used</th><th>Notes</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Manual handling</strong></td><td>Small-scale operations with light, easy-to-handle parts</td><td>Becomes slow and labour-intensive as volume grows</td></tr>
+                    <tr><td><strong>Conveyor systems</strong></td><td>Medium to large-scale operations</td><td>Continuous belt moves components between stations; efficient for high volumes. Types: belt, roller and chain conveyors</td></tr>
+                    <tr><td><strong>Automated material handling systems</strong></td><td>Robots and AGVs (automated guided vehicles)</td><td>Highly efficient for high volumes and reduce manual labour, but cost more</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>The Line Feeding Process – 7 Steps</h4>
+              <ol>
+                <li><strong>Planning:</strong> Plan component needs for each line from production schedules and demand forecasts.</li>
+                <li><strong>Order management:</strong> Place orders with suppliers so the components will be available.</li>
+                <li><strong>Inventory management:</strong> Suppliers manage inventory levels so components can be delivered on time.</li>
+                <li><strong>Delivery:</strong> Components reach the line exactly when needed, which lowers inventory and waste.</li>
+                <li><strong>Quality control:</strong> Inspect components before delivery to confirm they meet specifications.</li>
+                <li><strong>Customisation:</strong> Custom labelling or packaging if needed.</li>
+                <li><strong>Collaboration:</strong> Close teamwork between the manufacturer and the supplier for on-time, to-specification delivery.</li>
+              </ol>
+
+              <p><strong>Benefits of line feeding (7 points):</strong> Improved efficiency (shorter lead times); increased flexibility; better inventory management; enhanced quality control; cost savings; customisation; improved supplier relationships.</p>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 11.3</div>
+                <ul>
+                  <li>Electronics production moves across <strong>6 stages</strong> from PCB schematic design and SMT assembly to environmental testing and packaging.</li>
+                  <li>Choose between <strong>Manual, Conveyor (belt/roller/chain), or AGVs/Robots</strong> depending on component weight, volume, and budget.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- SUMMARY -->
+            <article class="sn-card sn-reveal" id="mod11-summary">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Chapter Summary · Quick Revision &amp; Exercises</span>
+                  <h2>Facts, Handbook Exercise Answers &amp; Key Terms</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u11_sum">
+                  <span>Mark Summary Read</span>
+                </label>
+              </div>
+
+              <p>
+                <strong>Chapter Summary:</strong> Module 11 explains the handling, environmental protection, segregation, and line feeding of delicate electronic components — safeguarding against ESD, heat, moisture, and cross-interference under strict industry standards (JEDEC, MIL-STD, RoHS, ISO 9001:2015, AS9100).
+              </p>
+
+              <h3>Numbers and Facts to Remember</h3>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Topic</th><th>Fact</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Storage temperature (main text)</strong></td><td>20 °C to 25 °C (68 °F to 77 °F)</td></tr>
+                    <tr><td><strong>Storage relative humidity</strong></td><td>40% to 60%</td></tr>
+                    <tr><td><strong>Handling guidelines</strong></td><td>6 – ESD protection, cleanliness, storage, handling, placement and soldering, testing</td></tr>
+                    <tr><td><strong>Segregation steps</strong></td><td>7 – identification, classification, labelling, packaging, storage, handling, documentation</td></tr>
+                    <tr><td><strong>Ways of segregation</strong></td><td>3 – physical, electrical, functional</td></tr>
+                    <tr><td><strong>Manufacturing stages</strong></td><td>6 – design, procurement, production, assembly, testing, packaging</td></tr>
+                    <tr><td><strong>Line feeding steps</strong></td><td>7 – planning, order management, inventory management, delivery, quality control, customisation, collaboration</td></tr>
+                    <tr><td><strong>Transport methods</strong></td><td>3 – manual, conveyor, automated (robots and AGVs)</td></tr>
+                    <tr><td><strong>Units</strong></td><td>Resistance – ohms; capacitance – farads; inductance – henrys</td></tr>
+                    <tr><td><strong>Standards</strong></td><td>JEDEC, MIL-STD, RoHS</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sn-example-box">
+                <div class="sn-example-title">Handbook Exercise Answers</div>
+                <ul>
+                  <li><strong>Multiple choice:</strong> (1) Capacitors; (2) Connectors; (3) Temperature; (4) Electrostatic discharge.</li>
+                  <li><strong>Fill in the blanks:</strong> (1) Electronic components; (2) static electricity (ESD); (3) Testing; (4) Segregation.</li>
+                  <li><strong>True or false:</strong> (1) True; (2) False – components should be stored in a clean and dry environment; (3) False – identifying component types is the first step, not the third; (4) True.</li>
+                </ul>
+              </div>
+
+              <h3>Key Terms in Simple Words</h3>
+              <div class="sn-def-grid">
+                <div class="sn-def-card"><div class="sn-def-term">ESD (electrostatic discharge)</div><p class="sn-def-text">A sudden flow of static electricity that can damage components.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">PCB (printed circuit board)</div><p class="sn-def-text">The board on which components are mounted.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">IC (integrated circuit)</div><p class="sn-def-text">A small chip containing many transistors and other parts.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">SMT (surface-mount technology)</div><p class="sn-def-text">A way of mounting components on the surface of a PCB.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Segregation</div><p class="sn-def-text">Separating different types of components to prevent damage or interference.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Anti-static packaging</div><p class="sn-def-text">Packaging that protects components from static electricity.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Line feeding</div><p class="sn-def-text">Delivering components to the production line just when they are needed.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Just-in-time (JIT)</div><p class="sn-def-text">Getting parts exactly when needed to keep stock low.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">AGV</div><p class="sn-def-text">Automated guided vehicle that moves materials without a driver.</p></div>
+              </div>
+            </article>
+
+            <div class="sn-empty-hub" id="snTopicEmpty" role="status" aria-live="polite">
+              <h3>No matching sections in Module 11</h3>
+              <p>Clear your filter to view all units in this chapter.</p>
+              <button type="button" class="btn btn-primary" id="snTopicResetBtn" style="margin-top:12px;">Show All Sections</button>
+            </div>
+
+            <nav class="sn-pager" aria-label="Module Navigation">
+              <a class="sn-pager-btn" href="notes-module-10.html">← Previous: Module 10 – Automotive</a>
+              <a class="sn-pager-btn is-primary" href="notes-module-12.html">Next: Module 12 – SCA (Pharma Operations) →</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">SupplyChain Learn</div>
+        <div class="footer-tag">Student Notes · Module 11</div>
+      </div>
+      <div class="footer-quote">"Learn the concepts. Understand the processes. Explore the industry."</div>
+      <div class="footer-links">
+        <a href="student-notes.html">Student Notes</a>
+        <a href="index.html">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/student-notes.js"></script>
+</body>
+</html>

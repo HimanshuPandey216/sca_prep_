@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Module 10: Automotive Component Handling — Complete Supply Chain Associate Student Notes covering vehicle systems, 6-step handling, 7-step SOP sequencing, JIT/VMI/Cycle counting, and 8-step deviation escalation.">
+  <title>Module 10 – Automotive Component Handling | Student Notes</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/student-notes.css">
+</head>
+<body data-module-key="mod10">
+  <a class="skip-link" href="#mainNotes">Skip to Module 10 Notes</a>
+
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="SupplyChain Learn Home">
+        <img class="brand-logo" src="assets/images/logo.svg" alt="SupplyChain Learn Logo" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">SupplyChain Learn</span>
+          <span class="brand-tag">Student Notes · Module 10</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="student-notes.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span>Back to Student Notes</span>
+        </a>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg id="themeIconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sn-main" id="mainNotes">
+    <section class="sn-hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap sn-hero-inner">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Student Notes · Chapter 2 of 5 (Ascending Order) · Module 10
+        </span>
+        <h1>Module 10: <span class="accent">Automotive Component Handling</span></h1>
+        <p class="sn-hero-sub">
+          This module explains how car parts are received, stored, moved, put in the right order for the assembly line, counted and checked, and how stock mistakes are reported and escalated.
+        </p>
+
+        <div class="sn-hero-stats">
+          <div class="sn-stat">
+            <div class="sn-stat-val">4 Units</div>
+            <div class="sn-stat-lbl">Units 10.1 to 10.4</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">6 Steps</div>
+            <div class="sn-stat-lbl">Receive → Store → Transport → Assemble → Test → Document</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">7 Steps</div>
+            <div class="sn-stat-lbl">SOP Assembly Sequencing</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">8 Steps</div>
+            <div class="sn-stat-lbl">Deviation Reporting &amp; Escalation</div>
+          </div>
+        </div>
+
+        <div class="sn-progress-panel">
+          <div class="sn-progress-row">
+            <span id="snChapterProgressText">0 of 5 sections completed</span>
+            <span id="snChapterProgressPct">0%</span>
+          </div>
+          <div class="sn-progress-track" aria-hidden="true">
+            <div class="sn-progress-fill" id="snChapterProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sn-workspace">
+      <div class="wrap">
+        <div class="sn-controls-card">
+          <div class="search-input-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="snTopicSearch" placeholder="Filter Module 10 topics (e.g., powertrain, sequencing, JIT, overcount, escalation)..." aria-label="Search Module 10 topics">
+            <button type="button" class="clear-btn" id="snTopicClearBtn">Clear</button>
+          </div>
+          <div class="sn-controls-actions">
+            <span class="sn-filter-count" id="snTopicMatchCount">Showing 6 of 6 sections</span>
+          </div>
+        </div>
+
+        <div class="sn-layout">
+          <aside class="sn-sidebar" aria-label="Module 10 Table of Contents">
+            <div class="sn-sidebar-title">
+              <span>Table of Contents</span>
+              <span>Mod 10</span>
+            </div>
+            <ul class="sn-toc-list">
+              <li><a class="sn-toc-link" href="#mod10-intro"><span class="sn-toc-num">0</span><span>Chapter Introduction</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-10-1"><span class="sn-toc-num">10.1</span><span>Automotive Component Handling</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-10-2"><span class="sn-toc-num">10.2</span><span>Standard Operating Process</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-10-3"><span class="sn-toc-num">10.3</span><span>Inventory Verification</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-10-4"><span class="sn-toc-num">10.4</span><span>Reporting &amp; Communication</span></a></li>
+              <li><a class="sn-toc-link" href="#mod10-summary"><span class="sn-toc-num">★</span><span>Quick Revision &amp; Summary</span></a></li>
+            </ul>
+
+            <div class="sn-sidebar-nav-card">
+              <div class="sn-sidebar-title" style="margin-bottom:4px;">Chapters (Ascending)</div>
+              <a class="sn-mini-link" href="notes-module-3.html"><span>Module 3 – Raw Material</span><span>1/5</span></a>
+              <a class="sn-mini-link is-current" href="notes-module-10.html"><span>Module 10 – Automotive</span><span>2/5</span></a>
+              <a class="sn-mini-link" href="notes-module-11.html"><span>Module 11 – Electronics</span><span>3/5</span></a>
+              <a class="sn-mini-link" href="notes-module-12.html"><span>Module 12 – SCA</span><span>4/5</span></a>
+              <a class="sn-mini-link" href="notes-module-13.html"><span>Module 13 – Inventory</span><span>5/5</span></a>
+            </div>
+          </aside>
+
+          <div class="sn-content-col">
+            <!-- INTRO -->
+            <article class="sn-card sn-reveal" id="mod10-intro">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Chapter Introduction · Module at a Glance</span>
+                  <h2>Overview &amp; Learning Objectives</h2>
+                </div>
+              </div>
+              <p>
+                Automotive manufacturing relies on thousands of precision-engineered parts coming together smoothly on the assembly line. Any damage, mis-sequenced part, stockout, or unrecorded discrepancy can halt an entire vehicle line. Module 10 guides you through component identification, safe 6-step handling, sequencing as per SOP, inventory verification, and discrepancy escalation.
+              </p>
+              <h3>Learning Objectives</h3>
+              <div class="sn-obj-grid">
+                <div class="sn-obj-item"><span class="sn-obj-dot">1</span><span>Identify major automotive components and their 7 larger assembly groups.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">2</span><span>Execute the 6-step component handling workflow and 6 handling principles.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">3</span><span>Apply SOP sequencing rules and evaluate the 6 factors that govern line order.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">4</span><span>Perform 6-step inventory verification and follow the 8-step deviation escalation process.</span></div>
+              </div>
+
+              <h3>Module Structure at a Glance</h3>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Unit</th><th>What It Covers</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>10.1 Automotive Component Handling Process</strong></td><td>What car parts are; the 6 steps of handling them; handling principles and benefits</td></tr>
+                    <tr><td><strong>10.2 Standard Operating Process</strong></td><td>Sequencing: what it is, why it helps, and the 7 SOP steps</td></tr>
+                    <tr><td><strong>10.3 Inventory Verification</strong></td><td>Managing stock of car parts; counting and checking stock</td></tr>
+                    <tr><td><strong>10.4 Reporting and Communication</strong></td><td>Why stock records and real stock differ; how to report and escalate problems</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- UNIT 10.1 -->
+            <article class="sn-card sn-reveal" id="unit-10-1">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 10.1</span>
+                  <h2>Automotive Component Handling Process</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u10_1">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>10.1.1 What Are Automotive Components?</h3>
+              <p>
+                Automotive components are the parts and systems that are put together to make a complete vehicle. They affect how well a vehicle performs, how safe it is and how comfortable it is, and they are made to strict quality standards so the vehicle runs safely.
+              </p>
+
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Component</th><th>What It Does</th><th>Examples of Parts</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Engine</strong></td><td>Gives the power that drives the wheels (the most important part)</td><td>–</td></tr>
+                    <tr><td><strong>Transmission</strong></td><td>Passes power from the engine to the wheels; lets the vehicle change gears</td><td>–</td></tr>
+                    <tr><td><strong>Suspension</strong></td><td>Gives a smooth ride and good handling</td><td>Shock absorbers, struts, springs</td></tr>
+                    <tr><td><strong>Brakes</strong></td><td>Stop the vehicle</td><td>Brake pads, rotors, calipers</td></tr>
+                    <tr><td><strong>Steering</strong></td><td>Controls the direction of the vehicle</td><td>Steering wheel, column, tie rods</td></tr>
+                    <tr><td><strong>Fuel system</strong></td><td>Delivers fuel to the engine</td><td>Fuel tank, fuel pump, fuel injectors</td></tr>
+                    <tr><td><strong>Electrical system</strong></td><td>Gives power to the other parts</td><td>Battery, alternator, starter motor</td></tr>
+                    <tr><td><strong>Exhaust system</strong></td><td>Removes waste gases from the engine</td><td>Muffler, exhaust pipes</td></tr>
+                    <tr><td><strong>Chassis</strong></td><td>The backbone of the vehicle; a platform for other parts</td><td>Frame</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>Same Parts Grouped into 7 Bigger Assemblies</h4>
+              <ul>
+                <li><strong>Powertrain components:</strong> Make and send power to the wheels (engine, transmission, drivetrain).</li>
+                <li><strong>Chassis components:</strong> The frame and suspension (frame, suspension arms, shock absorbers).</li>
+                <li><strong>Electrical and electronic components:</strong> Control lighting, entertainment and navigation systems.</li>
+                <li><strong>Brake components:</strong> Brake pads, rotors, calipers.</li>
+                <li><strong>Steering components:</strong> Steering wheel, gearbox, tie rods.</li>
+                <li><strong>Body components:</strong> Outside and inside of the vehicle (doors, hood, fenders, dashboard).</li>
+                <li><strong>Safety components:</strong> Protect people in a crash (airbags, seat belts, safety cages).</li>
+              </ul>
+
+              <h3>10.1.2 Handling Process of Automotive Components</h3>
+              <div class="sn-visual-figure">
+                <div class="sn-visual-head">
+                  <span class="sn-visual-badge">Flowchart · 6-Step Automotive Component Handling Cycle</span>
+                </div>
+                <div class="sn-visual-svg-wrap">
+                  <svg viewBox="0 0 720 130" fill="none">
+                    <rect x="8" y="32" width="102" height="66" rx="10" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="59" y="58" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="800" font-family="sans-serif">1. RECEIVE</text>
+                    <text x="59" y="75" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-family="sans-serif">&amp; Inspect</text>
+
+                    <path d="M112 65 H128" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+                    <rect x="130" y="32" width="102" height="66" rx="10" fill="#132b4f" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="181" y="58" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="800" font-family="sans-serif">2. STORE</text>
+                    <text x="181" y="75" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-family="sans-serif">Clean &amp; Secure</text>
+
+                    <path d="M234 65 H250" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+                    <rect x="252" y="32" width="106" height="66" rx="10" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="305" y="58" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="800" font-family="sans-serif">3. TRANSPORT</text>
+                    <text x="305" y="75" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-family="sans-serif">To Assembly Line</text>
+
+                    <path d="M360 65 H376" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+                    <rect x="378" y="32" width="104" height="66" rx="10" fill="#132b4f" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="430" y="58" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="800" font-family="sans-serif">4. ASSEMBLE</text>
+                    <text x="430" y="75" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-family="sans-serif">Fit as per Spec</text>
+
+                    <path d="M484 65 H500" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+                    <rect x="502" y="32" width="98" height="66" rx="10" fill="#132b4f" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="551" y="58" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800" font-family="sans-serif">5. TEST</text>
+                    <text x="551" y="75" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-family="sans-serif">Quality Control</text>
+
+                    <path d="M602 65 H618" stroke="#5eead4" stroke-width="2" class="sn-flow-line"/>
+                    <rect x="620" y="32" width="92" height="66" rx="10" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="666" y="58" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="800" font-family="sans-serif">6. DOCUMENT</text>
+                    <text x="666" y="75" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-family="sans-serif">Full Records</text>
+                  </svg>
+                </div>
+                <p class="sn-visual-caption">Remember the handling sequence: <strong>Receive → Store → Transport → Assemble → Test → Document</strong>.</p>
+              </div>
+
+              <ol>
+                <li><strong>Receiving and inspection:</strong> Check every part against quality standards and specifications. Parts that are damaged, defective or unsuitable are rejected and sent back to the supplier.</li>
+                <li><strong>Storage and handling:</strong> Keep parts in a designated area that is secure, clean and well organised. Handle them with care so they are not damaged or contaminated.</li>
+                <li><strong>Transportation and delivery:</strong> Move parts to the assembly line using suitable equipment such as pallets, conveyors or forklifts. Deliver on time so production is not delayed.</li>
+                <li><strong>Assembly and installation:</strong> Fit the parts as per the manufacturer’s specifications. If anything differs from the specification, correct it immediately.</li>
+                <li><strong>Testing and quality control:</strong> After fitting, test the parts using visual checks, functional tests and measurements of critical parameters.</li>
+                <li><strong>Documentation and record-keeping:</strong> Keep detailed records of inspection, testing and quality control results, and of the handling process.</li>
+              </ol>
+
+              <h4>Six Principles of Handling &amp; Benefits</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Principle</th><th>Simple Meaning</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Safety</strong></td><td>The first concern. Follow safety rules and wear proper protective equipment (PPE) to avoid accidents and injuries.</td></tr>
+                    <tr><td><strong>Quality</strong></td><td>Handle with care; do not apply too much force or stress that could damage the part.</td></tr>
+                    <tr><td><strong>Cleanliness</strong></td><td>Keep parts away from dirt, dust and other contaminants.</td></tr>
+                    <tr><td><strong>Traceability</strong></td><td>Identify and track each part all the way through. Very important for recalls and warranty claims.</td></tr>
+                    <tr><td><strong>Efficiency</strong></td><td>Use correct procedures and equipment to save time and cost.</td></tr>
+                    <tr><td><strong>Compliance</strong></td><td>Follow laws, regulations and industry standards; no unauthorised or illegal handling.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p><strong>Benefits of proper handling:</strong> Less damage (fewer repairs/replacements); Better quality (fewer defects, happier customers); More efficiency (lower cost, higher productivity); Better safety (fewer accidents, lower medical/compensation claims); Better traceability (fast problem solving during recalls); Compliance (avoids legal and financial penalties).</p>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 10.1</div>
+                <ul>
+                  <li>Automotive components span 9 key systems grouped into <strong>7 bigger assemblies</strong> (Powertrain, Chassis, Electrical/Electronic, Brake, Steering, Body, Safety).</li>
+                  <li>Follow <strong>Receive → Store → Transport → Assemble → Test → Document</strong> backed by the 6 principles (Safety, Quality, Cleanliness, Traceability, Efficiency, Compliance).</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- UNIT 10.2 -->
+            <article class="sn-card sn-reveal" id="unit-10-2">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 10.2</span>
+                  <h2>Standard Operating Process (Sequencing)</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u10_2">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>10.2.1 Sequencing</h3>
+              <div class="sn-def-grid">
+                <div class="sn-def-card">
+                  <div class="sn-def-term">Sequencing</div>
+                  <p class="sn-def-text">Deciding the order in which parts are assembled and installed in a vehicle so parts are fitted in the correct sequence without delays or stoppages on the assembly line.</p>
+                </div>
+                <div class="sn-def-card">
+                  <div class="sn-def-term">How Sequence Is Decided</div>
+                  <p class="sn-def-text">Manual methods (scheduling boards and checklists) or automated systems (computer-aided manufacturing — CAM software and production management systems), reviewed regularly as production conditions change.</p>
+                </div>
+              </div>
+
+              <h4>Six Factors When Deciding the Sequence</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Factor</th><th>Simple Meaning</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Manufacturing constraints</strong></td><td>Are the tools, machines and people available?</td></tr>
+                    <tr><td><strong>Component design</strong></td><td>Some parts depend on each other and must be fitted in a fixed order</td></tr>
+                    <tr><td><strong>Assembly process</strong></td><td>The order on the assembly line and the order of fitting inside the vehicle</td></tr>
+                    <tr><td><strong>Production schedule</strong></td><td>Deadlines and production targets must be met</td></tr>
+                    <tr><td><strong>Logistics</strong></td><td>Parts must reach the line on time without causing delays</td></tr>
+                    <tr><td><strong>Resource constraints</strong></td><td>Labour, equipment and materials available may decide which parts come first</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p><strong>Benefits of sequencing:</strong> Better efficiency (less waiting time); Lower cost (lower inventory, transport, handling and storage costs); Better quality (parts inspected/sorted beforehand); More flexibility (quick adjustment to demand/part changes); Better customer service (on-time delivery in right order); Compliance (meets environmental and safety rules).</p>
+
+              <h3>10.2.2 Sequencing as per SOP – 7 Steps</h3>
+              <div class="sn-steps-grid">
+                <div class="sn-step-card"><span class="sn-step-num">1</span><div class="sn-step-body"><h5>Define the requirements</h5><p>Component design and specifications, production schedule and resource limits.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">2</span><div class="sn-step-body"><h5>Review the production line layout</h5><p>Check that the layout suits sequencing; change the layout or add equipment if needed.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">3</span><div class="sn-step-body"><h5>Determine resource constraints</h5><p>Check the labour, equipment and materials available.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">4</span><div class="sn-step-body"><h5>Develop a sequencing plan</h5><p>Write down the order in which parts will be assembled and installed.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">5</span><div class="sn-step-body"><h5>Implement the plan</h5><p>Run the line in that order and monitor it.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">6</span><div class="sn-step-body"><h5>Monitor and update the sequence</h5><p>Check regularly and change it to improve efficiency or fix problems.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">7</span><div class="sn-step-body"><h5>Document and track</h5><p>Keep records of the plan, any changes and the results.</p></div></div>
+              </div>
+
+              <div class="sn-example-box">
+                <div class="sn-example-title">Practical Example · Assembly-Line Sequencing</div>
+                <p>If an assembly line builds two vehicle variants back-to-back (standard sedan followed by SUV with sunroof and AWD powertrain), sequencing puts brake calipers, wiring harnesses, and suspension struts onto line-side racks in exact VIN order using CAM checklists so operators pick the right part without searching.</p>
+              </div>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 10.2</div>
+                <ul>
+                  <li>Sequencing decides the exact assembly order using manual boards or CAM software.</li>
+                  <li>Follow all <strong>7 SOP sequencing steps</strong> and continually review them against changing production constraints.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- UNIT 10.3 -->
+            <article class="sn-card sn-reveal" id="unit-10-3">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 10.3</span>
+                  <h2>Inventory Verification</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u10_3">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>10.3.1 Inventory Management of Automotive Components</h3>
+              <p>
+                Managing the stock of parts and supplies used to build and maintain vehicles involves tracking, storing, giving out parts, forecasting demand, deciding order quantities, and managing suppliers. The main aim is <strong>balance</strong>: keep enough stock so production runs smoothly, but not so much that holding costs become high. Running out of stock (<strong>a stockout</strong>) causes production delays and lost sales.
+              </p>
+
+              <h4>Five Key Practices</h4>
+              <ul>
+                <li><strong>Accurate forecasting:</strong> Use past sales data and market trends to predict demand.</li>
+                <li><strong>Real-time monitoring:</strong> Automated systems show current stock to react quickly.</li>
+                <li><strong>Lean inventory management:</strong> Cut waste by holding less stock (e.g., JIT).</li>
+                <li><strong>Proper storage:</strong> Protect parts from damage and deterioration, including climate-controlled storage.</li>
+                <li><strong>Supplier partnerships:</strong> Close ties give timely, reliable deliveries and reduce stockout risk.</li>
+              </ul>
+
+              <h4>Four Common Techniques</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Technique</th><th>Simple Meaning</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Just-in-Time (JIT)</strong></td><td>Order parts only when they are needed for production; keeps stock and storage cost low</td></tr>
+                    <tr><td><strong>Cycle counting</strong></td><td>Count a small part of the stock regularly to check that system data is correct</td></tr>
+                    <tr><td><strong>Safety stock</strong></td><td>Keep some extra stock so production continues during sudden demand or supply problems</td></tr>
+                    <tr><td><strong>Vendor-Managed Inventory (VMI)</strong></td><td>The supplier manages the stock; this can lower management cost and improve data accuracy</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p><strong>Benefits of good inventory management (7 points):</strong> Better production planning, more efficiency, lower costs, better customer service, better forecasting, better cash flow, and better quality control.</p>
+
+              <h3>10.3.2 Inventory Verification Process (6 Steps)</h3>
+              <p>Inventory verification checks the actual stock in the warehouse against the stock shown in the inventory system, and fixes any difference (discrepancies). Frequency depends on warehouse size/complexity, inventory value, and discrepancy risk.</p>
+              <ol>
+                <li><strong>Preparation:</strong> Decide the scope, choose the team, and arrange the equipment and supplies.</li>
+                <li><strong>Physical counting:</strong> Count all items or a representative sample in a systematic way (fixed order or location by location).</li>
+                <li><strong>Comparison with recorded data:</strong> Compare the count with system records; note and investigate every difference.</li>
+                <li><strong>Resolution of discrepancies:</strong> Find the reason and fix it (correct system errors, adjust physical stock, or take other action).</li>
+                <li><strong>Documentation:</strong> Record the results, the differences found and the action taken.</li>
+                <li><strong>Follow-up:</strong> Follow up on any unresolved differences until the data is accurate.</li>
+              </ol>
+
+              <p><strong>Benefits of verification:</strong> Accurate records, better decisions (less waste), lower costs (fewer stockouts/excess stock), faster customer service, and more efficiency by spotting overstocking or understocking.</p>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 10.3</div>
+                <ul>
+                  <li>Automotive stock management relies on <strong>JIT, Cycle Counting, Safety Stock, and VMI</strong> alongside climate-controlled storage.</li>
+                  <li><strong>6-step verification</strong> keeps system data matched with physical racks and stops surprise stockouts.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- UNIT 10.4 -->
+            <article class="sn-card sn-reveal" id="unit-10-4">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 10.4</span>
+                  <h2>Reporting and Communication</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u10_4">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>10.4.1 Reasons for Inventory Discrepancy</h3>
+              <p>An <strong>inventory discrepancy</strong> is a difference between the physical stock count and the records (the system).</p>
+
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Type</th><th>What It Means</th><th>Usual Causes</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Overcount</strong></td><td>Physical count is higher than the records</td><td>Data entry mistakes, wrong identification of items, counting the same items twice</td></tr>
+                    <tr><td><strong>Undercount</strong></td><td>Physical count is lower than the records</td><td>Theft, damage, misplaced items, items not recorded properly</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p><strong>Problems caused:</strong> Wrong stock levels (stockouts, excess stock, lost sales); poor inventory management and weak production planning; extra costs (additional counts, restocking, write-off of excess/damaged stock).</p>
+
+              <h4>14 Common Reasons (Grouped into 4 Categories)</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Group</th><th>Reasons</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>People mistakes</strong></td><td>Data entry errors; human error (wrong recording, misplacing, mislabelling); wrong unit of measure (e.g. counted in cases but recorded in units); components misplaced in the warehouse</td></tr>
+                    <tr><td><strong>Movement mistakes</strong></td><td>Shipping and receiving errors (wrong item or quantity); stock transfers where the system was not updated; miscommunication with suppliers leading to wrong delivery</td></tr>
+                    <tr><td><strong>Loss and damage</strong></td><td>Physical damage or loss (accidents); damage during storage, handling or transport; theft; natural disasters (fire, flood, earthquake); obsolete parts still shown in records</td></tr>
+                    <tr><td><strong>System problems</strong></td><td>Software glitches, system crashes and incorrect data transfer</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>10.4.2 Reporting and Escalation Process for Deviation – 8 Steps</h3>
+              <div class="sn-def-card" style="margin-bottom:14px;">
+                <div class="sn-def-term">Deviation</div>
+                <p class="sn-def-text">A difference from the expected inventory level. The reporting and escalation process is a set of steps to find and fix the problem quickly and keep stock records accurate.</p>
+              </div>
+
+              <div class="sn-steps-grid">
+                <div class="sn-step-card"><span class="sn-step-num">1</span><div class="sn-step-body"><h5>Detection</h5><p>Found through regular checks, cycle counting or the inventory system.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">2</span><div class="sn-step-body"><h5>Documentation</h5><p>Write down where it happened, type of component, quantity and cause (if known).</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">3</span><div class="sn-step-body"><h5>Initial assessment</h5><p>Judge how it affects warehouse operations and what action is needed.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">4</span><div class="sn-step-body"><h5>Reporting</h5><p>Tell the responsible person (inventory manager, warehouse supervisor or supply chain manager).</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">5</span><div class="sn-step-body"><h5>Investigation</h5><p>Find the root cause and the corrective actions needed.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">6</span><div class="sn-step-body"><h5>Correction</h5><p>Update the system, reconcile physical stock with records, or inform suppliers of differences.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">7</span><div class="sn-step-body"><h5>Review of the process</h5><p>Look for improvements so the same deviation does not happen again.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">8</span><div class="sn-step-body"><h5>Escalation</h5><p>If unsolved through normal process, send to higher management or outside parties (suppliers or customers).</p></div></div>
+              </div>
+
+              <p><strong>Importance of reporting &amp; escalation:</strong> Safety and security; quality (root-cause fixes); lower costs (prevents rework); efficiency (spots weak links); meeting regulations; and a culture of accountability.</p>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 10.4</div>
+                <ul>
+                  <li><strong>Overcount</strong> = physical &gt; records; <strong>Undercount</strong> = physical &lt; records.</li>
+                  <li>All 14 root causes group into People mistakes, Movement mistakes, Loss &amp; damage, and System problems.</li>
+                  <li>Follow the <strong>8-step deviation workflow</strong> from Detection through Escalation to build accountability and keep lines supplied.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- SUMMARY -->
+            <article class="sn-card sn-reveal" id="mod10-summary">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Chapter Summary · Quick Revision</span>
+                  <h2>Process Steps at a Glance, Quick Facts &amp; Key Terms</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u10_sum">
+                  <span>Mark Summary Read</span>
+                </label>
+              </div>
+
+              <p>
+                <strong>Chapter Summary:</strong> Module 10 connects automotive part architecture with disciplined warehouse execution — covering the 6-step component handling lifecycle, 7-step assembly-line sequencing under SOP, lean verification techniques (JIT, cycle counting, safety stock, VMI), and structured 8-step deviation reporting and escalation.
+              </p>
+
+              <h3>Process Steps at a Glance</h3>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Topic</th><th>Steps</th><th>Steps in Short</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Handling of components</strong></td><td>6</td><td>Receiving and inspection → Storage → Transportation → Assembly → Testing and QC → Documentation</td></tr>
+                    <tr><td><strong>Handling principles</strong></td><td>6</td><td>Safety, Quality, Cleanliness, Traceability, Efficiency, Compliance</td></tr>
+                    <tr><td><strong>Sequencing as per SOP</strong></td><td>7</td><td>Define requirements → Review layout → Resource constraints → Make plan → Implement → Monitor and update → Document</td></tr>
+                    <tr><td><strong>Inventory verification</strong></td><td>6</td><td>Preparation → Physical counting → Comparison → Resolve differences → Documentation → Follow-up</td></tr>
+                    <tr><td><strong>Deviation reporting</strong></td><td>8</td><td>Detection → Documentation → Initial assessment → Reporting → Investigation → Correction → Review → Escalation</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Quick Facts</h3>
+              <ul>
+                <li>Damaged or defective parts found at receiving are rejected and returned to the supplier.</li>
+                <li>Sequencing is decided with manual tools (scheduling boards, checklists) and automated tools (CAM software, production management systems).</li>
+                <li>Overcount: physical count higher than records. Undercount: physical count lower than records.</li>
+                <li>Inventory techniques: JIT, cycle counting, safety stock, VMI.</li>
+                <li>Deviations are reported to the inventory manager, warehouse supervisor or supply chain manager; unresolved ones are escalated.</li>
+              </ul>
+
+              <h3>Key Terms in Simple Words</h3>
+              <div class="sn-def-grid">
+                <div class="sn-def-card"><div class="sn-def-term">SOP</div><p class="sn-def-text">A written, step-by-step way of doing a task correctly every time.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Sequencing</div><p class="sn-def-text">Deciding the order in which parts are fitted.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Traceability</div><p class="sn-def-text">Being able to track a part from supplier to vehicle.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Stockout</div><p class="sn-def-text">Running out of a part when it is needed.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Safety stock</div><p class="sn-def-text">Extra stock kept as a cushion.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">JIT (Just-in-Time)</div><p class="sn-def-text">Getting parts only when they are needed.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Cycle counting</div><p class="sn-def-text">Counting a small portion of stock regularly.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Inventory discrepancy</div><p class="sn-def-text">Difference between the physical stock and the system records.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Deviation</div><p class="sn-def-text">A difference from what was expected or planned.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Escalation</div><p class="sn-def-text">Sending an unsolved problem to a higher level for action.</p></div>
+              </div>
+            </article>
+
+            <div class="sn-empty-hub" id="snTopicEmpty" role="status" aria-live="polite">
+              <h3>No matching sections in Module 10</h3>
+              <p>Clear your filter to view all units in this chapter.</p>
+              <button type="button" class="btn btn-primary" id="snTopicResetBtn" style="margin-top:12px;">Show All Sections</button>
+            </div>
+
+            <nav class="sn-pager" aria-label="Module Navigation">
+              <a class="sn-pager-btn" href="notes-module-3.html">← Previous: Module 3 – Raw Material</a>
+              <a class="sn-pager-btn is-primary" href="notes-module-11.html">Next: Module 11 – Electronics Component Handling →</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">SupplyChain Learn</div>
+        <div class="footer-tag">Student Notes · Module 10</div>
+      </div>
+      <div class="footer-quote">"Learn the concepts. Understand the processes. Explore the industry."</div>
+      <div class="footer-links">
+        <a href="student-notes.html">Student Notes</a>
+        <a href="index.html">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/student-notes.js"></script>
+</body>
+</html>

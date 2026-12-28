@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Module 3: Handling Raw Material at In-Plant Warehouse — Complete Supply Chain Associate Student Notes covering Material Handling, MHE, In-Plant Warehouse Storage, 9-Step Sorting, Inventory Counting, and Warehouse Maintenance.">
+  <title>Module 3 – Handling Raw Material at In-Plant Warehouse | Student Notes</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/student-notes.css">
+</head>
+<body data-module-key="mod3">
+  <a class="skip-link" href="#mainNotes">Skip to Module 3 Notes</a>
+
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="SupplyChain Learn Home">
+        <img class="brand-logo" src="assets/images/logo.svg" alt="SupplyChain Learn Logo" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">SupplyChain Learn</span>
+          <span class="brand-tag">Student Notes · Module 3</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="student-notes.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span>Back to Student Notes</span>
+        </a>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg id="themeIconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sn-main" id="mainNotes">
+    <section class="sn-hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap sn-hero-inner">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Student Notes · Chapter 1 of 5 (Ascending Order) · Module 3
+        </span>
+        <h1>Module 3: <span class="accent">Handling Raw Material at In-Plant Warehouse</span></h1>
+        <p class="sn-hero-sub">
+          In simple words: this module shows how raw material is received, checked, sorted, stored, counted and protected inside a plant warehouse, and how the warehouse is kept clean and pest-free.
+        </p>
+
+        <div class="sn-hero-stats">
+          <div class="sn-stat">
+            <div class="sn-stat-val">5 Units</div>
+            <div class="sn-stat-lbl">Units 3.1 to 3.5</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">10 Principles</div>
+            <div class="sn-stat-lbl">Core Material Handling Rules</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">9 + 11 Steps</div>
+            <div class="sn-stat-lbl">SOP Sorting &amp; Storage Flows</div>
+          </div>
+          <div class="sn-stat">
+            <div class="sn-stat-val">50–80%</div>
+            <div class="sn-stat-lbl">Inventory Share of Current Assets</div>
+          </div>
+        </div>
+
+        <div class="sn-progress-panel">
+          <div class="sn-progress-row">
+            <span id="snChapterProgressText">0 of 6 sections completed</span>
+            <span id="snChapterProgressPct">0%</span>
+          </div>
+          <div class="sn-progress-track" aria-hidden="true">
+            <div class="sn-progress-fill" id="snChapterProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sn-workspace">
+      <div class="wrap">
+        <div class="sn-controls-card">
+          <div class="search-input-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="snTopicSearch" placeholder="Filter Module 3 topics (e.g., forklift, FIFO, bonded, pest, counting)..." aria-label="Search Module 3 topics">
+            <button type="button" class="clear-btn" id="snTopicClearBtn">Clear</button>
+          </div>
+          <div class="sn-controls-actions">
+            <span class="sn-filter-count" id="snTopicMatchCount">Showing 7 of 7 sections</span>
+          </div>
+        </div>
+
+        <div class="sn-layout">
+          <!-- Sticky Table of Contents -->
+          <aside class="sn-sidebar" aria-label="Module 3 Table of Contents">
+            <div class="sn-sidebar-title">
+              <span>Table of Contents</span>
+              <span>Mod 3</span>
+            </div>
+            <ul class="sn-toc-list">
+              <li><a class="sn-toc-link" href="#mod3-intro"><span class="sn-toc-num">0</span><span>Chapter Introduction</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-3-1"><span class="sn-toc-num">3.1</span><span>Introduction to Material Handling</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-3-2"><span class="sn-toc-num">3.2</span><span>In-plant Warehouse</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-3-3"><span class="sn-toc-num">3.3</span><span>Sorting &amp; Segregation of Raw Materials</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-3-4"><span class="sn-toc-num">3.4</span><span>Inventory Management</span></a></li>
+              <li><a class="sn-toc-link" href="#unit-3-5"><span class="sn-toc-num">3.5</span><span>Warehouse Maintenance</span></a></li>
+              <li><a class="sn-toc-link" href="#mod3-summary"><span class="sn-toc-num">★</span><span>Quick Revision &amp; Summary</span></a></li>
+            </ul>
+
+            <div class="sn-sidebar-nav-card">
+              <div class="sn-sidebar-title" style="margin-bottom:4px;">Chapters (Ascending)</div>
+              <a class="sn-mini-link is-current" href="notes-module-3.html"><span>Module 3 – Raw Material</span><span>1/5</span></a>
+              <a class="sn-mini-link" href="notes-module-10.html"><span>Module 10 – Automotive</span><span>2/5</span></a>
+              <a class="sn-mini-link" href="notes-module-11.html"><span>Module 11 – Electronics</span><span>3/5</span></a>
+              <a class="sn-mini-link" href="notes-module-12.html"><span>Module 12 – SCA</span><span>4/5</span></a>
+              <a class="sn-mini-link" href="notes-module-13.html"><span>Module 13 – Inventory</span><span>5/5</span></a>
+            </div>
+          </aside>
+
+          <!-- Main Content -->
+          <div class="sn-content-col">
+            <!-- CHAPTER INTRODUCTION -->
+            <article class="sn-card sn-reveal" id="mod3-intro">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Chapter Introduction · Module at a Glance</span>
+                  <h2>Overview &amp; Learning Objectives</h2>
+                </div>
+              </div>
+              <p>
+                Raw material handling inside an in-plant warehouse connects suppliers to the manufacturing floor. Every step — from inspecting arriving deliveries at the receiving bay, sorting goods under Standard Operating Procedures (SOPs), moving stock with Material Handling Equipment (MHE), storing items safely in ambient or cold sub-stores, counting inventory accurately, to cleaning and preventing pests — protects production continuity and product quality.
+              </p>
+
+              <h3>By the End of This Module You Should Be Able To:</h3>
+              <div class="sn-obj-grid">
+                <div class="sn-obj-item"><span class="sn-obj-dot">1</span><span>List the steps for sorting goods as per SOP.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">2</span><span>Explain what to do after goods are moved to the right sub-stores.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">3</span><span>Describe cold and ambient storage and what different goods need.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">4</span><span>Move goods safely with MHE such as forklifts and dollies.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">5</span><span>Do inventory counts and cross-check them with system or written records.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">6</span><span>Dispose of packaging properly and follow SOPs for handling and sorting.</span></div>
+                <div class="sn-obj-item"><span class="sn-obj-dot">7</span><span>Explain why cleanliness and pest control protect stored goods.</span></div>
+              </div>
+
+              <h3>Module Structure at a Glance</h3>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr>
+                      <th>Unit</th>
+                      <th>What It Covers</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>3.1 Introduction to Material Handling</strong></td><td>What material handling is; 10 principles; types of MHE</td></tr>
+                    <tr><td><strong>3.2 In-plant Warehouse</strong></td><td>Warehouse tasks and types; receipt problems; storage reasons and techniques</td></tr>
+                    <tr><td><strong>3.3 Sorting and Segregation of Raw Materials</strong></td><td>9 sorting steps; handling and storing materials step by step</td></tr>
+                    <tr><td><strong>3.4 Inventory Management</strong></td><td>Inventory types and costs; objectives; counting and quality checks</td></tr>
+                    <tr><td><strong>3.5 Warehouse Maintenance</strong></td><td>Cleaning; pest control</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- UNIT 3.1 -->
+            <article class="sn-card sn-reveal" id="unit-3-1">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 3.1</span>
+                  <h2>Introduction to Material Handling</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u3_1">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>3.1.1 What is Material Handling?</h3>
+              <div class="sn-def-grid">
+                <div class="sn-def-card">
+                  <div class="sn-def-term">Material Handling</div>
+                  <p class="sn-def-text">The movement, storage, protection and control of materials through all stages: receipt, manufacturing, distribution, consumption and disposal.</p>
+                </div>
+                <div class="sn-def-card">
+                  <div class="sn-def-term">Core Purpose of a Material Handling System</div>
+                  <p class="sn-def-text">Improve customer experience, reduce inventory, shorten lead time, and lower handling cost in manufacturing, distribution and transportation.</p>
+                </div>
+              </div>
+
+              <p><strong>Good material handling is:</strong></p>
+              <ul>
+                <li><strong>Safe</strong> for people and goods.</li>
+                <li><strong>Efficient</strong> in every process.</li>
+                <li><strong>Cost effective</strong>.</li>
+                <li><strong>Timely</strong>.</li>
+                <li>Based on the basics: <strong>right material, right quantity, right location</strong>.</li>
+                <li>Designed to <strong>reduce handling damage</strong>.</li>
+              </ul>
+
+              <h3>Ten Principles of Material Handling</h3>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>No.</th><th>Principle</th><th>Simple Meaning</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>1</strong></td><td><strong>Planning</strong></td><td>Decide needs, objectives and performance measures at the design stage; teams (and outside partners) work together</td></tr>
+                    <tr><td><strong>2</strong></td><td><strong>Standardisation</strong></td><td>Use standard methods, equipment, controls and software so the system works in different situations</td></tr>
+                    <tr><td><strong>3</strong></td><td><strong>Work</strong></td><td>Keep the process simple; cut, combine or remove unnecessary movements</td></tr>
+                    <tr><td><strong>4</strong></td><td><strong>Ergonomics</strong></td><td>People must be able to use equipment safely and easily; avoid repetitive tasks</td></tr>
+                    <tr><td><strong>5</strong></td><td><strong>Unit load</strong></td><td>Put loads together on pallets, containers or totes so work is faster and less monotonous</td></tr>
+                    <tr><td><strong>6</strong></td><td><strong>Utilisation of space</strong></td><td>Space is always limited; keep it clutter-free and organised to store more</td></tr>
+                    <tr><td><strong>7</strong></td><td><strong>System</strong></td><td>Receiving, inspection, storage, manufacturing, packing and unitising must work in sync</td></tr>
+                    <tr><td><strong>8</strong></td><td><strong>Environment</strong></td><td>Use power and energy well and think about the impact on the environment</td></tr>
+                    <tr><td><strong>9</strong></td><td><strong>Automation</strong></td><td>Use automation as much as possible to improve efficiency</td></tr>
+                    <tr><td><strong>10</strong></td><td><strong>Life-cycle costs</strong></td><td>Count all costs of equipment: installation, investment, set-up, software, training, testing, maintenance and disposal</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3.1.2 Material Handling Equipment (MHE)</h3>
+              <p>
+                <strong>MHE</strong> means the tools, vehicles, storage units and accessories used to move, store and manage materials and products. It helps to automate and speed up movement of goods, reduce labour cost, increase productivity and improve workplace safety.
+              </p>
+
+              <div class="sn-visual-figure">
+                <div class="sn-visual-head">
+                  <span class="sn-visual-badge">Visual Classification · 4 Types &amp; 4 Functional Categories of MHE</span>
+                </div>
+                <div class="sn-visual-svg-wrap">
+                  <svg viewBox="0 0 720 200" fill="none">
+                    <rect x="14" y="14" width="162" height="172" rx="12" fill="#132b4f" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="95" y="38" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="800" font-family="sans-serif">1. BULK HANDLING</text>
+                    <text x="95" y="56" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="sans-serif">Loose goods: coal, grain, ores</text>
+                    <rect x="34" y="74" width="122" height="22" rx="6" fill="#0b1f3a" stroke="#14b8a6"/>
+                    <text x="95" y="89" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Belt / Screw Conveyors</text>
+                    <rect x="34" y="106" width="122" height="22" rx="6" fill="#0b1f3a" stroke="#14b8a6"/>
+                    <text x="95" y="121" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Bucket Elevators &amp; Silos</text>
+                    <rect x="34" y="138" width="122" height="22" rx="6" fill="#0b1f3a" stroke="#14b8a6"/>
+                    <text x="95" y="153" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Pneumatic Conveyors</text>
+
+                    <rect x="190" y="14" width="162" height="172" rx="12" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="271" y="38" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="800" font-family="sans-serif">2. UNIT HANDLING</text>
+                    <text x="271" y="56" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="sans-serif">Single boxes, bags, crates</text>
+                    <rect x="210" y="74" width="122" height="22" rx="6" fill="#0b1f3a" stroke="#38bdf8"/>
+                    <text x="271" y="89" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Forklifts &amp; Pallet Jacks</text>
+                    <rect x="210" y="106" width="122" height="22" rx="6" fill="#0b1f3a" stroke="#38bdf8"/>
+                    <text x="271" y="121" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Unit Conveyors</text>
+                    <rect x="210" y="138" width="122" height="22" rx="6" fill="#0b1f3a" stroke="#38bdf8"/>
+                    <text x="271" y="153" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">AGVs &amp; Dollies</text>
+
+                    <rect x="366" y="14" width="162" height="172" rx="12" fill="#132b4f" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="447" y="38" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="800" font-family="sans-serif">3. ENGINEERED</text>
+                    <text x="447" y="56" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="sans-serif">Custom automated needs</text>
+                    <rect x="386" y="74" width="122" height="22" rx="6" fill="#0b1f3a" stroke="#fbbf24"/>
+                    <text x="447" y="89" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">AS/RS Systems</text>
+                    <rect x="386" y="106" width="122" height="22" rx="6" fill="#0b1f3a" stroke="#fbbf24"/>
+                    <text x="447" y="121" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Sortation Systems</text>
+                    <rect x="386" y="138" width="122" height="22" rx="6" fill="#0b1f3a" stroke="#fbbf24"/>
+                    <text x="447" y="153" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Robotic Systems</text>
+
+                    <rect x="542" y="14" width="164" height="172" rx="12" fill="#132b4f" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="624" y="38" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800" font-family="sans-serif">4. STORAGE</text>
+                    <text x="624" y="56" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="sans-serif">Storing &amp; organising goods</text>
+                    <rect x="562" y="74" width="124" height="22" rx="6" fill="#0b1f3a" stroke="#7dd3fc"/>
+                    <text x="624" y="89" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Pallet &amp; Drive-in Racks</text>
+                    <rect x="562" y="106" width="124" height="22" rx="6" fill="#0b1f3a" stroke="#7dd3fc"/>
+                    <text x="624" y="121" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Cantilever &amp; Shelving</text>
+                    <rect x="562" y="138" width="124" height="22" rx="6" fill="#0b1f3a" stroke="#7dd3fc"/>
+                    <text x="624" y="153" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Pallets &amp; Containers</text>
+                  </svg>
+                </div>
+                <p class="sn-visual-caption">MHE can be classified both by the <strong>kind of material handled</strong> (4 types above) and by <strong>what the equipment does</strong> (Transport, Storage, Unitising, and Identification &amp; Tracking).</p>
+              </div>
+
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Type of MHE (by Material)</th><th>Used For</th><th>Examples</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Bulk material handling</strong></td><td>Large quantities of loose material such as coal, grain, ores, minerals</td><td>Conveyor belts, screw conveyors, bucket elevators, silos, pneumatic conveyors</td></tr>
+                    <tr><td><strong>Unit material handling</strong></td><td>Single items such as boxes, bags, crates</td><td>Forklifts, pallet jacks, conveyors, AGVs</td></tr>
+                    <tr><td><strong>Engineered systems</strong></td><td>Custom systems for a particular need</td><td>AS/RS (automated storage and retrieval systems), sortation systems, robotic systems</td></tr>
+                    <tr><td><strong>Storage and handling equipment</strong></td><td>Storing and organising goods</td><td>Racks (pallet, cantilever, drive-in), shelving, pallets, containers</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>Four Categories of MHE (by What They Do)</h4>
+              <ul>
+                <li><strong>Transport equipment:</strong> Moves material inside the plant or warehouse (conveyors, AGVs, hand trucks, pallet trucks, platform trucks, order pickers, stackers, elevators, hoppers).</li>
+                <li><strong>Storage:</strong> Keeps goods and gives easy access when needed (racks, stacking systems, shelves, bins, drawers, mezzanines, pallet inverters).</li>
+                <li><strong>Unitising:</strong> Makes unit loads using containers and pallets, and equipment to load and pack them.</li>
+                <li><strong>Identification and tracking:</strong> Tracks goods in store or while moving using <strong>bar codes, QR (Quick Response) codes and RFID</strong>.</li>
+              </ul>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 3.1</div>
+                <ul>
+                  <li>Good material handling delivers the <strong>right material, right quantity, right location</strong> safely and cost-effectively.</li>
+                  <li>Follow all <strong>10 principles</strong> (especially Ergonomics, Unit Load, Space Utilisation, and Life-Cycle Costs) when choosing MHE.</li>
+                  <li>MHE splits into 4 material types (Bulk, Unit, Engineered, Storage) and 4 functions (Transport, Storage, Unitising, Identification &amp; Tracking).</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- UNIT 3.2 -->
+            <article class="sn-card sn-reveal" id="unit-3-2">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 3.2</span>
+                  <h2>In-plant Warehouse</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u3_2">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>3.2.1 What is an In-plant Warehouse?</h3>
+              <div class="sn-def-grid">
+                <div class="sn-def-card">
+                  <div class="sn-def-term">Warehouse</div>
+                  <p class="sn-def-text">A facility with storage, handling equipment, people and management that controls all processes from receipt of material to its distribution.</p>
+                </div>
+                <div class="sn-def-card">
+                  <div class="sn-def-term">In-plant Warehouse</div>
+                  <p class="sn-def-text">The manufacturer’s own warehouse inside or near the plant. Needed because not all production goes to market immediately (demand changes and product variety).</p>
+                </div>
+              </div>
+
+              <h4>Seven Fundamental Warehouse Tasks</h4>
+              <ol>
+                <li>Goods receipt</li>
+                <li>Goods verification and inspection</li>
+                <li>In-house transportation</li>
+                <li>Storage and safe keeping</li>
+                <li>Order management and load planning</li>
+                <li>Goods dispatch</li>
+                <li>Information and goods flow management</li>
+              </ol>
+
+              <h4>Three Types of Warehouses</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Warehouse Type</th><th>Meaning</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Field warehouse</strong></td><td>A central facility that serves wholesalers and retailers; products from different plants are brought together and distributed from here.</td></tr>
+                    <tr><td><strong>Bonded warehouse</strong></td><td>Government-licensed public warehouse for imported goods before customs duty is paid; located near docks, controlled by customs; goods leave only after duty is paid.</td></tr>
+                    <tr><td><strong>In-plant warehouse</strong></td><td>The manufacturer’s own warehouse inside or near the plant. Needed because not all production goes to market immediately (demand changes and product variety).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sn-example-box">
+                <div class="sn-example-title">Practical Scenario · When Goods Arrive Damaged or Short</div>
+                <p>At the receiving dock, suppose a shipment of 50 raw-material cartons arrives with 4 crushed boxes and 3 cartons missing:</p>
+                <ul>
+                  <li>The receipt section <strong>informs the supervisor</strong> immediately.</li>
+                  <li>The supervisor can either <strong>refuse the product</strong> or <strong>make a note and give feedback</strong> to the delivery executive.</li>
+                  <li>In both cases, the <strong>supplier is informed</strong>, and the matter is settled by a <strong>correct re-delivery</strong> or a <strong>credit note</strong> for the shortage amount.</li>
+                </ul>
+              </div>
+
+              <h4>Tips to Reduce Problems with Returns</h4>
+              <ul>
+                <li>Check the supplier’s return policy.</li>
+                <li>Keep the tags on the raw material receipt.</li>
+                <li>Keep all identity proofs needed by the supplier to accept returns.</li>
+                <li>Communicate clearly about any issue at receipt.</li>
+                <li>Do not delay returning material when there is a discrepancy.</li>
+              </ul>
+
+              <h4>Five Reasons Raw Material Is Stored</h4>
+              <ul>
+                <li>Economic order quantity and quantity discounts.</li>
+                <li>Different varieties of raw material are processed in different lots.</li>
+                <li>Demand goes up and down.</li>
+                <li>Seasonal production.</li>
+                <li>Many products must be stored by nature.</li>
+              </ul>
+
+              <h4>Seven Storage Techniques</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Technique</th><th>Simple Meaning</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Shelving and racking</strong></td><td>Storing material on shelves and racks at different levels to use space well</td></tr>
+                    <tr><td><strong>Pallets</strong></td><td>Combine similar items (boxes, bags) into one load; can be stacked and moved with forklifts or pallet jacks</td></tr>
+                    <tr><td><strong>Hazardous materials</strong></td><td>Special handling and storage as per specifications; workers must be trained</td></tr>
+                    <tr><td><strong>Shelf life and FIFO</strong></td><td>Watch shelf life and use stock on a First In, First Out basis to avoid waste</td></tr>
+                    <tr><td><strong>Digital technologies</strong></td><td>eKanban, RFID and barcode scanning automate storage and tracking, improve accuracy and help meet rules</td></tr>
+                    <tr><td><strong>Cross-docking</strong></td><td>Move goods directly from incoming to outgoing trucks without storing them in between</td></tr>
+                    <tr><td><strong>Bulk storage</strong></td><td>Store large quantities in bulk containers such as tanks or silos</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 3.2</div>
+                <ul>
+                  <li>Warehouses execute <strong>7 fundamental tasks</strong> from receipt to dispatch and information flow.</li>
+                  <li>Know the difference between <strong>Field</strong>, <strong>Bonded</strong> (customs-controlled near docks), and <strong>In-plant</strong> warehouses.</li>
+                  <li>Damaged or short receipts require immediate supervisor notification and settlement via re-delivery or a <strong>credit note</strong>.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- UNIT 3.3 -->
+            <article class="sn-card sn-reveal" id="unit-3-3">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 3.3</span>
+                  <h2>Sorting and Segregation of Raw Materials</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u3_3">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>3.3.1 Sorting of Goods as per SOP – 9 Steps</h3>
+              <p>
+                Sorting means grouping and organising materials by set rules so they are easy to store, identify and use later. It must follow the company’s <strong>SOP (Standard Operating Procedure)</strong> to keep work consistent, accurate and safe.
+              </p>
+
+              <div class="sn-visual-figure">
+                <div class="sn-visual-head">
+                  <span class="sn-visual-badge">Process Flowchart · Raw Material Receipt to Storage &amp; Daily Report</span>
+                </div>
+                <div class="sn-visual-svg-wrap">
+                  <svg viewBox="0 0 720 150" fill="none">
+                    <rect x="12" y="34" width="118" height="72" rx="10" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="71" y="60" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="800" font-family="sans-serif">1. RECEIVE &amp;</text>
+                    <text x="71" y="76" text-anchor="middle" fill="#e2f1ff" font-size="10.5" font-weight="700" font-family="sans-serif">INSPECT</text>
+                    <text x="71" y="92" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="sans-serif">Picklist / Visual check</text>
+
+                    <path d="M132 70 H156" stroke="#5eead4" stroke-width="2.2" class="sn-flow-line"/>
+
+                    <rect x="158" y="34" width="118" height="72" rx="10" fill="#132b4f" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="217" y="60" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800" font-family="sans-serif">2. SORT &amp;</text>
+                    <text x="217" y="76" text-anchor="middle" fill="#e2f1ff" font-size="10.5" font-weight="700" font-family="sans-serif">CATEGORISE</text>
+                    <text x="217" y="92" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="sans-serif">Colour labels · SOP</text>
+
+                    <path d="M278 70 H302" stroke="#5eead4" stroke-width="2.2" class="sn-flow-line"/>
+
+                    <rect x="304" y="16" width="128" height="48" rx="8" fill="#0e7490" stroke="#7dd3fc" stroke-width="1.4"/>
+                    <text x="368" y="38" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="sans-serif">COLD SUB-STORE</text>
+                    <text x="368" y="53" text-anchor="middle" fill="#e0f2fe" font-size="9" font-family="sans-serif">Temp-sensitive goods</text>
+
+                    <rect x="304" y="82" width="128" height="48" rx="8" fill="#0f766e" stroke="#5eead4" stroke-width="1.4"/>
+                    <text x="368" y="104" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="sans-serif">AMBIENT STORE</text>
+                    <text x="368" y="119" text-anchor="middle" fill="#ccfbf1" font-size="9" font-family="sans-serif">General materials (FIFO)</text>
+
+                    <path d="M434 70 H458" stroke="#5eead4" stroke-width="2.2" class="sn-flow-line"/>
+
+                    <rect x="460" y="34" width="118" height="72" rx="10" fill="#132b4f" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="519" y="58" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800" font-family="sans-serif">DAMAGED?</text>
+                    <text x="519" y="75" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">Quarantine Zone</text>
+                    <text x="519" y="92" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="sans-serif">Rework / Return / Dispose</text>
+
+                    <path d="M580 70 H604" stroke="#5eead4" stroke-width="2.2" class="sn-flow-line"/>
+
+                    <rect x="606" y="34" width="102" height="72" rx="10" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="657" y="60" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="800" font-family="sans-serif">WMS &amp;</text>
+                    <text x="657" y="76" text-anchor="middle" fill="#e2f1ff" font-size="10" font-weight="700" font-family="sans-serif">DAILY REPORT</text>
+                    <text x="657" y="92" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="sans-serif">Audit &amp; review</text>
+                  </svg>
+                </div>
+                <p class="sn-visual-caption">In-plant stock handling segregates items into cold or ambient sub-stores while keeping damaged stock isolated in containment/quarantine until a decision is made.</p>
+              </div>
+
+              <div class="sn-steps-grid">
+                <div class="sn-step-card"><span class="sn-step-num">1</span><div class="sn-step-body"><h5>Refer to receiving document / picklist</h5><p>Shows SKU codes, batch numbers, quantities, product types, storage conditions and special handling.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">2</span><div class="sn-step-body"><h5>Prepare the sorting area</h5><p>Clean, clear of obstacles and marked; keep bins, crates, labels, trolleys, scanners, marking pens and SOP charts ready.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">3</span><div class="sn-step-body"><h5>Verify items against documents</h5><p>Check name, description, SKU, quantity, packaging condition and visible damage. Report any difference to the supervisor first.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">4</span><div class="sn-step-body"><h5>Categorise goods by SOP rules</h5><p>Group items by type, size, storage need, usage priority or FIFO/FEFO. Colour-coded labels or tags can help.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">5</span><div class="sn-step-body"><h5>Handle special items separately</h5><p>Mark fragile, hazardous or perishable items clearly and take extra safety care.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">6</span><div class="sn-step-body"><h5>Use MHE if needed</h5><p>Hand trucks, dollies or forklifts for bulky or heavy goods, following safe operating practice.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">7</span><div class="sn-step-body"><h5>Label and document</h5><p>Label each category with product name, batch number, storage zone and quantity; enter details in warehouse register, software or barcode system.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">8</span><div class="sn-step-body"><h5>Transfer to designated storage</h5><p>Move to racks, bins or holding areas based on layout, access frequency, safety rules and capacity.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">9</span><div class="sn-step-body"><h5>Report completion &amp; update records</h5><p>Tell the supervisor, mention any shortages, damages or unusual things, and update inventory records.</p></div></div>
+              </div>
+
+              <div class="sn-note-box">
+                <strong>Ways goods may be categorised:</strong> Product type (raw materials, components, consumables); size or weight; storage need (cold, flammable, ambient); usage priority (fast-moving, slow-moving); production line or department; <strong>FIFO or FEFO sequence</strong> (First-In-First-Out or First-Expiry-First-Out).
+              </div>
+
+              <h3>3.3.2 Handling and Storing Materials in the In-plant Warehouse (11 Steps)</h3>
+              <p>In-plant stock handling is the backbone of internal logistics. It keeps production running, keeps goods traceable and keeps inventory records correct.</p>
+              <ol>
+                <li><strong>Preliminary inspection:</strong> Start with the goods movement checklist from the supervisor (product names, batch numbers, quantities, packaging, handling needs). Do a visual check of each package for tears, dents, punctures, leakage or watermarks before moving it further.</li>
+                <li><strong>Report damage and segregate:</strong> Report at once. Move damaged packages to a holding area, mark or tag them, and take photographs or notes if needed for vendor claims, replacement or quality checks.</li>
+                <li><strong>Transport to the internal warehouse:</strong> Choose MHE by size, weight and nature of goods (forklifts, pallet jacks, hand trolleys, dollies). Follow speed limits, pathway rules and safe handling.</li>
+                <li><strong>Segregate and move to sub-stores:</strong> Temperature-sensitive items (chemicals, pharmaceuticals, some foods) go to <strong>cold storage</strong>; non-perishable or general materials go to <strong>ambient areas</strong>.</li>
+                <li><strong>Unpack and sort:</strong> Open crates and boxes carefully with tools like safety cutters, check contents against the packing list, and sort by category (raw materials, semi-finished components, fast or slow moving, product type).</li>
+                <li><strong>Store using MHE:</strong> Place in pallet racks, bins, shelves, floor stacks or open yard areas as per size, weight, turnover and stacking rules. Keep clear labels, correct orientation and load limits, and follow FIFO.</li>
+                <li><strong>Check for secondary damage or spillage:</strong> Look for broken seals, spilled liquids, bent parts or deformities; isolate and tag affected items for quality inspection or disposal.</li>
+                <li><strong>Dispose of packaging waste:</strong> Remove cardboard, thermocol, bubble wrap, shrink film and pallets as per SOP (dispose or recycle). This keeps the area hygienic and prevents accidents.</li>
+                <li><strong>Record stock movement:</strong> Quantity, weight and volume received and stored, using manual records or barcode scanners, handheld devices or the WMS. Highlight discrepancies.</li>
+                <li><strong>Report damaged quantities and move to a containment area:</strong> Give the supervisor item codes, estimated quantity and type of damage. Damaged stock goes to the containment or quarantine zone, kept apart from main stock until a decision is made: <strong>rework, return to supplier, or safe disposal</strong>.</li>
+                <li><strong>Submit the daily report:</strong> Goods received, stock moved, damages, discrepancies, materials stored and tasks done. Used for review, planning and audit.</li>
+              </ol>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 3.3</div>
+                <ul>
+                  <li>Sorting follows a strict <strong>9-step SOP</strong> starting from picklist verification and ending with updated WMS/inventory records.</li>
+                  <li>Use <strong>safety cutters</strong> during unpacking, route perishables to cold sub-stores, recycle/dispose packaging waste cleanly, and isolate damaged items in a <strong>containment/quarantine zone</strong>.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- UNIT 3.4 -->
+            <article class="sn-card sn-reveal" id="unit-3-4">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 3.4</span>
+                  <h2>Inventory Management</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u3_4">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>3.4.1 Inventory Management</h3>
+              <div class="sn-def-grid">
+                <div class="sn-def-card">
+                  <div class="sn-def-term">Inventory &amp; Three Basic Types</div>
+                  <p class="sn-def-text">Stock of goods an organisation holds: (1) Raw material inventory, (2) Work in Progress (WIP) inventory, and (3) Finished goods inventory.</p>
+                </div>
+                <div class="sn-def-card">
+                  <div class="sn-def-term">Inventory Management</div>
+                  <p class="sn-def-text">Planning, organising, handling and storing the right level of inventory at the lowest sensible cost while still meeting customer demand.</p>
+                </div>
+                <div class="sn-def-card">
+                  <div class="sn-def-term">Ordering Cost</div>
+                  <p class="sn-def-text">All costs of ordering the raw material or product.</p>
+                </div>
+                <div class="sn-def-card">
+                  <div class="sn-def-term">Carrying (Holding) Cost</div>
+                  <p class="sn-def-text">Costs of storing and handling inventory in the warehouse.</p>
+                </div>
+              </div>
+
+              <div class="sn-note-box">
+                <strong>Financial Impact:</strong> Inventory is usually <strong>50–80%</strong> of an organisation’s total current assets, so poor management affects working capital and production, and can cause lost opportunity when an item is not available.
+              </div>
+
+              <h4>Objectives of Inventory Management</h4>
+              <ul>
+                <li>Keep the best inventory levels to increase profit and reduce cost.</li>
+                <li>Support seasonal demand.</li>
+                <li>Plan procurement so economic order quantities are maintained and carrying cost falls.</li>
+                <li>Avoid obsolescence (old, unusable stock) and shortages.</li>
+                <li>Support production efficiently.</li>
+                <li>Classify and analyse inventory so it can be managed well.</li>
+              </ul>
+
+              <h4>Main Activities of Inventory Management</h4>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Activity</th><th>What It Means</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Forecasting demand</strong></td><td>Predict future demand from history, market trends and other factors</td></tr>
+                    <tr><td><strong>Setting inventory levels</strong></td><td>Fix minimum and maximum levels using demand variability, lead times and safety stock</td></tr>
+                    <tr><td><strong>Ordering and receiving</strong></td><td>Place orders with suppliers and receive shipments</td></tr>
+                    <tr><td><strong>Tracking inventory</strong></td><td>Track levels, locations and movements using barcodes, RFID and inventory software</td></tr>
+                    <tr><td><strong>Managing accuracy</strong></td><td>Do regular counts and fix differences</td></tr>
+                    <tr><td><strong>Managing costs</strong></td><td>Optimise stock levels and cut waste (storage, handling, obsolescence costs)</td></tr>
+                    <tr><td><strong>Analysing data</strong></td><td>Find trends and ways to improve, such as shorter lead times or better supplier performance</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>3.4.2 Inventory Counting and Quality Maintenance – 9 Steps</h3>
+              <p>Inventory accuracy is central to warehouse efficiency, cost control and supply chain reliability. Regular checks match physical stock with system records:</p>
+              <ol>
+                <li>Receive the inventory sheet (or system list) from the supervisor and identify the items, zones or SKUs to count, with product type, batch number, location and unit of measure.</li>
+                <li>Do the checks using standard methods — barcode scanners, RFID readers and label scanning where available; otherwise visual inspection, physical measurement (weight or volume) and manual counting.</li>
+                <li>Count manually and mark the sheet when needed (loose items, unpackaged components, unclear digital results). Do not count an item twice or miss any, especially in bulk stock or split packaging.</li>
+                <li>Verify physical stock against system records (WMS or printed records). Note any excess, shortage or misplacement for investigation.</li>
+                <li>Check labels and report errors — product codes, expiry dates, storage instructions and shelf identifiers must be readable. Report faded, torn, wrong or missing labels.</li>
+                <li>Do spot checks — random checks, sometimes by another associate or with the supervisor, to confirm the first count was correct.</li>
+                <li>Cross-check for audit accuracy — compare with earlier audit records or expected system values; flag sudden differences, repeated variances or unexplained losses.</li>
+                <li>Report damage and condition — cracks, leaks, corrosion or packaging defects go to the supervisor at once; contain spillages and clean as per SOP.</li>
+                <li>Support pest control and hygiene — look for droppings, gnaw marks or nests, keep storage clean, and report hygiene risks.</li>
+              </ol>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 3.4</div>
+                <ul>
+                  <li>Inventory represents <strong>50–80%</strong> of current assets across Raw Material, WIP, and Finished Goods.</li>
+                  <li>Balancing <strong>ordering cost</strong> and <strong>carrying cost</strong> prevents stockouts and obsolescence.</li>
+                  <li>Follow the <strong>9-step counting &amp; quality check</strong> — including readable labels, spot checks, damage reporting, and pest-sign checks.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- UNIT 3.5 -->
+            <article class="sn-card sn-reveal" id="unit-3-5">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Unit 3.5</span>
+                  <h2>Warehouse Maintenance</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u3_5">
+                  <span>Mark Unit Read</span>
+                </label>
+              </div>
+
+              <h3>3.5.1 Warehouse Cleaning</h3>
+              <p>
+                Grit and dirt come in with material movement and with vehicles at the docks. Dirt can make MHE and machines fail, which raises repair costs. A clean warehouse is a safe one, improves efficiency and makes materials easier to trace.
+              </p>
+              <p>
+                <strong>Two parts of cleaning:</strong> (1) clear loose grit and debris, then (2) clean the floor fully. If liquids or chemicals are used, dry the floor to prevent slips.
+              </p>
+
+              <h4>Steps in Warehouse Cleaning</h4>
+              <ol>
+                <li>Make a cleaning schedule (daily, weekly, monthly and yearly tasks).</li>
+                <li>Clear clutter, debris and unused materials.</li>
+                <li>Sweep and mop floors; clean spills and stains immediately.</li>
+                <li>Clean walls and ceilings (dust and cobwebs) with a vacuum or soft brush.</li>
+                <li>Dust and clean equipment: shelves, racks and machinery.</li>
+                <li>Clean restrooms and break areas.</li>
+                <li>Dispose of waste (trash, cardboard, packaging) properly.</li>
+              </ol>
+
+              <div class="sn-example-box">
+                <div class="sn-example-title">Benefits of a Clean Warehouse &amp; Professional Cleaning Services</div>
+                <ul>
+                  <li>Attracts customers and reduces the risk of accidents.</li>
+                  <li>Better employee morale and less absenteeism.</li>
+                  <li>A place for everything, which can open new business opportunities.</li>
+                  <li>Better safety and compliance — accidents can be very costly.</li>
+                </ul>
+                <p>Many companies hire <strong>professional cleaning services</strong>: expert help, a single point of contact, and usually lower cost than using several agencies.</p>
+              </div>
+
+              <h3>3.5.2 Pest Control</h3>
+              <p>
+                Pests can damage products, harm employee health and damage the building. Common warehouse pests include <strong>birds, rats, cockroaches and stored product pests</strong>.
+              </p>
+
+              <div class="sn-steps-grid">
+                <div class="sn-step-card"><span class="sn-step-num">1</span><div class="sn-step-body"><h5>Regular inspections</h5><p>Look for droppings, nests or other signs.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">2</span><div class="sn-step-body"><h5>Seal entry points</h5><p>Doors, windows, vents, gaps and cracks.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">3</span><div class="sn-step-body"><h5>Good sanitation</h5><p>Keep the warehouse clean and free of food debris.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">4</span><div class="sn-step-body"><h5>Use approved, safe pesticides</h5><p>Follow the manufacturer’s instructions.</p></div></div>
+                <div class="sn-step-card"><span class="sn-step-num">5</span><div class="sn-step-body"><h5>Pest control professionals</h5><p>Use specialists for inspection, finding entry points and suggesting measures.</p></div></div>
+              </div>
+
+              <h4>Five Principles to Prevent Pest Losses</h4>
+              <ol>
+                <li><strong>Rotate stock:</strong> Stagnant inventory attracts pests.</li>
+                <li><strong>Remove clutter:</strong> Rodents like to live in clutter.</li>
+                <li><strong>Organise pipes, wires and other pest pathways:</strong> Prevent pests from nesting or travelling easily.</li>
+                <li><strong>Early warning system:</strong> A trained cross-functional team that can spot signs of pests.</li>
+                <li><strong>Teamwork and partnership:</strong> Work closely with a pest control agency.</li>
+              </ol>
+
+              <h4>Benefits of Pest Control</h4>
+              <ul>
+                <li>Protects products from loss, contamination and reduced shelf life.</li>
+                <li>Keeps a safe and healthy place for employees (pests spread disease and allergens).</li>
+                <li>Prevents damage to wires, insulation and the building.</li>
+                <li>Helps meet regulations and avoid fines.</li>
+                <li>Saves money in the long run.</li>
+              </ul>
+
+              <div class="sn-takeaways">
+                <div class="sn-takeaways-head">Key Takeaways · Unit 3.5</div>
+                <ul>
+                  <li>Warehouse cleaning clears debris first, cleans floors second, and dries chemical/liquid washes to prevent slips.</li>
+                  <li>Prevent pest losses through <strong>stock rotation, clutter removal, pathway organisation, an early warning team, and pest-control partnership</strong>.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- CHAPTER SUMMARY & QUICK REVISION -->
+            <article class="sn-card sn-reveal" id="mod3-summary">
+              <div class="sn-card-head">
+                <div>
+                  <span class="sn-unit-tag">Chapter Summary · Quick Revision</span>
+                  <h2>Numbers, Facts &amp; Key Terms</h2>
+                </div>
+                <label class="sn-check-label">
+                  <input type="checkbox" class="sn-topic-check" value="u3_sum">
+                  <span>Mark Summary Read</span>
+                </label>
+              </div>
+
+              <p>
+                <strong>Chapter Summary:</strong> Module 3 establishes the operational foundation for handling raw materials inside an in-plant warehouse — combining safe MHE movement (10 material handling principles, 4 MHE types and 4 functions), controlled warehouse receipt and storage (including cold vs. ambient sub-stores and quarantine for damaged items), disciplined 9-step SOP sorting, accurate inventory counting across 50–80% of current assets, and scheduled warehouse cleaning and pest prevention.
+              </p>
+
+              <h3>Numbers and Facts to Remember</h3>
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead>
+                    <tr><th>Topic</th><th>Fact</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Principles of material handling</strong></td><td>10</td></tr>
+                    <tr><td><strong>Types of MHE (by material)</strong></td><td>4 – bulk, unit, engineered systems, storage and handling</td></tr>
+                    <tr><td><strong>Categories of MHE (by use)</strong></td><td>4 – transport, storage, unitising, identification and tracking</td></tr>
+                    <tr><td><strong>Fundamental warehouse tasks</strong></td><td>7</td></tr>
+                    <tr><td><strong>Types of warehouses</strong></td><td>3 – field, bonded, in-plant</td></tr>
+                    <tr><td><strong>Sorting steps as per SOP</strong></td><td>9</td></tr>
+                    <tr><td><strong>Inventory counting steps</strong></td><td>9</td></tr>
+                    <tr><td><strong>Inventory types</strong></td><td>3 – raw material, WIP, finished goods</td></tr>
+                    <tr><td><strong>Inventory share of current assets</strong></td><td>50–80%</td></tr>
+                    <tr><td><strong>Pest prevention principles</strong></td><td>5</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Key Terms in Simple Words</h3>
+              <div class="sn-def-grid">
+                <div class="sn-def-card"><div class="sn-def-term">Material handling</div><p class="sn-def-text">Moving, storing, protecting and controlling materials.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">MHE</div><p class="sn-def-text">Equipment used to move and store materials.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">SOP</div><p class="sn-def-text">A written, step-by-step way of doing a task correctly every time.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Sub-store</div><p class="sn-def-text">A specific storage area inside the warehouse (cold storage or ambient).</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Ambient storage</div><p class="sn-def-text">Normal room-condition storage for non-perishable or general materials.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">FIFO / FEFO</div><p class="sn-def-text">First In, First Out / First Expiry, First Out.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Cross-docking</div><p class="sn-def-text">Moving goods straight from incoming to outgoing trucks without storage.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Containment (quarantine) area</div><p class="sn-def-text">A separate zone for damaged or doubtful stock until a decision is made.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Ordering cost / carrying cost</div><p class="sn-def-text">Cost of placing orders / cost of storing and handling stock.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">Credit note</div><p class="sn-def-text">A document that gives credit to the buyer for a shortage or return.</p></div>
+                <div class="sn-def-card"><div class="sn-def-term">WMS</div><p class="sn-def-text">Warehouse Management System, software for tracking stock.</p></div>
+              </div>
+            </article>
+
+            <div class="sn-empty-hub" id="snTopicEmpty" role="status" aria-live="polite">
+              <h3>No matching sections in Module 3</h3>
+              <p>Clear your filter to view all units in this chapter.</p>
+              <button type="button" class="btn btn-primary" id="snTopicResetBtn" style="margin-top:12px;">Show All Sections</button>
+            </div>
+
+            <!-- CHAPTER PAGER -->
+            <nav class="sn-pager" aria-label="Module Navigation">
+              <a class="sn-pager-btn" href="student-notes.html">← All Student Notes</a>
+              <a class="sn-pager-btn is-primary" href="notes-module-10.html">Next: Module 10 – Automotive Component Handling →</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">SupplyChain Learn</div>
+        <div class="footer-tag">Student Notes · Module 3</div>
+      </div>
+      <div class="footer-quote">"Learn the concepts. Understand the processes. Explore the industry."</div>
+      <div class="footer-links">
+        <a href="student-notes.html">Student Notes</a>
+        <a href="index.html">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/student-notes.js"></script>
+</body>
+</html>
