@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Module 3: Handling Raw Material at in-Plant Warehouse | LSC Participant Handbook</title>
+  <meta name="description" content="Official Module 3 / Chapter 3 (LSC/N3205) Interactive Study Notes for LSC Participant Handbook (LSC/Q3201, NSQF Level 3) – Handling Raw Material at in-Plant Warehouse across Units 3.1 to 3.5, animated flows, SVG diagrams, flashcards, and practice quizzes.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-soft: #eaf0fa;
+      --card: #ffffff;
+      --ink: #14213d;
+      --mut: #5b6785;
+      --navy: #0b2545;
+      --navy-2: #163d6e;
+      --or: #ff7a1a;
+      --or-2: #e66100;
+      --or-soft: rgba(255, 122, 26, 0.14);
+      --ln: #dde3f0;
+      --ok: #1a9d5c;
+      --ok-soft: rgba(26, 157, 92, 0.14);
+      --bad: #d64045;
+      --bad-soft: rgba(214, 64, 69, 0.12);
+      --shadow-sm: 0 4px 14px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 12px 30px rgba(11, 37, 69, 0.1);
+      --shadow-lg: 0 20px 48px rgba(11, 37, 69, 0.16);
+      --sb-w: 280px;
+      --hd-h: 64px;
+      --tr: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0a1628;
+        --bg-soft: #0f203a;
+        --card: #12233f;
+        --ink: #e8edf8;
+        --mut: #9fb0d0;
+        --ln: #25395e;
+        --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+        --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a1628;
+      --bg-soft: #0f203a;
+      --card: #12233f;
+      --ink: #e8edf8;
+      --mut: #9fb0d0;
+      --ln: #25395e;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--hd-h) + 20px);
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ================= TOP HEADER ================= */
+    header.top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      min-height: var(--hd-h);
+      background: linear-gradient(90deg, #0b2545, #143968);
+      color: #ffffff;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 16px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      box-shadow: 0 4px 20px rgba(7, 19, 37, 0.32);
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .hub-back:hover {
+      background: var(--or);
+      border-color: var(--or);
+      transform: translateY(-1px);
+    }
+
+    .hub-back img {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+    }
+
+    .mod-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e4edfc;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .mod-pill-link:hover,
+    .mod-pill-link.active {
+      background: var(--or);
+      border-color: var(--or);
+      color: #ffffff;
+    }
+
+    .brand-title {
+      flex: 1;
+      font-weight: 800;
+      font-size: 15.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1.8;
+      max-width: 300px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 62px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      outline: none;
+      font-size: 14px;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .search-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .search-wrap input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--or);
+    }
+
+    .search-wrap input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-wrap .mag {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .search-wrap .clr {
+      position: absolute;
+      right: 34px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 13px;
+      display: none;
+      place-items: center;
+    }
+
+    .search-wrap .clr.show {
+      display: grid;
+    }
+
+    .search-wrap kbd {
+      position: absolute;
+      right: 10px;
+      font-size: 11px;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 1px 6px;
+      border-radius: 5px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .ib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 7px 11px;
+      min-width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .ib:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    #pg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      width: 0;
+      transition: width 0.4s ease;
+    }
+
+    /* ================= SIDEBAR ================= */
+    #sb {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sb-w);
+      background: linear-gradient(180deg, #0b2545 0%, #091d36 100%);
+      color: #ffffff;
+      padding: calc(var(--hd-h) + 14px) 14px 20px;
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    body.hide #sb {
+      transform: translateX(-100%);
+    }
+
+    .sb-book-meta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .sb-book-meta strong {
+      display: block;
+      color: #ffb15e;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .sb-book-meta span {
+      color: #cbd7ee;
+    }
+
+    .sb-group-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8faad2;
+      padding: 8px 10px 2px;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #sb a.nav-item,
+    #sb button.nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #cfd8ee;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr), transform var(--tr);
+    }
+
+    #sb a.nav-item:hover,
+    #sb button.nav-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    #sb a.nav-item.active,
+    #sb button.nav-item.active {
+      background: var(--or);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(255, 122, 26, 0.35);
+    }
+
+    .sb-done-mark {
+      font-size: 11px;
+      font-weight: 800;
+      color: #5eead4;
+      flex-shrink: 0;
+    }
+
+    .sb-nav-item.active .sb-done-mark {
+      color: #ffffff;
+    }
+
+    .sb-progress-card {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
+    .sb-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e6eefc;
+    }
+
+    .sb-progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .sb-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      transition: width 0.45s ease;
+    }
+
+    .sb-reset-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #d6e2f8;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr);
+    }
+
+    .sb-reset-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .sb-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 15, 30, 0.55);
+      z-index: 25;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    main {
+      margin-left: var(--sb-w);
+      padding: calc(var(--hd-h) + 22px) 28px 64px;
+      max-width: calc(1140px + var(--sb-w));
+      transition: margin-left 0.3s ease;
+    }
+
+    body.hide main {
+      margin-left: 0;
+      margin-inline: auto;
+      max-width: 1140px;
+    }
+
+    .search-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--or);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+    }
+
+    .search-status-bar.show {
+      display: flex;
+    }
+
+    .search-status-bar button {
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(640px 280px at 90% 0%, rgba(255, 122, 26, 0.28), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 60%, #1d4e89 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 165px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 177, 94, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd3a3;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.5vw, 38px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dce7fa;
+      max-width: 680px;
+    }
+
+    .st {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .st span {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(11, 37, 69, 0.55);
+      color: #ffffff;
+      transition: transform var(--tr), background var(--tr), border-color var(--tr);
+    }
+
+    .hero-btn.primary {
+      background: linear-gradient(135deg, var(--or), var(--or-2));
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(255, 122, 26, 0.35);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      background: var(--or);
+      border-color: var(--or);
+    }
+
+    .hero-thumb {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(5, 14, 30, 0.42);
+      border: 2px solid rgba(255, 177, 94, 0.5);
+    }
+
+    .hero-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* ================= SECTION & TOPIC TILES ================= */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 16px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    h2.unit-title {
+      color: var(--or);
+      margin: 34px 0 10px;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ln);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .unit-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--or-soft);
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .unit-badge {
+      color: #ffb15e;
+    }
+
+    .obj-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .obj-list li {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .topic-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .topic-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr);
+    }
+
+    .topic-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--or);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topic-tile.completed {
+      border-left: 5px solid var(--ok);
+    }
+
+    .topic-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topic-num-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .topic-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--mut);
+    }
+
+    .topic-tile.completed .topic-status-pill {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .topic-tile h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .topic-tile p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mut);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .topic-tile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--ln);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .topic-tile-foot {
+      color: #ffb15e;
+    }
+
+    /* ================= TOPIC DETAIL PAGE & PREV/NEXT BAR ================= */
+    .topic-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 15px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topic-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr), transform var(--tr);
+    }
+
+    .nav-pill-btn:hover:not(:disabled) {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill-btn.primary {
+      background: linear-gradient(135deg, var(--or), var(--or-2));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .nav-pill-btn.primary:hover:not(:disabled) {
+      background: var(--or-2);
+    }
+
+    .nav-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .topic-header-card {
+      background:
+        radial-gradient(520px 220px at 95% 0%, rgba(255, 122, 26, 0.25), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topic-header-card h1 {
+      margin: 6px 0 6px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.2;
+    }
+
+    .topic-header-card p {
+      margin: 0;
+      color: #d6e4fa;
+      max-width: 720px;
+      font-size: 15px;
+    }
+
+    .topic-done-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background var(--tr), border-color var(--tr);
+      flex-shrink: 0;
+    }
+
+    .topic-done-label.is-done {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .topic-done-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* ================= CONTENT BLOCKS, CARDS & TABLES ================= */
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 9px;
+      margin-right: 6px;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .tag.ex {
+      background: var(--or);
+    }
+
+    .rv {
+      background: var(--or-soft);
+      border-left: 4px solid var(--or);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 14px 0 4px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .info-card {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 15px;
+      transition: transform var(--tr), border-color var(--tr);
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--or);
+    }
+
+    .info-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    :root[data-theme="dark"] .info-card h4 {
+      color: #ffb15e;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--mut);
+      line-height: 1.55;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+    }
+
+    table.lsc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 520px;
+    }
+
+    table.lsc-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, var(--navy), var(--navy-2));
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    table.lsc-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--ln);
+      vertical-align: top;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    table.lsc-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.lsc-table tbody tr:hover td {
+      background: var(--or-soft);
+    }
+
+    .step-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .detail-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-item {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .detail-item h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--navy);
+    }
+
+    :root[data-theme="dark"] .detail-item h4 {
+      color: #ffb15e;
+    }
+
+    .detail-item p {
+      margin: 0;
+      font-size: 14.3px;
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    /* ================= ANIMATED PROCESS FLOWS ================= */
+    .flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .flow-header h3 {
+      margin: 0;
+    }
+
+    .flow-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-btn {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr);
+    }
+
+    .flow-btn:hover,
+    .flow-btn.primary {
+      background: var(--or);
+      color: #ffffff;
+      border-color: var(--or);
+    }
+
+    .fl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .nd {
+      background: var(--bg);
+      border: 2px solid var(--ln);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      min-width: 96px;
+      flex: 1 1 110px;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr), background var(--tr);
+      color: var(--ink);
+    }
+
+    .nd i {
+      display: block;
+      font-style: normal;
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .nd b {
+      font-size: 12.5px;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .nd:hover {
+      border-color: var(--or);
+      transform: translateY(-3px);
+    }
+
+    .nd.on {
+      border-color: var(--or);
+      background: var(--card);
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(255, 122, 26, 0.25);
+    }
+
+    .ar {
+      color: var(--or);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .fi {
+      background: var(--bg);
+      border-left: 4px solid var(--or);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 0;
+      min-height: 50px;
+      color: var(--ink);
+      font-weight: 500;
+      transition: opacity 0.25s ease;
+    }
+
+    /* ================= SVG DIAGRAM BOXES ================= */
+    .svg-box {
+      border-radius: 14px;
+      overflow-x: auto;
+      border: 1px solid var(--ln);
+      margin-top: 12px;
+      background: #0b2545;
+      padding: 12px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes dashAnim {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .anim-dash {
+      stroke-dasharray: 6 6;
+      animation: dashAnim 1.4s linear infinite;
+    }
+
+    /* ================= FLASHCARDS & EXERCISES ================= */
+    .pg {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .fc {
+      perspective: 900px;
+      height: 152px;
+      cursor: pointer;
+    }
+
+    .fc > div {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .fc.f > div {
+      transform: rotateY(180deg);
+    }
+
+    .fc u {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(0deg);
+      text-decoration: none;
+      background: linear-gradient(135deg, #0b2545, #173f73);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .fc u::before {
+      content: "TERM · TAP TO FLIP";
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .fc u + u {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #ff7a1a, #e66100);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .fc u + u::before {
+      content: "DEFINITION";
+      opacity: 0.85;
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-retry {
+      background: var(--navy);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quiz-retry:hover {
+      background: var(--or);
+    }
+
+    .q {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .q b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .q label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background var(--tr);
+    }
+
+    .q label:hover {
+      background: var(--or-soft);
+    }
+
+    .q .go,
+    .fib-btn {
+      margin-top: 8px;
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 16px;
+      font-weight: 700;
+      transition: transform var(--tr), background var(--tr);
+    }
+
+    .q .go:hover:not(:disabled),
+    .fib-btn:hover {
+      background: var(--or-2);
+      transform: translateY(-1px);
+    }
+
+    .q .go:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .fib-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--ln);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14.5px;
+      margin: 4px 8px 4px 0;
+    }
+
+    .fb {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .fb.ok { color: var(--ok); }
+    .fb.no { color: var(--bad); }
+
+    .hid {
+      display: none !important;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      #sb {
+        transform: translateX(-100%);
+      }
+
+      body.mob-open #sb {
+        transform: translateX(0);
+      }
+
+      body.mob-open .sb-backdrop {
+        display: block;
+      }
+
+      main {
+        margin-left: 0;
+        padding: calc(var(--hd-h) + 16px) 16px 48px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-thumb {
+        max-width: 170px;
+      }
+
+      .hub-back span,
+      .mod-pill-link {
+        display: none;
+      }
+
+      .search-wrap {
+        max-width: 210px;
+      }
+    }
+
+    @media print {
+      #sb, header.top-bar, .sb-backdrop, .flow-controls, .quiz-retry, .topic-nav-bar {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <button class="ib" id="mn" type="button" aria-label="Toggle sidebar">☰</button>
+    <a class="hub-back" href="index.html#learning-hub/lsc-q3201" title="Back to Supply Chain Associate Book in Learning Hub">
+      <img src="assets/images/logo.svg" alt="SupplyChain Learn">
+      <span>← Handbook</span>
+    </a>
+    <a class="mod-pill-link" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html" title="Open Module 1 / Chapter 1">Module 1</a>
+    <a class="mod-pill-link" href="Module_2_Loading_Unloading_and_Receiving.html" title="Open Module 2 / Chapter 2">Module 2</a>
+    <button type="button" class="mod-pill-link active" id="hdMod3IndexBtn" title="Module 3 Topic Index">Module 3</button>
+    <b class="brand-title">🏭 3. Handling Raw Material at in-Plant Warehouse</b>
+    <div class="search-wrap">
+      <span class="mag" aria-hidden="true">🔍</span>
+      <input id="se" type="search" placeholder="Search Module 3…" aria-label="Search Module 3 notes" autocomplete="off">
+      <button type="button" class="clr" id="seClr" aria-label="Clear search">&times;</button>
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <button class="ib" id="th" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">🌓</button>
+    <button class="ib" type="button" onclick="window.print()" aria-label="Print notes" title="Print notes">🖨</button>
+    <div id="pg"></div>
+  </header>
+
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+  <nav id="sb" aria-label="Module 3 topics navigation"></nav>
+  <main id="m"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = (s) => document.querySelector(s);
+      const H = (t, c, h) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        e.innerHTML = h || "";
+        return e;
+      };
+
+      const HUB_THEME_KEY = "scl_hub_theme_v1";
+      const MOD3_PROGRESS_KEY = "lsc_sca_mod3_v1";
+
+      /* ================= THEME SYNC ================= */
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(HUB_THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      }
+      initTheme();
+
+      $("#th").onclick = () => {
+        const r = document.documentElement;
+        const next = r.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        r.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem(HUB_THEME_KEY, next);
+        } catch (e) {}
+      };
+
+      /* ================= INDEPENDENT PROGRESS PERSISTENCE ================= */
+      let savedState = { done: {} };
+      try {
+        const raw = JSON.parse(localStorage.getItem(MOD3_PROGRESS_KEY));
+        if (raw && typeof raw === "object" && raw.done) {
+          savedState = raw;
+        }
+      } catch (e) {}
+
+      function persistProgress() {
+        try {
+          localStorage.setItem(MOD3_PROGRESS_KEY, JSON.stringify(savedState));
+        } catch (e) {}
+      }
+
+      /* ================= OFFICIAL CHAPTER 3 DATA (LSC/N3205 · Pages 47–70) ================= */
+      const LEARNING_OUTCOMES = [
+        "1. List the steps to be performed for sorting of goods as per SOP",
+        "2. Detail the steps to be performed after goods received are moved to the appropriate sub-stores as per guidelines",
+        "3. Describe the different types of storage, such as cold and ambient, and the requirements for different goods.",
+        "4. Discuss how to safely and efficiently operate forklifts, dollies, and other MHE to move goods.",
+        "5. Explain the processes and methods for conducting inventory counts and cross-checking against digital or written records.",
+        "6. Explain how to properly discard packaging materials and follow SOPs for handling and sorting goods.",
+        "7. Elaborate the importance of maintaining warehouse cleanliness and implementing pest control to protect stored goods."
+      ];
+
+      const TOPICS = [
+        {
+          id: "3.1.1",
+          hash: "topic-3-1-1",
+          unitNumber: "Unit 3.1",
+          unitTitle: "Unit 3.1 - Introduction to Material Handling",
+          unitObjectives: [
+            "1. Describe the Material Handling in a warehouse",
+            "2. Discuss categories of Material Handling Equipment"
+          ],
+          number: "3.1.1",
+          title: "Introduction",
+          pdfPages: "Pages 49–50",
+          shortDesc: "Definition of Material Handling, 6 key characteristics, system goals, and the 10 Principles of Material Handling (Planning through Life-cycle costs).",
+          highlights: ["6 Characteristics", "10 Principles", "5 Practice Questions"]
+        },
+        {
+          id: "3.1.2",
+          hash: "topic-3-1-2",
+          unitNumber: "Unit 3.1",
+          unitTitle: "Unit 3.1 - Introduction to Material Handling",
+          unitObjectives: [
+            "1. Describe the Material Handling in a warehouse",
+            "2. Discuss categories of Material Handling Equipment"
+          ],
+          number: "3.1.2",
+          title: "Material Handling Equipment",
+          pdfPages: "Pages 50–51",
+          shortDesc: "4 main MHE types by material nature (Bulk, Unit, Engineered systems, Storage & handling), 4 functional categories, and Barcode / QR Code / RFID tracking (Figs. 3.1.1–3.1.2).",
+          highlights: ["4 MHE Types", "Bar Code & QR Code", "5 Practice Questions"]
+        },
+        {
+          id: "3.2.1",
+          hash: "topic-3-2-1",
+          unitNumber: "Unit 3.2",
+          unitTitle: "Unit 3.2 - In-plant Warehouse",
+          unitObjectives: [
+            "1. Describe the meaning of In-Plant Warehouse.",
+            "2. Discuss the warehouse receipt, inspection & storage process."
+          ],
+          number: "3.2.1",
+          title: "In – Plant Warehouse",
+          pdfPages: "Pages 53–54",
+          shortDesc: "Warehouse definition, 7 fundamental tasks, 3 warehouse types (Field, Bonded, In-plant), damaged/short receipt rules, 5 return-problem tips, and 7 storage techniques.",
+          highlights: ["3 Warehouse Types", "7 Storage Techniques", "6 Practice Questions"]
+        },
+        {
+          id: "3.3.1",
+          hash: "topic-3-3-1",
+          unitNumber: "Unit 3.3",
+          unitTitle: "Unit 3.3 - Sorting and Segregation of Raw Materials",
+          unitObjectives: [
+            "1. Discuss the process of sorting and segregation of raw materials at In-plant warehouse"
+          ],
+          number: "3.3.1",
+          title: "Steps to be Performed for Sorting of Goods as per Standard Operating Procedure (SOP)",
+          pdfPages: "Pages 56–57",
+          shortDesc: "Complete 9-step SOP for sorting raw materials, 6 categorisation criteria (type, size, storage requirement, priority, department allocation, FIFO/FEFO), and colour-coded tagging.",
+          highlights: ["9-Step Sorting SOP", "FIFO / FEFO Rules", "5 Practice Questions"]
+        },
+        {
+          id: "3.3.2",
+          hash: "topic-3-3-2",
+          unitNumber: "Unit 3.3",
+          unitTitle: "Unit 3.3 - Sorting and Segregation of Raw Materials",
+          unitObjectives: [
+            "1. Discuss the process of sorting and segregation of raw materials at In-plant warehouse"
+          ],
+          number: "3.3.2",
+          title: "Handling and Storing Materials in the In-Plant Warehouse",
+          pdfPages: "Pages 57–59",
+          shortDesc: "End-to-end 11-stage internal logistics sequence: preliminary inspection, damage segregation, sub-store transfer (cold vs. ambient), unpacking, racking, waste disposal, WMS logging, containment zone, and daily report.",
+          highlights: ["11 Handling Stages", "Cold vs. Ambient", "5 Practice Questions"]
+        },
+        {
+          id: "3.4.1",
+          hash: "topic-3-4-1",
+          unitNumber: "Unit 3.4",
+          unitTitle: "Unit 3.4 - Inventory Management",
+          unitObjectives: [
+            "1. Explain the process of inventory management.",
+            "2. Explain the processes and methods for conducting inventory counts and cross-checking against digital or written records."
+          ],
+          number: "3.4.1",
+          title: "Inventory Management",
+          pdfPages: "Pages 60–61",
+          shortDesc: "3 inventory types (Raw Material, WIP, Finished Goods), Ordering Cost vs. Carrying Cost, 50–80% asset share, 6 fundamental objectives, and 7 core activities.",
+          highlights: ["50–80% Assets", "Ordering vs. Carrying Cost", "5 Practice Questions"]
+        },
+        {
+          id: "3.4.2",
+          hash: "topic-3-4-2",
+          unitNumber: "Unit 3.4",
+          unitTitle: "Unit 3.4 - Inventory Management",
+          unitObjectives: [
+            "1. Explain the process of inventory management.",
+            "2. Explain the processes and methods for conducting inventory counts and cross-checking against digital or written records."
+          ],
+          number: "3.4.2",
+          title: "Inventory Counting and Quality Maintenance in the Warehouse",
+          pdfPages: "Pages 61–62",
+          shortDesc: "9 standard counting & quality verification practices: inventory sheets, barcode/RFID vs. manual counts, WMS reconciliation, label inspection, spot checks, audit cross-checks, and pest hygiene.",
+          highlights: ["9 Counting Steps", "Spot & Audit Checks", "5 Practice Questions"]
+        },
+        {
+          id: "3.5.1",
+          hash: "topic-3-5-1",
+          unitNumber: "Unit 3.5",
+          unitTitle: "Unit 3.5 - Warehouse Maintenance",
+          unitObjectives: [
+            "1. Discuss cleaning and maintenance of Warehouse",
+            "2. Discuss pest control activity"
+          ],
+          number: "3.5.1",
+          title: "Warehouse Cleaning",
+          pdfPages: "Pages 64–65",
+          shortDesc: "Why grit and dirt harm MHE, the 2 parts of cleaning, 7 cleaning steps, 4 inherent benefits of a clean warehouse, and 3 reasons firms hire professional cleaning services.",
+          highlights: ["2 Cleaning Parts", "7 Cleaning Steps", "5 Practice Questions"]
+        },
+        {
+          id: "3.5.2",
+          hash: "topic-3-5-2",
+          unitNumber: "Unit 3.5",
+          unitTitle: "Unit 3.5 - Warehouse Maintenance",
+          unitObjectives: [
+            "1. Discuss cleaning and maintenance of Warehouse",
+            "2. Discuss pest control activity"
+          ],
+          number: "3.5.2",
+          title: "Pest Control",
+          pdfPages: "Pages 65–66",
+          shortDesc: "Common warehouse pests (birds, rats, cockroaches, stored product pests), 5 pest control steps, 5 principles to prevent pest losses, and 5 core benefits.",
+          highlights: ["5 Pest Steps", "5 Loss-Prevention Principles", "4 Practice Questions"]
+        },
+        {
+          id: "summary",
+          hash: "topic-summary",
+          unitNumber: "Summary & Exercise",
+          unitTitle: "Chapter 3 Summary, Flashcards & Practice Exercise",
+          unitObjectives: [
+            "Review the complete Module 3 Chapter Summary (Page 68).",
+            "Practice with 14 key-term flashcards, the official 12-item Handbook Exercise (MCQs, Fill in the Blanks, True/False on pages 68–69), and a 20-question Mixed Chapter Test."
+          ],
+          number: "Summary & Exercise",
+          title: "Chapter Summary, Flashcards & Handbook Exercise",
+          pdfPages: "Pages 68–69",
+          shortDesc: "Official LSC Participant Handbook Summary plus 14 flashcards, 12 Handbook Exercise items (MCQs, Blanks, T/F), and a 20-question Mixed Chapter Test.",
+          highlights: ["14 Flashcards", "Handbook Exercise (12 items)", "20-Q Mixed Chapter Test"]
+        }
+      ];
+
+      const PRINCIPLES_10 = [
+        ["1. Planning", "Deployed at the design stage where need, strategic objective, performance measures, systems, and technologies are decided with cross-team collaboration (including external partners/consultants)."],
+        ["2. Standardization", "Scalability and range achieved by standardizing material handling methods, equipment, controls, and software to perform in different situations and environments."],
+        ["3. Work", "Process designed to be extremely simple to operate by shortening, combining, and eradicating unnecessary movements to boost productivity."],
+        ["4. Ergonomics", "Resources using MHE and systems must be able to operate safely and efficiently while excluding repetitive tasks."],
+        ["5. Unit Load", "Consolidating loads on pallets, containers, or totes as a unit load removes monotonous tasks and improves efficiency."],
+        ["6. Utilization of Space", "Because warehouse space is always constrained, keeping areas clutter-free and organized maximizes storage density."],
+        ["7. System", "Coordination between material movement and storage across receiving, inspection, storage, manufacturing, packing, and unitizing so all processes work in sync."],
+        ["8. Environment", "Effective use of power and energy while keeping potential environmental impact in mind."],
+        ["9. Automation", "Incorporate automation as much as possible to improve efficiency substantially."],
+        ["10. Life-cycle costs", "Calculate all costs of every equipment item in the system: installations, capital investments, set up, software, training, testing, maintenance, and disposal."]
+      ];
+
+      const SORTING_FLOW = [
+        ["📋", "1–2. Plan & Prep", "Refer to goods receipt / picklist (SKUs, batches, storage needs) and prepare a clean, marked sorting area with bins, scanners, and SOP charts."],
+        ["🔎", "3. Verify Items", "Check product name, description, SKU, quantity, packaging condition, and visible damage against documents; report discrepancies first."],
+        ["🏷️", "4–5. Categorise & Separate", "Sort by SOP criteria (type, size, cold/ambient, fast/slow, department, FIFO/FEFO) using colour tags; isolate fragile, hazardous, or perishable items."],
+        ["🚜", "6–7. Move & Label", "Use safe MHE (hand trucks, dollies, forklifts) for heavy goods; label each group clearly and log in warehouse register, WMS, or barcode system."],
+        ["🏬", "8–9. Store & Report", "Transfer to designated racks/bins based on layout and safety norms; report completion and update inventory records."]
+      ];
+
+      const INPLANT_FLOW = [
+        ["👀", "1–2. Preliminary Check", "Use supervisor goods movement checklist to spot tears, dents, punctures, or leaks before moving; segregate and photograph damaged stock in holding area."],
+        ["🚜", "3–4. Transport & Sub-Stores", "Select proper MHE following speed/pathway rules; send temperature-sensitive items to cold storage and general goods to ambient storage."],
+        ["📦", "5–7. Unpack, Store & Re-Check", "Open safely with safety cutters, sort contents, load pallets/racks per FIFO & load limits, and check for secondary damage or hidden spills."],
+        ["♻️", "8–9. Waste & WMS Entry", "Dispose/recycle cardboard, thermocol, bubble wrap, and shrink film per SOP; record quantity, weight, and volume into scanners/WMS."],
+        ["🚧", "10–11. Quarantine & Report", "Move damaged items (with codes & estimates) to containment/quarantine zone (rework/return/dispose) and submit end-of-shift Daily Report."]
+      ];
+
+      const FLASHCARDS = [
+        ["Material Handling", "Process of movement, storage, protection, and control of materials from receipt through manufacturing, distribution, consumption, and disposal."],
+        ["Bulk Material Handling", "MHE for large quantities of loose materials (coal, grains, ores, minerals): conveyor belts, screw conveyors, bucket elevators, silos."],
+        ["Unit Material Handling", "MHE for discrete items (boxes, bags, crates): forklifts, pallet jacks, conveyors, and AGVs."],
+        ["Engineered Systems", "Customized material handling automation such as AS/RS, sortation systems, and robotic handling systems."],
+        ["Bar Code / QR Code / RFID", "Identification and tracking technologies used to track goods while in store or movement inside the factory."],
+        ["Field Warehouse", "Centrally located facility servicing wholesalers and retailers by bringing together and distributing products from different plants."],
+        ["Bonded Warehouse", "Government-licensed public warehouse near docks controlled by customs authorities to store imported goods until customs duty is paid."],
+        ["In-plant Warehouse", "Manufacturer's own warehouse inside or near the plant needed due to demand volatility and product variety."],
+        ["Cross-docking", "Storage technique transferring goods directly from incoming to outgoing trucks without storing them in between."],
+        ["FIFO / FEFO", "First-In-First-Out / First-Expiry-First-Out inventory rotation rules to prevent waste and protect shelf life."],
+        ["Containment (Quarantine) Zone", "Isolated warehouse area holding damaged or non-conforming goods until rework, supplier return, or safe disposal is decided."],
+        ["Ordering vs. Carrying Cost", "Ordering cost is incurred when placing orders; carrying/holding cost is incurred storing and handling stock in the warehouse."],
+        ["Inventory Asset Share", "Inventory typically accounts for 50–80% of an organization's total current assets."],
+        ["Pest Prevention Early Warning", "Cross-functional internal warehouse task force trained to detect early traces and evidence of pest attacks."]
+      ];
+
+      const HANDBOOK_MCQS = [
+        {
+          q: "1) Which is the principle deployed at the design stage:",
+          options: ["a) Standardization", "b) Work", "c) Planning", "d) Ergonomics"],
+          ans: 2,
+          exp: "Unit 3.1.1 Principle 1: Planning is deployed at the design stage where need, strategic objective, and performance measures are decided."
+        },
+        {
+          q: "2) Type of equipment is used to handle large quantities of loose materials such as coal, grains, ores, and minerals are called:",
+          options: ["a) Unit material handling equipment", "b) Bulk material handling equipment", "c) Engineered systems", "d) Storage and handling equipment"],
+          ans: 1,
+          exp: "Unit 3.1.2: Bulk material handling equipment handles large quantities of loose materials such as coal, grains, ores, and minerals."
+        },
+        {
+          q: "3) The process of movement, storage, protection, and control of materials throughout the different functions of warehouse is called:",
+          options: ["a) Material handling", "b) Inventory Management", "c) Reorder Level", "d) Transportation management"],
+          ans: 0,
+          exp: "Unit 3.1.1 Definition: Material handling is the process of movement, storage, protection, and control of materials."
+        },
+        {
+          q: "4) The diverse range of tools, vehicles, storage units, and accessories that are used to transport, store, and manage materials in a warehouse is called:",
+          options: ["a) Logistics", "b) Transportation", "c) Material Handling equipment", "d) None of the above"],
+          ans: 2,
+          exp: "Unit 3.1.2 Definition: Material handling equipment (MHE) refers to a diverse range of tools, vehicles, storage units, and accessories."
+        }
+      ];
+
+      const HANDBOOK_FIBS = [
+        {
+          prompt: "1. ____________ is fundamentally defined as the stock of good possessed by an organization.",
+          accept: ["inventory"],
+          canonical: "Inventory",
+          exp: "Unit 3.4.1 Opening sentence: Inventory is fundamentally defined as the stock of good possessed by an organization."
+        },
+        {
+          prompt: "2. _____________ involves predicting future demand for a product or material, based on historical data, market trends, and other factors.",
+          accept: ["forecasting demand", "demand forecasting"],
+          canonical: "Forecasting demand",
+          exp: "Unit 3.4.1 Activity 1: Forecasting demand involves predicting future demand based on historical data, market trends, and other factors."
+        },
+        {
+          prompt: "3. ____________ is the level of stock which is always maintained in the warehouse.",
+          accept: ["safety stock", "minimum inventory level", "minimum level", "minimum stock"],
+          canonical: "Safety stock",
+          exp: "Unit 3.4.1 Activity 2: Setting minimum/safety stock levels ensures buffer inventory is always maintained in the warehouse."
+        },
+        {
+          prompt: "4. ____________ in a warehouse is crucial to maintain a clean, healthy, and safe environment.",
+          accept: ["pest control", "warehouse cleaning", "cleaning"],
+          canonical: "Pest control",
+          exp: "Unit 3.5.2 Opening sentence: Pest control in a warehouse is crucial to maintain a clean, healthy, and safe environment."
+        }
+      ];
+
+      const HANDBOOK_TF = [
+        { q: "1. Transport equipment are used to transfer the material within the plant, warehouse, or facility.", ans: 0, exp: "True — Unit 3.1.2 Category 1: Transport equipment transfers material within the plant, warehouse, or facility." },
+        { q: "2. Every inplant warehouse has a receiving area for the receipt of raw material.", ans: 0, exp: "True — Goods receipt is the first fundamental warehouse task and where preliminary inspection begins." },
+        { q: "3. Quality assurance is a part of the quality management that focusses on fulfilling the quality requirements.", ans: 0, exp: "True — Following SOPs, quality checks, and contamination controls helps fulfil quality requirements." },
+        { q: "4. Planning involves setting quality goals, developing quality standards, and creating a quality assurance plan.", ans: 0, exp: "True — Design-stage planning sets objectives, performance measures, standards, and operating systems." }
+      ];
+
+      /* ================= TOPIC-WISE PRACTICE QUESTIONS (45 QUESTIONS) ================= */
+      const TF_OPTS = ["True", "False"];
+      const M3_Q = [
+        // 3.1.1 (5)
+        ["3.1.1", "Which basic formula summarizes good material handling?", ["Lowest price at any location", "Right material, right quantity, at right location", "Manual lifting without equipment", "Only automated storage"], 1, "Unit 3.1.1 characteristics: Basics such as right material in right quantity at right location should be followed."],
+        ["3.1.1", "How many principles of material handling are defined in Unit 3.1.1?", ["Six", "Eight", "Ten", "Twelve"], 2, "Unit 3.1.1 defines ten important material handling principles."],
+        ["3.1.1", "Consolidating boxes onto pallets, containers, or totes reflects which material handling principle?", ["Unit Load", "Work", "Environment", "Life-cycle costs"], 0, "Principle 5 (Unit Load): Loads consolidated on pallets, containers, or totes remove monotonous tasks and make work efficient."],
+        ["3.1.1", "Which principle ensures equipment can be operated safely and efficiently by workers without repetitive strain?", ["Ergonomics", "Automation", "Space Utilization", "Planning"], 0, "Principle 4 (Ergonomics): Resources using MHE should do so efficiently and safely, excluding repetitive tasks."],
+        ["3.1.1", "Life-cycle costs only include the initial purchase price of a forklift.", TF_OPTS, 1, "False — Principle 10 covers installations, capital investments, set up, software, training, testing, maintenance, and disposal."],
+
+        // 3.1.2 (5)
+        ["3.1.2", "Forklifts, pallet jacks, and AGVs moving discrete boxes, bags, or crates belong to:", ["Bulk material handling equipment", "Unit material handling equipment", "Cold storage", "Bonded racks"], 1, "Unit 3.1.2: Unit material handling equipment handles discrete or individual items such as boxes, bags, and crates."],
+        ["3.1.2", "AS/RS, sortation systems, and robotic handling systems are examples of:", ["Bulk equipment", "Engineered systems", "Identification devices", "Hand trolleys"], 1, "Unit 3.1.2: Engineered systems are customized MHE systems such as AS/RS, sortation systems, and robotic systems."],
+        ["3.1.2", "In Fig. 3.1.1 (Bar Code), what do the labeled segments represent?", ["Country Code, Company Code, Product Code, and Control Code", "Invoice, PO, and GRN only", "FIFO and FEFO dates", "Rack height and weight"], 0, "Fig. 3.1.1 explicitly labels Country Code, Company Code, Product Code, and Control Code."],
+        ["3.1.2", "Which MHE category ensures efficient storage and access using racks, shelves, bins, drawers, mezzanines, and pallet inverters?", ["Storage", "Bulk transport", "Unitizing", "Identification"], 0, "Unit 3.1.2 Category 2 (Storage): Includes racks, stacking systems, shelves, bins, drawers, mezzanines, and pallet inverters."],
+        ["3.1.2", "Bar codes, QR codes, and RFID are used under Identification and Tracking to monitor goods in store or in movement.", TF_OPTS, 0, "True — Unit 3.1.2 Category 4: Identification and tracking."],
+
+        // 3.2.1 (6)
+        ["3.2.1", "Which type of warehouse is government-licensed near docks to store imported goods before customs duty is paid?", ["Field warehouse", "Bonded warehouse", "In-plant warehouse", "Retail showroom"], 1, "Unit 3.2.1 Type 2: Bonded warehouses are licensed near docks, controlled by customs, and goods leave only after duty is paid."],
+        ["3.2.1", "A central warehouse serving wholesalers and retailers by bringing products from different plants together is a:", ["Field Warehouse", "Bonded Warehouse", "Quarantine Yard", "Cross-dock"], 0, "Unit 3.2.1 Type 1: Field Warehouses service wholesalers and retailers centrally."],
+        ["3.2.1", "When goods arrive damaged or short at the receipt section, how is the matter settled with the supplier?", ["Ignored until year-end", "Supervisor refuses or notes feedback, supplier is informed, settled via re-delivery or credit note", "Associate throws damaged goods away", "Driver pays cash personally"], 1, "Unit 3.2.1 p. 54: Settled with either a correct re-delivery or a credit note for the shortage amount."],
+        ["3.2.1", "Which storage technique moves goods directly from incoming to outgoing trucks without storing them in between?", ["Bulk storage", "Cross-docking", "FIFO racking", "Mezzanine stacking"], 1, "Unit 3.2.1 p. 54: Cross-docking transfers goods directly from incoming to outgoing trucks without storing them in between."],
+        ["3.2.1", "Why is FIFO (First In, First Out) important in warehouse storage?", ["To keep old stock forever", "To monitor shelf life, consume older stock first, avoid waste and ensure quality", "To skip quality checks", "To slow dispatch"], 1, "Unit 3.2.1 Shelf life and FIFO: Ensures products with limited shelf life are consumed first to avoid waste."],
+        ["3.2.1", "Tags on the raw material receipt should be thrown away immediately before verifying returns.", TF_OPTS, 1, "False — p. 54 Tips: The tags on the raw material receipt should be retained along with identity proofs to minimize return problems."],
+
+        // 3.3.1 (5)
+        ["3.3.1", "What is Step 1 of sorting goods as per Standard Operating Procedure (SOP)?", ["Load pallets onto top racks", "Refer to the Receiving or Pick List provided by supervisor or system", "Turn off barcode scanners", "Discard SOP charts"], 1, "Unit 3.3.1 Step 1: Refer to the goods receipt document, picklist, or inventory checklist first."],
+        ["3.3.1", "In Step 3, what should happen if a discrepancy between physical stock and documentation is found?", ["Continue sorting anyway", "Report any discrepancy to the supervisor before proceeding", "Edit the supplier invoice", "Hide extra pieces"], 1, "Unit 3.3.1 Step 3: Any discrepancy must be reported to the supervisor before proceeding."],
+        ["3.3.1", "Why are colour-coded labels or tags used in Step 4 (Categorise Goods)?", ["Only for decoration", "To help identify and distinguish between SOP categories cleanly", "To hide expiry dates", "To replace barcode scanning"], 1, "Unit 3.3.1 Step 4 (p. 57): Proper colour-coded labels or tags help identify and distinguish categories."],
+        ["3.3.1", "Fragile items, hazardous chemicals, and temperature-sensitive goods must be:", ["Mixed with ambient cartons", "Sorted and stored separately with clear marking and SOP precautions", "Stacked underneath heavy drums", "Sent without labels"], 1, "Unit 3.3.1 Step 5: Handle Fragile, Hazardous, or Perishable Items Separately."],
+        ["3.3.1", "Steps 8 and 9 conclude SOP sorting by transferring sorted goods to designated storage areas and reporting completion to update inventory records.", TF_OPTS, 0, "True — Steps 8 and 9 complete the 9-step sorting SOP."],
+
+        // 3.3.2 (5)
+        ["3.3.2", "When must the preliminary visual inspection of incoming packages for tears, dents, or leakage take place?", ["A week after putaway", "Upon arrival, before any material is moved further into the warehouse", "Only during annual audit", "After packaging waste disposal"], 1, "Unit 3.3.2 p. 58: Preliminary inspection is conducted before any material is moved further into the warehouse."],
+        ["3.3.2", "Inside an in-plant warehouse, temperature-sensitive chemicals and pharmaceuticals are routed to ______, while general non-perishables go to ______.", ["Open yard / Dock", "Cold storage units / Ambient areas", "Ambient areas / Containment zone", "Restrooms / Bay 1"], 1, "Unit 3.3.2 Segregation and Movement to Designated Sub-Stores (p. 58)."],
+        ["3.3.2", "What tool does the handbook recommend for opening crates and boxes safely during unpacking?", ["Sharp unguarded razor", "Safety cutters", "Forklift tines", "Hammer only"], 1, "Unit 3.3.2 Unpacking and Sorting: Crates and boxes are carefully opened using tools like safety cutters."],
+        ["3.3.2", "Why must leftover cardboard, thermocol, bubble wrap, shrink film, and pallets be removed and disposed/recycled per SOP?", ["Maintains hygiene, prevents clutter accidents, and promotes environmental responsibility", "To sell them informally", "To block fire exits", "Because WMS requires garbage weight"], 0, "Unit 3.3.2 Disposal of Packaging Waste (p. 59)."],
+        ["3.3.2", "Where is damaged stock kept isolated from main inventory until rework, supplier return, or safe disposal is decided?", ["Dispatch bay", "Designated containment or quarantine zone", "Loading dock", "Ambient shelf A1"], 1, "Unit 3.3.2 Reporting Damaged Quantities and Moving to Containment Area (p. 59)."],
+
+        // 3.4.1 (5)
+        ["3.4.1", "What are the three basic types of inventory in an organization?", ["Fixed, variable, sunk", "Raw material, Work in Progress (WIP), and Finished Goods", "Domestic, export, bonded", "Fast, medium, broken"], 1, "Unit 3.4.1 (p. 60): Three basic types — Raw material, Work in Progress, and Finished Goods inventory."],
+        ["3.4.1", "What percentage of an organization's total current assets does inventory typically represent?", ["5–10%", "20–30%", "50–80%", "95–100%"], 2, "Unit 3.4.1 (p. 60): Generally, the inventory component is 50–80% of the total current assets."],
+        ["3.4.1", "Costs incurred while placing orders for raw material or products are called ______ costs, while storage and handling expenses in the warehouse are ______ costs.", ["Carrying / Ordering", "Ordering / Carrying (holding)", "Opportunity / Marketing", "Depreciation / Shipping"], 1, "Unit 3.4.1: Ordering cost vs. Carrying (holding) cost."],
+        ["3.4.1", "Setting minimum and maximum stock levels relies on which factors?", ["Demand variability, lead times, and safety stock requirements", "Paint colour of the racks", "Number of delivery trucks only", "Employee shift timings"], 0, "Unit 3.4.1 Activity 2 (p. 60)."],
+        ["3.4.1", "Poor inventory management impacts working capital and can cause an opportunity loss when stock is unavailable.", TF_OPTS, 0, "True — explicitly stated on page 60."],
+
+        // 3.4.2 (5)
+        ["3.4.2", "When digital scanning methods are unavailable or inconclusive (such as loose items), how should the associate verify count?", ["Estimate visually without writing", "Perform manual counting carefully without counting twice or missing items, marking the sheet clearly", "Copy yesterday's report", "Skip loose items"], 1, "Unit 3.4.2 Manual Counting and Marking on Inventory Sheets (p. 61)."],
+        ["3.4.2", "Why do warehouses conduct random 'spot checks' during inventory counting?", ["To confirm initial counts were accurate and performed diligently", "To increase labour hours", "To replace WMS software", "Only to inspect pallets"], 0, "Unit 3.4.2 Performing Spot Checks to Confirm Accuracy (p. 62)."],
+        ["3.4.2", "Which label details must the associate verify for legibility during inventory counts?", ["Product codes, expiry dates, storage instructions, and shelf identifiers", "Supplier's home address", "Truck fuel mileage", "Guard shift Roster"], 0, "Unit 3.4.2 Checking Labels and Reporting Errors (p. 62)."],
+        ["3.4.2", "What should an associate do upon finding cracks, leaks, corrosion, or pest signs (droppings, gnaw marks) during a count?", ["Ignore them if the quantity matches", "Report immediately to supervisor, contain spillages/clean per SOP, and flag hygiene risks", "Relocate items secretly", "Cover with tape"], 1, "Unit 3.4.2 Reporting Damages & Supporting Pest Control (p. 62)."],
+        ["3.4.2", "Cross-checking primary counts against previous audit records helps spot sudden differences or unexplained losses.", TF_OPTS, 0, "True — Unit 3.4.2 Cross-Checking for Audit Accuracy (p. 62)."],
+
+        // 3.5.1 (5)
+        ["3.5.1", "What are the two sequential parts of warehouse cleaning?", ["(1) Spray chemicals first, (2) Sweep tomorrow", "(1) Clear loose grit and debris for a clear surface, then (2) Clean the floor fully", "(1) Paint walls, (2) Move racks", "(1) Flood floor, (2) Leave wet"], 1, "Unit 3.5.1 (p. 64): Clear loose grit/debris first, then clean the floor fully to get rid of dirt."],
+        ["3.5.1", "When floors are cleaned with liquids, cleaning solutions, or chemicals, why is drying quintessential?", ["To prevent slips and accidents", "To save water", "To make boxes heavier", "For barcode reflection"], 0, "Unit 3.5.1 (p. 64): Essential to dry the floor to prevent slips and avoid infrastructure/worker accidents."],
+        ["3.5.1", "Why does grit and dirt accumulation hurt warehouse equipment?", ["Makes MHE and machinery malfunction and increases repair costs", "Improves tyre grip", "Stops pest infestations", "Raises storage capacity"], 0, "Unit 3.5.1 (p. 64)."],
+        ["3.5.1", "Why do organizations often hire professional cleaning services for warehouses?", ["Expert help, a single point of contact, and cost savings vs. hiring multiple separate agencies", "To replace supervisors", "To bypass OSHA norms", "Only for restrooms"], 0, "Unit 3.5.1 (p. 65)."],
+        ["3.5.1", "A warehouse cleaning schedule should cover daily, weekly, monthly, and annual cleaning tasks.", TF_OPTS, 0, "True — Unit 3.5.1 Step 1 (p. 64)."],
+
+        // 3.5.2 (4)
+        ["3.5.2", "Which pests are highlighted as commonly found in warehouses?", ["Birds, rats, cockroaches, and stored product pests", "Only frogs", "Only stray dogs", "Fish and amphibians"], 0, "Unit 3.5.2 (p. 66): Commonly found pests include birds, rats, cockroaches, and stored product pests."],
+        ["3.5.2", "Why is stock rotation listed as Principle 1 for preventing pest losses?", ["Stagnant untouched inventory attracts pests easily", "Rotated boxes weigh less", "Rotation eliminates entry doors", "It replaces pesticides"], 0, "Unit 3.5.2 Principle 1 (p. 66): Stagnant inventory attracts pests easily."],
+        ["3.5.2", "What is the purpose of an 'Early Warning System' in warehouse pest control (Principle 4)?", ["Sound a siren for trucks", "Deploy a trained cross-functional internal task force to spot early signs, traces, and evidence of pest attacks", "Automate billing", "Turn off dock lights"], 1, "Unit 3.5.2 Principle 4 (p. 66)."],
+        ["3.5.2", "Organizing pipes and wires helps discourage pest nesting and travel pathways toward stored inventory.", TF_OPTS, 0, "True — Unit 3.5.2 Principle 3 (p. 66)."]
+      ];
+
+      /* ================= ROUTING STATE ================= */
+      function parseViewFromHash() {
+        const h = (window.location.hash || "").replace(/^#/, "");
+        if (!h || h === "index") return "index";
+        const found = TOPICS.find((t) => t.hash === h);
+        return found ? found.hash : "index";
+      }
+
+      let currentView = parseViewFromHash();
+      let activeTimers = [];
+
+      function clearFlowTimers() {
+        activeTimers.forEach((id) => clearInterval(id));
+        activeTimers = [];
+      }
+
+      function navigateTo(viewHash) {
+        currentView = viewHash;
+        try {
+          history.pushState(null, "", "#" + viewHash);
+        } catch (e) {
+          window.location.hash = viewHash;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.body.classList.remove("mob-open");
+      }
+
+      function updateProgressUI() {
+        const total = TOPICS.length;
+        const done = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const pg = $("#pg");
+        if (pg) pg.style.width = pct + "%";
+        const lbl = $("#sbProgLbl");
+        const fill = $("#sbProgFill");
+        if (lbl) lbl.textContent = done + " / " + total + " (" + pct + "%)";
+        if (fill) fill.style.width = pct + "%";
+
+        const idxLbl = $("#idxProgText");
+        const idxPct = $("#idxProgPct");
+        if (idxLbl) idxLbl.textContent = done + " of " + total + " topics completed";
+        if (idxPct) idxPct.textContent = pct + "%";
+
+        buildSidebar();
+      }
+
+      function toggleTopicDone(topicId, checked) {
+        if (checked) {
+          savedState.done[topicId] = true;
+        } else {
+          delete savedState.done[topicId];
+        }
+        persistProgress();
+        updateProgressUI();
+      }
+
+      /* ================= INTERACTIVE ANIMATED FLOW BUILDER ================= */
+      function buildAnimatedFlow(title, tagText, steps) {
+        const w = H("div", "section-card");
+        w.innerHTML =
+          '<div class="flow-header">' +
+          '  <div><h3 style="margin:0 0 4px">' + title + '</h3><span class="tag ex">' + tagText + '</span><small style="color:var(--mut)">Click any stage or use controls</small></div>' +
+          '  <div class="flow-controls">' +
+          '    <button type="button" class="flow-btn" data-act="prev">◀ Prev</button>' +
+          '    <button type="button" class="flow-btn primary" data-act="play">⏸ Pause</button>' +
+          '    <button type="button" class="flow-btn" data-act="next">Next ▶</button>' +
+          "  </div>" +
+          "</div>";
+
+        const fl = H("div", "fl");
+        const fi = H("p", "fi", steps[0][2]);
+        let idx = 0;
+        let playing = true;
+
+        const nodes = steps.map((st, j) => {
+          const n = H("div", "nd", "<i>" + st[0] + "</i><b>" + st[1] + "</b>");
+          n.onclick = () => selectStep(j);
+          fl.append(n);
+          if (j < steps.length - 1) fl.append(H("span", "ar", "➜"));
+          return n;
+        });
+
+        function selectStep(j) {
+          idx = (j + steps.length) % steps.length;
+          nodes.forEach((n, y) => n.classList.toggle("on", y === idx));
+          fi.style.opacity = "0.4";
+          fi.textContent = steps[idx][2];
+          requestAnimationFrame(() => { fi.style.opacity = "1"; });
+        }
+
+        selectStep(0);
+        const timer = setInterval(() => {
+          if (playing) selectStep(idx + 1);
+        }, 3000);
+        activeTimers.push(timer);
+
+        const playBtn = w.querySelector('[data-act="play"]');
+        w.querySelector('[data-act="prev"]').onclick = () => selectStep(idx - 1);
+        w.querySelector('[data-act="next"]').onclick = () => selectStep(idx + 1);
+        playBtn.onclick = () => {
+          playing = !playing;
+          playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+        };
+
+        w.append(fl, fi);
+        return w;
+      }
+
+      /* ================= SIDEBAR (UNIFIED WITH MODULES 1 & 2) ================= */
+      function buildSidebar() {
+        const sb = $("#sb");
+        sb.innerHTML = "";
+
+        sb.append(
+          H(
+            "div",
+            "sb-book-meta",
+            "<strong>LSC Participant Handbook</strong><span>Module 3 · Ref: LSC/N3205<br>LSC/Q3201 · v2.0 · NSQF Level 3</span>"
+          )
+        );
+
+        const nav = H("div", "sb-nav");
+
+        const idxBtn = H(
+          "button",
+          "nav-item" + (currentView === "index" ? " active" : ""),
+          "<span>🏠 Module 3 Index</span>"
+        );
+        idxBtn.type = "button";
+        idxBtn.onclick = () => navigateTo("index");
+        nav.append(idxBtn);
+
+        let lastUnit = "";
+        TOPICS.forEach((t) => {
+          if (t.unitNumber !== lastUnit) {
+            nav.append(H("div", "sb-group-lbl", t.unitNumber));
+            lastUnit = t.unitNumber;
+          }
+          const isDone = !!savedState.done[t.id];
+          const btn = H(
+            "button",
+            "nav-item sb-nav-item" + (currentView === t.hash ? " active" : ""),
+            "<span>" + (t.id === "summary" ? "📝 " : t.number + " · ") + t.title + "</span>" +
+            (isDone ? '<span class="sb-done-mark">✓</span>' : "")
+          );
+          btn.type = "button";
+          btn.onclick = () => navigateTo(t.hash);
+          nav.append(btn);
+        });
+
+        nav.append(H("div", "sb-group-lbl", "Switch Module / Book"));
+        const m1Link = H("a", "nav-item", "<span>← Module 1 (Chapter 1)</span>");
+        m1Link.href = "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html";
+        nav.append(m1Link);
+
+        const m2Link = H("a", "nav-item", "<span>← Module 2 (Chapter 2)</span>");
+        m2Link.href = "Module_2_Loading_Unloading_and_Receiving.html";
+        nav.append(m2Link);
+
+        const hbLink = H("a", "nav-item", "<span>📚 Back to Handbook</span>");
+        hbLink.href = "index.html#learning-hub/lsc-q3201";
+        nav.append(hbLink);
+
+        sb.append(nav);
+
+        const total = TOPICS.length;
+        const done = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        const progCard = H(
+          "div",
+          "sb-progress-card",
+          '<div class="sb-progress-head"><span>Module 3 Progress</span><span id="sbProgLbl">' + done + " / " + total + " (" + pct + '%)</span></div>' +
+          '<div class="sb-progress-bar"><div class="sb-progress-fill" id="sbProgFill" style="width:' + pct + '%"></div></div>' +
+          '<button type="button" class="sb-reset-btn" id="resetMod3Btn">Reset Module 3 Progress</button>'
+        );
+        progCard.querySelector("#resetMod3Btn").onclick = () => {
+          savedState.done = {};
+          persistProgress();
+          updateProgressUI();
+          render();
+        };
+        sb.append(progCard);
+      }
+
+      /* ================= TOPIC PREV/NEXT BAR ================= */
+      function buildNavStrip(topicIdx) {
+        const prev = topicIdx > 0 ? TOPICS[topicIdx - 1] : null;
+        const next = topicIdx < TOPICS.length - 1 ? TOPICS[topicIdx + 1] : null;
+
+        const bar = H("div", "topic-nav-bar");
+        const left = H("div", "topic-nav-group");
+        const backIdx = H("button", "nav-pill-btn", "← Back to Module 3 Index");
+        backIdx.type = "button";
+        backIdx.onclick = () => navigateTo("index");
+
+        const backHb = H("a", "nav-pill-btn", "📚 Handbook");
+        backHb.href = "index.html#learning-hub/lsc-q3201";
+
+        const mod1Btn = H("a", "nav-pill-btn", "Module 1");
+        mod1Btn.href = "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html";
+
+        const mod2Btn = H("a", "nav-pill-btn", "← Module 2");
+        mod2Btn.href = "Module_2_Loading_Unloading_and_Receiving.html";
+
+        left.append(backIdx, backHb, mod1Btn, mod2Btn);
+
+        const right = H("div", "topic-nav-group");
+        const prevBtn = H("button", "nav-pill-btn", prev ? "◀ Prev: " + prev.number : "◀ Previous Topic");
+        prevBtn.type = "button";
+        if (!prev) {
+          prevBtn.disabled = true;
+        } else {
+          prevBtn.onclick = () => navigateTo(prev.hash);
+        }
+
+        const nextBtn = H("button", "nav-pill-btn primary", next ? "Next: " + next.number + " ▶" : "Finish · Index ▶");
+        nextBtn.type = "button";
+        nextBtn.onclick = () => navigateTo(next ? next.hash : "index");
+
+        right.append(prevBtn, nextBtn);
+        bar.append(left, right);
+        return bar;
+      }
+
+      /* ================= INTERACTIVE QUIZ BUILDER ================= */
+      function buildInteractiveQuiz(heading, badgeText, qList, uidPrefix) {
+        const card = H("div", "section-card sx");
+        card.innerHTML =
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">' +
+          '  <h3 style="margin:0">' + heading + '</h3>' +
+          '  <span class="unit-badge">' + badgeText + '</span>' +
+          "</div>";
+
+        const body = H("div");
+        card.append(body);
+
+        function renderQ() {
+          let sc = 0;
+          let n = 0;
+          body.innerHTML = "";
+
+          const hd = H(
+            "div",
+            "quiz-top",
+            '<b>Score: <span class="q-sc">0 / 0</span> of ' + qList.length + '</b><button type="button" class="quiz-retry">↻ Reset Quiz</button>'
+          );
+          const scSpan = hd.querySelector(".q-sc");
+          hd.querySelector(".quiz-retry").onclick = renderQ;
+          body.append(hd);
+
+          qList.forEach((q, i) => {
+            const d = H("div", "q");
+            const rName = uidPrefix + "_" + i + "_" + Math.floor(Math.random() * 10000);
+            d.innerHTML =
+              "<b>" + (i + 1) + ". " + q[1] + "</b>" +
+              q[2].map((opt, j) => '<label><input type="radio" name="' + rName + '" value="' + j + '"><span>' + opt + "</span></label>").join("") +
+              '<button type="button" class="go">Submit</button><div class="fb"></div>';
+
+            const b = d.querySelector(".go");
+            const fb = d.querySelector(".fb");
+            b.onclick = () => {
+              const r = d.querySelector("input:checked");
+              if (!r) {
+                fb.className = "fb no";
+                fb.textContent = "Pick an option first.";
+                return;
+              }
+              const ok = Number(r.value) === q[3];
+              n++;
+              if (ok) sc++;
+              b.disabled = true;
+              d.querySelectorAll("input").forEach((x) => (x.disabled = true));
+              fb.className = "fb " + (ok ? "ok" : "no");
+              fb.textContent = (ok ? "✅ Correct. " : "❌ Not quite. Answer: " + q[2][q[3]] + ". ") + q[4];
+              scSpan.textContent = sc + " / " + n;
+            };
+            body.append(d);
+          });
+        }
+
+        renderQ();
+        return card;
+      }
+
+      /* ================= TOPIC CONTENT RENDERER ================= */
+      function renderTopicContent(topic, container) {
+        container.append(
+          H(
+            "div",
+            "section-card sx",
+            '<h3 style="margin:0 0 8px">' + topic.unitTitle + " — Unit Objectives</h3>" +
+            '<ul class="obj-list">' + topic.unitObjectives.map((o) => "<li>" + o + "</li>").join("") + "</ul>"
+          )
+        );
+
+        if (topic.id === "3.1.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Official Definition & Characteristics</span>' +
+              '<h3 style="margin:8px 0 8px">3.1.1 Introduction to Material Handling</h3>' +
+              "<p><strong>Material Handling:</strong> Material handling is defined as the process of movement, storage, protection, and control of materials throughout the different functions from receipt, manufacturing and distribution encompassing their consumption and disposal.</p>" +
+              "<p><strong>Characteristics of material handling include:</strong></p>" +
+              '<ul class="obj-list">' +
+              "  <li>Safe handling of material</li>" +
+              "  <li>Material should be efficiently handled during the different processes</li>" +
+              "  <li>It should be Cost effective</li>" +
+              "  <li>The movement of material needs to be in a timely manner</li>" +
+              "  <li>Basics such as right material in right quantity at right location should be followed</li>" +
+              "  <li>Reduce material handling damages</li>" +
+              "</ul>" +
+              "<p style='margin-top:12px'>An organization deploys a material handling system to <strong>improve customer experience, reduce inventory, shorten lead time to deliver</strong> simultaneously lowering the handling cost in manufacturing, distribution and transportation.</p>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Ten Core Principles (Pages 49–50)</span>' +
+              '<h3 style="margin:8px 0 10px">Ten Important Principles of Material Handling</h3>' +
+              '<div class="info-grid">' +
+              PRINCIPLES_10.map((p) => '<div class="info-card"><h4>' + p[0] + "</h4><p>" + p[1] + "</p></div>").join("") +
+              "</div>" +
+              '<div class="rv">⚡ Key Memory Point: Design starts with <strong>Planning</strong> (Principle 1), cuts wasted motion via <strong>Work</strong> (3), groups boxes with <strong>Unit Load</strong> (5), protects workers via <strong>Ergonomics</strong> (4), and budgets total <strong>Life-cycle costs</strong> (10).</div>'
+            )
+          );
+        }
+
+        if (topic.id === "3.1.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Definition & Classification</span>' +
+              '<h3 style="margin:8px 0 8px">3.1.2 Material Handling Equipment (MHE)</h3>' +
+              "<p><strong>Material handling equipment (MHE)</strong> refers to a diverse range of tools, vehicles, storage units, and accessories that are used to transport, store, and manage materials and products within manufacturing, distribution, and logistics facilities. MHE automates and streamlines movement of goods, reduces labor costs, increases productivity, and improves workplace safety.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Bulk material handling equipment</h4><p>Used to handle large quantities of loose materials such as coal, grains, ores, and minerals. Examples: conveyor belts, screw conveyors, bucket elevators, pneumatic conveyors, and silos.</p></div>' +
+              '  <div class="info-card"><h4>2. Unit material handling equipment</h4><p>Used to handle discrete or individual items such as boxes, bags, and crates. Examples: forklifts, pallet jacks, conveyors, and automated guided vehicles (AGVs).</p></div>' +
+              '  <div class="info-card"><h4>3. Engineered systems</h4><p>Customized material handling systems designed for a specific application or industry. Examples: automated storage and retrieval systems (AS/RS), sortation systems, and robotic material handling systems.</p></div>' +
+              '  <div class="info-card"><h4>4. Storage and handling equipment</h4><p>Used for storing and organizing materials in warehouses and distribution centers. Examples: pallet racks, cantilever racks, drive-in racks, shelving systems, pallets, and containers.</p></div>' +
+              "</div>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Functional Categories & Tracking (Page 51)</span>' +
+              '<h3 style="margin:8px 0 10px">Four Categories by Function + Bar Code &amp; QR Code</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Transport equipment</h4><p>Used to transfer material within the plant, warehouse, or facility. Examples: conveyors, automatic guided vehicles (AGV), hand trucks, pallet trucks, platform trucks, order pickers, stackers, elevators, hoppers etc.</p></li>' +
+              '  <li class="detail-item"><h4>2. Storage</h4><p>Ensures efficient storage of goods and easy access as and when required. Examples: racks, stacking systems, shelves, bins, drawers, mezzanines, pallet inverters etc.</p></li>' +
+              '  <li class="detail-item"><h4>3. Unitizing</h4><p>Creation of unit loads with the help of containers, pallets etc., including equipment to load and pack the containers.</p></li>' +
+              '  <li class="detail-item"><h4>4. Identification and tracking</h4><p>Used to track goods within the factory while in store or movement: <strong>Bar codes</strong> (encoding Country Code, Company Code, Product Code, Control Code — Fig. 3.1.1), <strong>Quick Response (QR) codes</strong> (Fig. 3.1.2), and <strong>RFID</strong>.</p></li>' +
+              "</ul>" +
+              '<div class="svg-box"><svg viewBox="0 0 700 150" fill="none">' +
+              '<rect x="14" y="14" width="320" height="122" rx="12" fill="#132b4f" stroke="#ff7a1a" stroke-width="1.5"/>' +
+              '<text x="174" y="34" text-anchor="middle" fill="#ffb15e" font-size="11.5" font-weight="800" font-family="sans-serif">FIG. 3.1.1 · BAR CODE STRUCTURE</text>' +
+              '<rect x="52" y="46" width="244" height="44" rx="4" fill="#ffffff"/>' +
+              '<g fill="#0f172a"><rect x="66" y="52" width="4" height="32"/><rect x="74" y="52" width="2" height="32"/><rect x="82" y="52" width="6" height="32"/><rect x="94" y="52" width="3" height="32"/><rect x="104" y="52" width="5" height="32"/><rect x="116" y="52" width="2" height="32"/><rect x="124" y="52" width="7" height="32"/><rect x="138" y="52" width="3" height="32"/><rect x="148" y="52" width="6" height="32"/><rect x="160" y="52" width="4" height="32"/><rect x="172" y="52" width="2" height="32"/><rect x="180" y="52" width="7" height="32"/><rect x="194" y="52" width="3" height="32"/><rect x="204" y="52" width="5" height="32"/><rect x="216" y="52" width="3" height="32"/><rect x="226" y="52" width="6" height="32"/><rect x="240" y="52" width="4" height="32"/><rect x="252" y="52" width="3" height="32"/><rect x="262" y="52" width="6" height="32"/><rect x="274" y="52" width="3" height="32"/></g>' +
+              '<text x="84" y="108" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="700" font-family="sans-serif">Country</text>' +
+              '<text x="142" y="108" text-anchor="middle" fill="#5eead4" font-size="9" font-weight="700" font-family="sans-serif">Company</text>' +
+              '<text x="210" y="108" text-anchor="middle" fill="#ffb15e" font-size="9" font-weight="700" font-family="sans-serif">Product</text>' +
+              '<text x="268" y="108" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="700" font-family="sans-serif">Control</text>' +
+              '<rect x="366" y="14" width="320" height="122" rx="12" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>' +
+              '<text x="526" y="34" text-anchor="middle" fill="#5eead4" font-size="11.5" font-weight="800" font-family="sans-serif">FIG. 3.1.2 · QR CODE &amp; RFID TRACKING</text>' +
+              '<rect x="396" y="48" width="64" height="64" rx="6" fill="#ffffff"/>' +
+              '<rect x="404" y="56" width="16" height="16" stroke="#0f172a" stroke-width="3" fill="none"/><rect x="436" y="56" width="16" height="16" stroke="#0f172a" stroke-width="3" fill="none"/><rect x="404" y="88" width="16" height="16" stroke="#0f172a" stroke-width="3" fill="none"/><rect x="428" y="80" width="8" height="8" fill="#0f172a"/><rect x="440" y="92" width="10" height="10" fill="#0f172a"/>' +
+              '<text x="568" y="68" text-anchor="middle" fill="#e2f1ff" font-size="10.5" font-weight="700" font-family="sans-serif">2D Matrix Data Storage</text>' +
+              '<text x="568" y="88" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="sans-serif">Tracks goods in store &amp; movement</text>' +
+              '<text x="568" y="108" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="700" font-family="sans-serif">Barcode · QR Code · RFID</text>' +
+              "</svg></div>"
+            )
+          );
+        }
+
+        if (topic.id === "3.2.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Definition & 7 Fundamental Tasks</span>' +
+              '<h3 style="margin:8px 0 8px">What is an In-plant Warehouse?</h3>' +
+              "<p><strong>Warehouse:</strong> A facility that includes storage, handling equipment, human resources, management resources to control and manage the different processes from receipt of material to distribution of the same.</p>" +
+              "<p><strong>Seven fundamental tasks performed in a warehouse:</strong></p>" +
+              '<div class="chip-list">' +
+              '  <span class="chip">1. Goods receipt</span><span class="chip">2. Goods verification and inspection</span><span class="chip">3. In-house transportation</span><span class="chip">4. Storage and safe keep</span><span class="chip">5. Order Management and Load planning</span><span class="chip">6. Goods dispatch</span><span class="chip">7. Information and goods flow management</span>' +
+              "</div>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Three Warehouse Types & Damaged Receipts (Pages 53–54)</span>' +
+              '<h3 style="margin:8px 0 10px">Types of Warehouses Basis Necessity</h3>' +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:180px">Warehouse Type</th><th>Official Meaning</th></tr></thead><tbody>' +
+              "  <tr><td><strong>1. Field Warehouses</strong></td><td>Wholesalers and retailers are generally serviced from a centrally located facility. Products from different plants are brought together at this facility and distributed.</td></tr>" +
+              "  <tr><td><strong>2. Bonded Warehouses</strong></td><td>Public warehouses licensed by government to store imported goods before payment of custom duty. Dock authorities own these warehouses located near docks; controlled by customs authorities, and goods can be removed only after paying custom duty.</td></tr>" +
+              "  <tr><td><strong>3. In-plant Warehouses</strong></td><td>Most manufacturers have their own warehouses (sizes may differ). Quintessential as not all production goes to market immediately — products must be stored due to demand volatility and product variety.</td></tr>" +
+              "</tbody></table></div>" +
+              '<h3 style="margin:18px 0 8px">When Goods Arrive Damaged or Short + Tips to Minimize Returns</h3>' +
+              "<p>In case of damages or short quantity received, the receipt section informs the supervisor. The supervisor has two choices: <strong>refuse to receive the product</strong>, OR <strong>make a note and share feedback with the delivery executive</strong>. In both cases, the supplier is informed and settled via a <strong>correct re-delivery</strong> or a <strong>credit note for the shortage amount</strong>.</p>" +
+              '<ul class="obj-list">' +
+              "  <li>Always check for the supplier's return policy</li>" +
+              "  <li>The tags on the raw material receipt should be retained</li>" +
+              "  <li>Keep all identity proofs for the supplier to receive returns</li>" +
+              "  <li>Communication is key for any issues during receipt</li>" +
+              "  <li>Don't delay the return of raw material in case of discrepancy</li>" +
+              "</ul>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Storage Reasons & 7 Techniques (Page 54)</span>' +
+              '<h3 style="margin:8px 0 8px">Why Raw Material Is Stored &amp; Techniques Used</h3>' +
+              "<p><strong>Five reasons for storage:</strong> Economic order quantity &amp; quantity discounts · Different varieties processed in different lots · Volatile demands · Seasonal production · Mandatory natural storage for many products.</p>" +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:200px">Storage Technique</th><th>Explanation</th></tr></thead><tbody>' +
+              "  <tr><td><strong>Shelving and racking</strong></td><td>Shelves and racks store raw materials and finished products systematically at different levels to maximize storage space.</td></tr>" +
+              "  <tr><td><strong>Pallets</strong></td><td>Consolidate loads of similar items (boxes, bags) for easy storage and transport; stacked to save space and moved via forklifts or pallet jacks.</td></tr>" +
+              "  <tr><td><strong>Storage of hazardous materials</strong></td><td>Special handling and storage per specifications to ensure worker and environmental safety; workers must be trained.</td></tr>" +
+              "  <tr><td><strong>Shelf life and FIFO</strong></td><td>Monitor shelf life and consume per the First in First Out (FIFO) principle to avoid waste and ensure quality.</td></tr>" +
+              "  <tr><td><strong>Digital technologies</strong></td><td>Innovative techniques such as <strong>eKanban, RFID, and barcode scanning</strong> automate tracking, improve inventory accuracy, and ensure compliance.</td></tr>" +
+              "  <tr><td><strong>Cross-docking</strong></td><td>Transferring goods directly from incoming to outgoing trucks without storing them in between.</td></tr>" +
+              "  <tr><td><strong>Bulk storage</strong></td><td>Storing large quantities of materials in bulk containers such as tanks or silos.</td></tr>" +
+              "</tbody></table></div>"
+            )
+          );
+        }
+
+        if (topic.id === "3.3.1") {
+          container.append(buildAnimatedFlow("9-Step Sorting Process Overview (SOP)", "Pages 56–57", SORTING_FLOW));
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Complete 9-Step SOP</span>' +
+              '<h3 style="margin:8px 0 10px">3.3.1 Steps for Sorting of Goods as per Standard Operating Procedure</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Refer to the Receiving or Pick List</h4><p>Refer to the goods receipt document, picklist, or inventory checklist provided by supervisor/system showing SKUs, batch numbers, quantities, product types, storage conditions, and special handling instructions.</p></li>' +
+              '  <li class="detail-item"><h4>2. Prepare the Sorting Area</h4><p>Designate and clean the area, keep free from obstructions, clearly marked, equipped with bins, crates, labels, trolleys, scanners, marking pens, and SOP reference charts.</p></li>' +
+              '  <li class="detail-item"><h4>3. Verify Items Against Documentation</h4><p>Visually check product name, description, SKU/item code, quantity, packaging condition, and visible damage. Report any discrepancy to supervisor before proceeding.</p></li>' +
+              '  <li class="detail-item"><h4>4. Categorise Goods Based on Defined Criteria</h4><p>Sort per SOP criteria: <strong>Product type</strong> (raw materials, components, consumables) · <strong>Size or weight</strong> · <strong>Storage requirement</strong> (cold, flammable, ambient) · <strong>Usage priority</strong> (fast-moving, slow-moving) · <strong>Production line/department allocation</strong> · <strong>FIFO/FEFO sequence</strong>. Proper <strong>colour-coded labels or tags</strong> distinguish categories.</p></li>' +
+              '  <li class="detail-item"><h4>5. Handle Fragile, Hazardous, or Perishable Items Separately</h4><p>Sort and store fragile items, chemicals, temperature-sensitive goods, or short shelf-life items separately with clear marking and safety precautions.</p></li>' +
+              '  <li class="detail-item"><h4>6. Use Material Handling Equipment (MHE) if Required</h4><p>Move bulky or heavy items using hand trucks, dollies, or forklifts following safe operating practices to avoid injury or product damage.</p></li>' +
+              '  <li class="detail-item"><h4>7. Label and Document the Sorted Goods</h4><p>Label each category clearly with product name, batch number, storage zone, and quantity; enter details into warehouse register, inventory software, or barcode system.</p></li>' +
+              '  <li class="detail-item"><h4>8. Transfer Sorted Goods to Designated Storage Areas</h4><p>Place onto assigned storage racks, bins, or holding areas based on warehouse layout, access frequency, safety norms, and capacity utilization.</p></li>' +
+              '  <li class="detail-item"><h4>9. Report Completion and Update Records</h4><p>Report status plus any shortages, damages, or unusual observations to the supervisor/team lead, and update inventory records accordingly.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "3.3.2") {
+          container.append(buildAnimatedFlow("In-Plant Stock Handling Pipeline (11 Stages)", "Pages 57–59", INPLANT_FLOW));
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Detailed 11-Stage Execution Guide</span>' +
+              '<h3 style="margin:8px 0 10px">3.3.2 Handling and Storing Materials in the In-Plant Warehouse</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Conducting Preliminary Inspection</h4><p>Use the supervisor goods movement checklist (product names, batch numbers, quantities, packaging types, handling rules) and visually check every package for tears, dents, punctures, leakage, or watermarks before moving further.</p></li>' +
+              '  <li class="detail-item"><h4>2. Reporting Damages and Segregating Affected Goods</h4><p>Report findings immediately; segregate damaged packages to a designated holding area, mark/tag clearly, and take photos/notes for vendor claims or quality assessment.</p></li>' +
+              '  <li class="detail-item"><h4>3. Transporting Goods to the Internal Warehouse</h4><p>Select appropriate MHE (forklifts, pallet jacks, hand trolleys, dollies) by size, weight, and nature while following speed limits and pathway rules.</p></li>' +
+              '  <li class="detail-item"><h4>4. Segregation and Movement to Designated Sub-Stores</h4><p>Temperature-sensitive items (chemicals, pharmaceuticals, certain food products) move to controlled <strong>cold storage units</strong>; non-perishables or general-purpose items go to <strong>ambient areas</strong>.</p></li>' +
+              '  <li class="detail-item"><h4>5. Unpacking and Sorting of Goods</h4><p>Carefully open crates and boxes using tools like <strong>safety cutters</strong>, verify contents against packing list, and sort into raw materials, semi-finished components, fast/slow-moving stock, and product type.</p></li>' +
+              '  <li class="detail-item"><h4>6. Storing Materials Using MHE</h4><p>Load pallet racks, bins, shelves, floor stacks, or open yard areas per dimensions, weight, turnover, stacking norms, load limits, clear labels, and <strong>FIFO</strong> compliance.</p></li>' +
+              '  <li class="detail-item"><h4>7. Checking for Secondary Damage or Spillage</h4><p>Inspect for broken seals, spilled liquids, bent parts, or deformities unseen earlier; isolate and tag for quality inspection or disposal.</p></li>' +
+              '  <li class="detail-item"><h4>8. Disposal of Packaging Waste</h4><p>Remove leftover cardboard boxes, thermocol, bubble wrap, shrink film, or pallets per SOP (dispose or recycle) to maintain hygiene and prevent clutter accidents.</p></li>' +
+              '  <li class="detail-item"><h4>9. Recording Stock Movement and Storage Data</h4><p>Log quantity, weight, and volume manually or via barcode scanners, handheld devices, or <strong>WMS</strong>, highlighting discrepancies.</p></li>' +
+              '  <li class="detail-item"><h4>10. Reporting Damaged Quantities and Moving to Containment Area</h4><p>Share item codes, estimated quantity, and damage type with supervisor; isolate damaged stock in the <strong>containment or quarantine zone</strong> until a decision is made: <strong>rework, return to supplier, or safe disposal</strong>.</p></li>' +
+              '  <li class="detail-item"><h4>11. Submission of Daily Reports</h4><p>Compile and submit end-of-shift report listing goods received, stock moved, damages, discrepancies, materials stored, and tasks completed for review, planning, and audit.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "3.4.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Definition, Types & Costs (Page 60)</span>' +
+              '<h3 style="margin:8px 0 8px">3.4.1 Inventory Management</h3>' +
+              "<p><strong>Inventory</strong> is fundamentally defined as the stock of goods possessed by an organization. Three basic types: <strong>Raw material</strong>, <strong>Work in Progress (WIP)</strong>, and <strong>Finished Goods inventory</strong>.</p>" +
+              "<p><strong>Inventory Management</strong> is the planning, organizing, handling, and storage of adequate inventory levels at an optimized cost while still meeting customer demand.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>Ordering Cost</h4><p>Sum of all costs incurred while ordering the raw material or product.</p></div>' +
+              '  <div class="info-card"><h4>Carrying (Holding) Cost</h4><p>Costs incurred in storing and handling the inventory within the warehouse (including obsolescence costs).</p></div>' +
+              '  <div class="info-card"><h4>50–80% of Current Assets</h4><p>Because inventory represents 50–80% of total current assets, poor control hurts working capital, production, and creates opportunity losses during stockouts.</p></div>' +
+              "</div>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">6 Objectives & 7 Core Activities (Pages 60–61)</span>' +
+              '<h3 style="margin:8px 0 8px">Fundamental Objectives</h3>' +
+              '<ul class="obj-list">' +
+              "  <li>Management of optimum inventory levels to maximize profitability and reduce costs.</li>" +
+              "  <li>Sustain the seasonal demand of products.</li>" +
+              "  <li>Procurement planning to maintain economic order quantities while reducing inventory carrying costs.</li>" +
+              "  <li>Maintain optimum inventory levels and avoid obsolescence or shortages.</li>" +
+              "  <li>Support production processes efficiently.</li>" +
+              "  <li>Classification and analysis of inventory to manage the same effectively.</li>" +
+              "</ul>" +
+              '<h3 style="margin:18px 0 10px">Seven Activities of Effective Inventory Management</h3>' +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:200px">Activity</th><th>Official Description</th></tr></thead><tbody>' +
+              "  <tr><td><strong>Forecasting demand</strong></td><td>Predicting future demand based on historical data, market trends, and other factors so the right inventory meets customer needs.</td></tr>" +
+              "  <tr><td><strong>Setting inventory levels</strong></td><td>Setting minimum and maximum inventory levels per product/material based on demand variability, lead times, and safety stock requirements.</td></tr>" +
+              "  <tr><td><strong>Ordering and receiving inventory</strong></td><td>Placing orders with suppliers and receiving shipments into the warehouse or storage facility.</td></tr>" +
+              "  <tr><td><strong>Tracking inventory</strong></td><td>Tracking levels, locations, and movements using barcoding, RFID, and inventory management software.</td></tr>" +
+              "  <tr><td><strong>Managing inventory accuracy</strong></td><td>Conducting regular inventory counts and reconciling discrepancies to keep records accurate and up to date.</td></tr>" +
+              "  <tr><td><strong>Managing inventory costs</strong></td><td>Optimizing inventory levels and cutting waste to minimize storage, handling, and obsolescence costs.</td></tr>" +
+              "  <tr><td><strong>Analyzing inventory data</strong></td><td>Identifying trends, patterns, and opportunities such as shorter lead times, supplier improvement, or level optimization.</td></tr>" +
+              "</tbody></table></div>"
+            )
+          );
+        }
+
+        if (topic.id === "3.4.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">9 Counting & Quality Verification Practices (Pages 61–62)</span>' +
+              '<h3 style="margin:8px 0 10px">3.4.2 Inventory Counting and Quality Maintenance</h3>' +
+              "<p>Periodic inventory checks reconcile physical stock with system records and confirm goods stay in a secure, damage-free, and pest-controlled environment:</p>" +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Receiving the Inventory Sheet and Identifying Items</h4><p>Review supervisor/system inventory sheet showing scheduled items/zones/SKUs, product type, batch number, storage location, and unit of measure (pieces, weight, volume).</p></li>' +
+              '  <li class="detail-item"><h4>2. Conducting Inventory Checks Using Standard Methods</h4><p>Follow SOP using barcode scanners, RFID readers, and label scanners; or visual inspection, weight/volume measurement, and manual counting where tech is unavailable.</p></li>' +
+              '  <li class="detail-item"><h4>3. Manual Counting and Marking on Inventory Sheets</h4><p>Used for loose items, unpackaged parts, or inconclusive digital reads. Take care not to double-count or omit units, especially in bulk stock or split packaging.</p></li>' +
+              '  <li class="detail-item"><h4>4. Verifying Physical Stock Against System Records</h4><p>Compare physical count with WMS or printed records; note every excess, shortage, or misplacement to prevent stockouts or overstocking.</p></li>' +
+              '  <li class="detail-item"><h4>5. Checking Labels and Reporting Errors</h4><p>Check legibility of product codes, expiry dates, storage instructions, and shelf identifiers; report faded, torn, wrong, or missing labels to supervisor.</p></li>' +
+              '  <li class="detail-item"><h4>6. Performing Spot Checks to Confirm Accuracy</h4><p>Random spot audits by another associate or with the supervisor confirm initial counts were performed diligently.</p></li>' +
+              '  <li class="detail-item"><h4>7. Cross-Checking for Audit Accuracy</h4><p>Compare figures with previous audit records or expected system values; flag sudden differences, repeated variances, or unexplained losses.</p></li>' +
+              '  <li class="detail-item"><h4>8. Reporting Damages and Inventory Condition</h4><p>Report cracks, leaks, corrosion, or packaging defects immediately; contain spillages and clean per SOP.</p></li>' +
+              '  <li class="detail-item"><h4>9. Supporting Pest Control and Storage Hygiene Measures</h4><p>Check for infestation signs (droppings, gnaw marks, nests), keep storage clean, report hygiene risks, and support fumigation, trap placement, or preventive sealing.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "3.5.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Two Cleaning Parts & 7 Steps (Pages 64–65)</span>' +
+              '<h3 style="margin:8px 0 8px">3.5.1 Warehouse Cleaning</h3>' +
+              "<p>Outside vehicles at loading/unloading docks carry highway dust and dirt into the warehouse. Grit and dirt make MHE and infrastructure machinery malfunction, driving up repair costs. <strong>Cleaning includes two parts:</strong></p>" +
+              '<ol class="obj-list"><li><strong>Clearing the loose grit and debris</strong> to get a clear surface for cleaning.</li><li><strong>Cleaning the floor fully</strong> to get rid of the dirt — and when cleaning with liquids, solutions, or chemicals, it is <strong>quintessential to dry the floor to prevent slips</strong>.</li></ol>' +
+              '<h3 style="margin:18px 0 8px">Seven Steps in Warehouse Cleaning</h3>' +
+              '<ul class="obj-list">' +
+              "  <li><strong>Develop a cleaning schedule:</strong> Daily, weekly, monthly, and annual tasks.</li>" +
+              "  <li><strong>Clear clutter and debris:</strong> Remove unused materials taking up space before cleaning starts.</li>" +
+              "  <li><strong>Sweep and mop floors:</strong> Remove dirt/dust regularly; clean any spills or stains immediately.</li>" +
+              "  <li><strong>Clean walls and ceilings:</strong> Remove dust and cobwebs using a vacuum or soft-bristled brush.</li>" +
+              "  <li><strong>Dust and clean equipment:</strong> Clean shelves, racks, and machinery regularly to avoid grime buildup.</li>" +
+              "  <li><strong>Clean restrooms and break areas:</strong> Keep hygienic conditions across worker areas.</li>" +
+              "  <li><strong>Dispose of waste properly:</strong> Discard trash, cardboard boxes, and packaging neatly.</li>" +
+              "</ul>" +
+              '<div class="info-grid" style="margin-top:16px">' +
+              '  <div class="info-card"><h4>4 Inherent Organizational Benefits</h4><p>Attracts more customers while lowering accident risk · Boosts employee morale &amp; lowers absenteeism · A place for everything creating new business opportunities · Avoids costly stoppage/compensation from safety accidents.</p></div>' +
+              '  <div class="info-card"><h4>3 Benefits of Hiring Professional Cleaning Services</h4><p>1) Expert help ensuring cleanliness · 2) Single point of contact for all needs · 3) Saves money compared to hiring different separate agencies.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "3.5.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">5 Control Steps & Common Pests (Pages 65–66)</span>' +
+              '<h3 style="margin:8px 0 8px">3.5.2 Pest Control</h3>' +
+              "<p>Commonly found warehouse pests include <strong>birds, rats, cockroaches, and stored product pests</strong>. Five steps for pest control:</p>" +
+              '<ol class="obj-list">' +
+              "  <li><strong>Regular inspections:</strong> Detect droppings, nests, or any signs of pest activity.</li>" +
+              "  <li><strong>Seal entry points:</strong> Seal doors, windows, vents, plus gaps and cracks in walls and floors.</li>" +
+              "  <li><strong>Implement good sanitation practices:</strong> Keep warehouse free of food debris or attractants.</li>" +
+              "  <li><strong>Use pesticides:</strong> Use only approved, safe pesticides and follow manufacturer instructions.</li>" +
+              "  <li><strong>Use pest control professionals:</strong> Conduct thorough inspections, locate entry points, and apply control measures.</li>" +
+              "</ol>" +
+              '<h3 style="margin:18px 0 8px">Five Principles to Prevent Pest Losses &amp; Five Core Benefits</h3>' +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th>Principle</th><th>How It Prevents Pest Losses</th></tr></thead><tbody>' +
+              "  <tr><td><strong>1. Rotate stocks</strong></td><td>Stagnant inventory attracts pests easily; never leave stock untouched for long.</td></tr>" +
+              "  <tr><td><strong>2. Eradicate clutter</strong></td><td>Rodents dwell easily in clutter; a clean environment cuts pest damage.</td></tr>" +
+              "  <tr><td><strong>3. Organize pipes &amp; wires</strong></td><td>Prevent nesting along pipes/wires and block pest travel pathways to inventory.</td></tr>" +
+              "  <tr><td><strong>4. Early Warning Systems</strong></td><td>Deploy a trained cross-functional internal task force to detect early traces and evidence of pest attacks.</td></tr>" +
+              "  <tr><td><strong>5. Teamwork &amp; partnership</strong></td><td>Partner closely with a professional pest control agency.</td></tr>" +
+              "</tbody></table></div>" +
+              '<div class="rv">⚡ Five Benefits of Pest Control: Protects products (stops loss, contamination, reduced shelf life) · Safe/healthy employee environment (prevents disease &amp; allergens) · Prevents property/wiring damage · Regulatory compliance (avoids fines) · Long-term cost savings.</div>'
+            )
+          );
+        }
+
+        if (topic.id === "summary") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Official Summary (Page 68)</span>' +
+              '<h3 style="margin:8px 0 8px">Chapter Summary</h3>' +
+              "<p>This chapter focuses on warehousing and material handling principles. The steps to be performed within a warehouse such as receipt, storage is detailed. The inspection process for damages and spillages is discussed. Reporting process for observed deviations is stated along with the escalation matrix. Inventory count process is important to ensure the accuracy. Bar codes and scanners can be of great help to ensure the accuracy. Along with the operations, it is important to keep the warehouse clean and free from pests.</p>"
+            )
+          );
+
+          // Flashcards
+          const fcSection = H("div", "section-card sx");
+          fcSection.innerHTML =
+            '<div class="fc-toolbar"><div><h3 style="margin:0">Interactive Key-Term Flashcards (' + FLASHCARDS.length + ' cards)</h3><small style="color:var(--mut)">Tap any card to flip between term and definition.</small></div><div style="display:flex;gap:8px"><button type="button" class="flow-btn" id="flipAllFc">Flip all</button><button type="button" class="flow-btn" id="resetFc">Reset cards</button></div></div>';
+          const grid = H("div", "pg");
+          const fcCards = FLASHCARDS.map((fc) => {
+            const card = H("div", "fc", "<div><u>" + fc[0] + "</u><u>" + fc[1] + "</u></div>");
+            card.onclick = () => card.classList.toggle("f");
+            grid.append(card);
+            return card;
+          });
+          fcSection.append(grid);
+          container.append(fcSection);
+
+          fcSection.querySelector("#flipAllFc").onclick = () => {
+            const anyUnflipped = fcCards.some((c) => !c.classList.contains("f"));
+            fcCards.forEach((c) => c.classList.toggle("f", anyUnflipped));
+          };
+          fcSection.querySelector("#resetFc").onclick = () => fcCards.forEach((c) => c.classList.remove("f"));
+
+          // Official Exercise (MCQs, Fill in the Blanks, True/False — Pages 68–69)
+          const exCard = H("div", "section-card sx");
+          exCard.innerHTML = '<span class="tag ex">Official Handbook Exercise (Pages 68–69)</span><h3 style="margin:8px 0 12px">MCQs, Fill in the Blanks &amp; True or False</h3>';
+          const topBar = H("div", "quiz-top", '<b>MCQ &amp; T/F Score: <span id="m3ExScore">0 / 0</span> of 8</b><button type="button" class="quiz-retry" id="m3ResetEx">↻ Reset Exercise</button>');
+          exCard.append(topBar);
+          const quizBox = H("div");
+          exCard.append(quizBox);
+
+          function renderOfficialExercise() {
+            let sc = 0;
+            let attempted = 0;
+            quizBox.innerHTML = "";
+            const scEl = topBar.querySelector("#m3ExScore");
+            scEl.textContent = "0 / 0";
+
+            quizBox.append(H("h4", "", "Multiple Choice Questions"));
+            HANDBOOK_MCQS.forEach((item, idx) => {
+              const qEl = H("div", "q");
+              qEl.innerHTML =
+                "<b>" + item.q + "</b>" +
+                item.options.map((opt, j) => '<label><input type="radio" name="m3exq_' + idx + '" value="' + j + '"><span>' + opt + "</span></label>").join("") +
+                '<button type="button" class="go">Check Answer</button><div class="fb"></div>';
+              const btn = qEl.querySelector(".go");
+              const fb = qEl.querySelector(".fb");
+              btn.onclick = () => {
+                const picked = qEl.querySelector("input:checked");
+                if (!picked) {
+                  fb.className = "fb no";
+                  fb.textContent = "Please choose an option first.";
+                  return;
+                }
+                const ok = Number(picked.value) === item.ans;
+                attempted++;
+                if (ok) sc++;
+                btn.disabled = true;
+                qEl.querySelectorAll("input").forEach((r) => (r.disabled = true));
+                fb.className = "fb " + (ok ? "ok" : "no");
+                fb.textContent = (ok ? "✅ Correct! " : "❌ Correct answer: " + item.options[item.ans] + ". ") + item.exp;
+                scEl.textContent = sc + " / " + attempted;
+              };
+              quizBox.append(qEl);
+            });
+
+            const fibTitle = H("h4", "", "Fill in the Blanks");
+            fibTitle.style.marginTop = "20px";
+            quizBox.append(fibTitle);
+            HANDBOOK_FIBS.forEach((fib, idx) => {
+              const fEl = H("div", "q");
+              fEl.innerHTML =
+                "<b>" + fib.prompt + "</b>" +
+                '<input type="text" class="fib-input" id="m3fib_' + idx + '" placeholder="Type your answer...">' +
+                '<button type="button" class="fib-btn">Check Blank</button><div class="fb"></div>';
+              const inp = fEl.querySelector(".fib-input");
+              const btn = fEl.querySelector(".fib-btn");
+              const fb = fEl.querySelector(".fb");
+              btn.onclick = () => {
+                const val = inp.value.trim().toLowerCase().replace(/\s+/g, " ");
+                if (!val) {
+                  fb.className = "fb no";
+                  fb.textContent = "Enter an answer first.";
+                  return;
+                }
+                const ok = fib.accept.some((a) => val.includes(a));
+                fb.className = "fb " + (ok ? "ok" : "no");
+                fb.textContent = (ok ? "✅ Correct! " : "❌ Expected answer: " + fib.canonical + ". ") + fib.exp;
+              };
+              quizBox.append(fEl);
+            });
+
+            const tfTitle = H("h4", "", "True or False");
+            tfTitle.style.marginTop = "20px";
+            quizBox.append(tfTitle);
+            HANDBOOK_TF.forEach((tf, idx) => {
+              const tEl = H("div", "q");
+              tEl.innerHTML =
+                "<b>" + tf.q + "</b>" +
+                '<label><input type="radio" name="m3tf_' + idx + '" value="0"><span>True</span></label>' +
+                '<label><input type="radio" name="m3tf_' + idx + '" value="1"><span>False</span></label>' +
+                '<button type="button" class="go">Check Answer</button><div class="fb"></div>';
+              const btn = tEl.querySelector(".go");
+              const fb = tEl.querySelector(".fb");
+              btn.onclick = () => {
+                const picked = tEl.querySelector("input:checked");
+                if (!picked) {
+                  fb.className = "fb no";
+                  fb.textContent = "Choose True or False first.";
+                  return;
+                }
+                const ok = Number(picked.value) === tf.ans;
+                attempted++;
+                if (ok) sc++;
+                btn.disabled = true;
+                tEl.querySelectorAll("input").forEach((r) => (r.disabled = true));
+                fb.className = "fb " + (ok ? "ok" : "no");
+                fb.textContent = (ok ? "✅ Correct! " : "❌ Correct answer: " + (tf.ans === 0 ? "True" : "False") + ". ") + tf.exp;
+                scEl.textContent = sc + " / " + attempted;
+              };
+              quizBox.append(tEl);
+            });
+          }
+
+          renderOfficialExercise();
+          topBar.querySelector("#m3ResetEx").onclick = renderOfficialExercise;
+          container.append(exCard);
+
+          // Mixed 20-Question Chapter Test
+          const chTestWrap = H("div", "section-card sx");
+          chTestWrap.innerHTML =
+            '<span class="tag">Chapter Test – Mixed Questions</span>' +
+            '<h3 style="margin:8px 0 6px">Module 3 Chapter Test (20 Random Questions)</h3>' +
+            '<p style="margin:0 0 12px;color:var(--mut);font-size:14.5px">Test yourself across Units 3.1 to 3.5 (Material Handling, In-Plant Warehouse, Sorting &amp; Segregation, Inventory Counting, and Cleaning/Pest Control).</p>' +
+            '<button type="button" class="go" id="startMod3ChTest" style="background:var(--or);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:700">Start a new 20-question test</button>' +
+            '<div id="mod3ChTestBox" style="margin-top:14px"></div>';
+          const testBox = chTestWrap.querySelector("#mod3ChTestBox");
+          chTestWrap.querySelector("#startMod3ChTest").onclick = () => {
+            const picked = [...M3_Q].sort(() => Math.random() - 0.5).slice(0, 20);
+            testBox.innerHTML = "";
+            testBox.append(buildInteractiveQuiz("Module 3 Mixed Chapter Test", "20 Questions", picked, "m3chtest"));
+          };
+          container.append(chTestWrap);
+        }
+
+        // Per-topic Practice Questions
+        const topicQs = M3_Q.filter((q) => q[0] === topic.id);
+        if (topicQs.length > 0) {
+          container.append(
+            buildInteractiveQuiz(
+              "Practice – Topic " + topic.number + " (" + topic.title + ")",
+              topicQs.length + " questions",
+              topicQs,
+              "m3tpq_" + topic.id.replace(/\./g, "_")
+            )
+          );
+        }
+      }
+
+      /* ================= SEARCH FILTERING ================= */
+      function applySearchFilter() {
+        const q = ($("#se").value || "").trim().toLowerCase();
+        $("#seClr").classList.toggle("show", q.length > 0);
+        const statusBar = $("#seStatusBar");
+        let matched = 0;
+        const nodes = document.querySelectorAll(".sx");
+        nodes.forEach((n) => {
+          const ok = !q || n.textContent.toLowerCase().includes(q);
+          n.classList.toggle("hid", !ok);
+          if (ok) matched++;
+        });
+        if (statusBar) {
+          if (q) {
+            statusBar.classList.add("show");
+            $("#seStatusTxt").textContent = 'Showing ' + matched + ' matching sections/tiles for "' + $("#se").value.trim() + '"';
+          } else {
+            statusBar.classList.remove("show");
+          }
+        }
+      }
+
+      /* ================= MAIN RENDERER ================= */
+      function render() {
+        clearFlowTimers();
+        const m = $("#m");
+        m.innerHTML = "";
+        buildSidebar();
+
+        const searchStatus = H(
+          "div",
+          "search-status-bar",
+          '<span id="seStatusTxt">Filtering notes…</span><button type="button" id="seReset">Show all</button>'
+        );
+        searchStatus.id = "seStatusBar";
+        m.append(searchStatus);
+        searchStatus.querySelector("#seReset").onclick = () => {
+          $("#se").value = "";
+          applySearchFilter();
+        };
+
+        const topicIdx = TOPICS.findIndex((t) => t.hash === currentView);
+
+        if (topicIdx === -1) {
+          const doneCount = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+          const pct = Math.round((doneCount / TOPICS.length) * 100);
+
+          const hero = H(
+            "section",
+            "hero",
+            '<div class="hero-grid">' +
+            '  <div>' +
+            '    <span class="hero-kicker">📘 Module 3 / Chapter 3 · LSC/N3205 · LSC/Q3201 v2.0 · NSQF Level 3</span>' +
+            '    <h1>3. Handling Raw Material at in-Plant Warehouse</h1>' +
+            '    <p>Official LSC Participant Handbook notes covering Material Handling principles &amp; MHE, in-plant warehouse operations, 9-step SOP sorting, 11-stage internal handling, inventory counting, and warehouse cleaning &amp; pest control.</p>' +
+            '    <div class="st">' +
+            '      <span>📘 5 Units (3.1–3.5)</span>' +
+            '      <span>📑 9 Topics + Summary</span>' +
+            '      <span>✅ <strong id="idxProgText">' + doneCount + ' of ' + TOPICS.length + ' topics completed</strong> (<strong id="idxProgPct">' + pct + '%</strong>)</span>' +
+            "    </div>" +
+            '    <div class="hero-actions">' +
+            '      <button type="button" class="hero-btn primary" id="startMod3Btn">Start Topic 3.1.1 →</button>' +
+            '      <a class="hero-btn" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html">Module 1</a>' +
+            '      <a class="hero-btn" href="Module_2_Loading_Unloading_and_Receiving.html">← Module 2</a>' +
+            '      <a class="hero-btn" href="index.html#learning-hub/lsc-q3201">📚 Back to Handbook</a>' +
+            "    </div>" +
+            "  </div>" +
+            '  <div class="hero-thumb">' +
+            '    <img src="assets/images/lsc-participant-handbook-cover.jpg" alt="LSC Participant Handbook cover">' +
+            "  </div>" +
+            "</div>"
+          );
+          hero.querySelector("#startMod3Btn").onclick = () => navigateTo(TOPICS[0].hash);
+          m.append(hero);
+
+          m.append(
+            H(
+              "section",
+              "section-card sx",
+              '<span class="tag">Official Key Learning Outcomes (Page 48)</span>' +
+              '<h2 style="margin:8px 0 8px;font-size:1.3rem">At the end of the module, the participant will be able to:</h2>' +
+              '<ol class="obj-list" style="list-style:none;padding-left:0">' +
+              LEARNING_OUTCOMES.map((lo) => '<li style="padding:7px 10px;background:var(--bg);border:1px solid var(--ln);border-radius:10px">' + lo + "</li>").join("") +
+              "</ol>"
+            )
+          );
+
+          const unitGroups = [];
+          TOPICS.forEach((t) => {
+            let grp = unitGroups.find((g) => g.unitTitle === t.unitTitle);
+            if (!grp) {
+              grp = { unitTitle: t.unitTitle, topics: [] };
+              unitGroups.push(grp);
+            }
+            grp.topics.push(t);
+          });
+
+          unitGroups.forEach((grp) => {
+            m.append(
+              H(
+                "h2",
+                "unit-title",
+                "<span>" + grp.unitTitle + '</span><span class="unit-badge">' + grp.topics.length + (grp.topics.length === 1 ? " topic" : " topics") + "</span>"
+              )
+            );
+
+            const grid = H("div", "topic-tiles-grid");
+            grp.topics.forEach((t) => {
+              const isDone = !!savedState.done[t.id];
+              const tile = H(
+                "button",
+                "topic-tile sx" + (isDone ? " completed" : ""),
+                '<div class="topic-tile-top">' +
+                '  <span class="topic-num-pill">' + (t.id === "summary" ? "Wrap-Up" : "Topic " + t.number) + "</span>" +
+                '  <span class="topic-status-pill">' + (isDone ? "✓ Completed" : "○ Not completed") + "</span>" +
+                "</div>" +
+                "<h3>" + (t.id === "summary" ? t.title : t.number + " " + t.title) + "</h3>" +
+                "<p>" + t.shortDesc + "</p>" +
+                '<div class="chip-list">' + t.highlights.map((h) => '<span class="chip">' + h + "</span>").join("") + "</div>" +
+                '<div class="topic-tile-foot"><span>' + t.pdfPages + "</span><span>Open Topic →</span></div>"
+              );
+              tile.type = "button";
+              tile.onclick = () => navigateTo(t.hash);
+              grid.append(tile);
+            });
+            m.append(grid);
+          });
+        } else {
+          const topic = TOPICS[topicIdx];
+          const isDone = !!savedState.done[topic.id];
+
+          m.append(buildNavStrip(topicIdx));
+
+          const hdr = H(
+            "div",
+            "topic-header-card",
+            '<div>' +
+            '  <span class="hero-kicker">📘 ' + topic.unitTitle + " · " + topic.pdfPages + "</span>" +
+            "  <h1>" + (topic.id === "summary" ? topic.title : topic.number + " " + topic.title) + "</h1>" +
+            "  <p>" + topic.shortDesc + "</p>" +
+            "</div>" +
+            '<label class="topic-done-label' + (isDone ? " is-done" : "") + '" id="topicDoneLabel">' +
+            '  <input type="checkbox" id="topicDoneCheck"' + (isDone ? " checked" : "") + ">" +
+            '  <span id="topicDoneText">' + (isDone ? "Completed ✓" : "Mark Topic Completed") + "</span>" +
+            "</label>"
+          );
+
+          const cb = hdr.querySelector("#topicDoneCheck");
+          const lbl = hdr.querySelector("#topicDoneLabel");
+          const txt = hdr.querySelector("#topicDoneText");
+          cb.onchange = (e) => {
+            const c = e.target.checked;
+            toggleTopicDone(topic.id, c);
+            lbl.classList.toggle("is-done", c);
+            txt.textContent = c ? "Completed ✓" : "Mark Topic Completed";
+          };
+
+          m.append(hdr);
+
+          renderTopicContent(topic, m);
+
+          m.append(buildNavStrip(topicIdx));
+        }
+
+        applySearchFilter();
+      }
+
+      /* ================= GLOBAL CONTROLS ================= */
+      $("#hdMod3IndexBtn").onclick = () => navigateTo("index");
+      $("#mn").onclick = () => {
+        if (window.innerWidth <= 900) {
+          document.body.classList.toggle("mob-open");
+        } else {
+          document.body.classList.toggle("hide");
+        }
+      };
+      $("#sbBackdrop").onclick = () => document.body.classList.remove("mob-open");
+
+      $("#se").oninput = applySearchFilter;
+      $("#seClr").onclick = () => {
+        $("#se").value = "";
+        applySearchFilter();
+        $("#se").focus();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+          e.preventDefault();
+          $("#se").focus();
+        } else if (e.key === "Escape" && document.activeElement === $("#se")) {
+          $("#se").value = "";
+          applySearchFilter();
+          $("#se").blur();
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        currentView = parseViewFromHash();
+        render();
+      });
+      window.addEventListener("popstate", () => {
+        currentView = parseViewFromHash();
+        render();
+      });
+
+      render();
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>

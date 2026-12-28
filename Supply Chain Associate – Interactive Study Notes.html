@@ -135,6 +135,37 @@
       border-radius: 5px;
     }
 
+    .mod-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e4edfc;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .mod-pill-link:hover,
+    .mod-pill-link.active {
+      background: var(--or);
+      border-color: var(--or);
+      color: #ffffff;
+    }
+
+    .sb-group-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8faad2;
+      padding: 10px 10px 2px;
+    }
+
     .brand-title {
       flex: 1;
       font-weight: 800;
@@ -1088,7 +1119,8 @@
         max-width: 170px;
       }
 
-      .hub-back span {
+      .hub-back span,
+      .mod-pill-link {
         display: none;
       }
 
@@ -1130,11 +1162,14 @@
 <body>
   <header class="top-bar">
     <button class="ib" id="mn" type="button" aria-label="Toggle sidebar">☰</button>
-    <a class="hub-back" href="index.html#learning-hub/lsc-q3201" title="Back to LSC Participant Handbook in Learning Hub">
+    <a class="hub-back" href="index.html#learning-hub/lsc-q3201" title="Back to Supply Chain Associate Book in Learning Hub">
       <img src="assets/images/logo.svg" alt="SupplyChain Learn">
-      <span>← Learning Hub</span>
+      <span>← Handbook</span>
     </a>
-    <b class="brand-title">🚚 Supply Chain Associate</b>
+    <a class="mod-pill-link active" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html" title="Module 1 / Chapter 1">Module 1</a>
+    <a class="mod-pill-link" href="Module_2_Loading_Unloading_and_Receiving.html" title="Module 2 / Chapter 2">Module 2</a>
+    <a class="mod-pill-link" href="Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html" title="Module 3 / Chapter 3">Module 3</a>
+    <b class="brand-title">🚚 1. Supply Chain Associate</b>
     <div class="search-wrap">
       <span class="mag" aria-hidden="true">🔍</span>
       <input id="se" type="search" placeholder="Search all notes…" aria-label="Search all notes" autocomplete="off">
@@ -1815,6 +1850,20 @@
 
     nav("fl", "🃏 Flashcards");
     nav("ts", "📝 Chapter test");
+
+    // Cross-module switcher in sidebar (matches Module 2 & Module 3)
+    sbNav.append(H("div", "sb-group-lbl", "Switch Module / Book"));
+    const modSwitchLinks = [
+      ["Module 1 (Current)", "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html", true],
+      ["Module 2 · Loading & Unloading →", "Module_2_Loading_Unloading_and_Receiving.html", false],
+      ["Module 3 · Handling Raw Material →", "Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html", false],
+      ["📚 Back to Handbook", "index.html#learning-hub/lsc-q3201", false]
+    ];
+    modSwitchLinks.forEach(([label, href, isCurr]) => {
+      const a = H("a", "nav-item" + (isCurr ? " active" : ""), label);
+      a.href = href;
+      sbNav.append(a);
+    });
 
     // Sidebar progress widget
     const sbProg = H(

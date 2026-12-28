@@ -20,7 +20,7 @@
       version: "2.0",
       nsqfLevel: "3",
       storageKey: "lsc_sca_notes_v1",
-      totalTopics: 20,
+      totalTopics: 24,
       chapters: [
         {
           number: "Module 1 · Chapter 1",
@@ -46,14 +46,13 @@
         },
         {
           number: "Module 3 · Chapter 3",
-          title: "Handling Raw Material at In-Plant Warehouse",
+          title: "3. Handling Raw Material at in-Plant Warehouse",
           description:
-            "Complete chapter notes covering Material Handling principles & MHE types, in-plant warehouse storage & damaged receipts, 9-step SOP sorting, inventory counting, and warehouse cleaning & pest control.",
-          href: "notes-module-3.html",
-          storageKey: "scl_student_notes_v1",
-          moduleSubKey: "mod3",
-          totalTopics: 6,
-          stats: ["5 Units (3.1–3.5)", "6 Study Sections", "SOP & MHE Visuals"],
+            "Official LSC Participant Handbook (LSC/N3205) chapter covering Material Handling principles & MHE, in-plant warehouse operations, 9-step SOP sorting, 11-stage internal handling, inventory counting, warehouse cleaning & pest control, 14 flashcards, and 57 practice questions & exercises.",
+          href: "Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html",
+          storageKey: "lsc_sca_mod3_v1",
+          totalTopics: 10,
+          stats: ["5 Units (3.1–3.5)", "9 Topics + Summary", "14 Flashcards", "57 Practice Questions"],
           unitsSummary: "Unit 3.1 MHE · Unit 3.2 In-Plant Warehouse · Unit 3.3 Sorting · Unit 3.4 Inventory · Unit 3.5 Maintenance"
         }
       ]
