@@ -1347,6 +1347,7 @@
     <a class="mod-pill-link" href="Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html" title="Open Module 3 / Chapter 3">Module 3</a>
     <a class="mod-pill-link" href="Module_4_Line_Feeding_Operations.html" title="Open Module 4 / Chapter 4">Module 4</a>
     <button type="button" class="mod-pill-link active" id="hdMod5IndexBtn" title="Module 5 Topic Index">Module 5</button>
+    <a class="mod-pill-link" href="Module_6_Health_Safety_Security_Integrity_and_Ethics.html" title="Open Module 6 / Chapter 6">Module 6</a>
     <b class="brand-title">📦 5. Basic Order Fulfillment and Picking</b>
     <div class="search-wrap">
       <span class="mag" aria-hidden="true">🔍</span>
@@ -1863,6 +1864,7 @@
           ["← Module 2 (Chapter 2)", "Module_2_Loading_Unloading_and_Receiving.html"],
           ["← Module 3 (Chapter 3)", "Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html"],
           ["← Module 4 (Chapter 4)", "Module_4_Line_Feeding_Operations.html"],
+          ["Module 6 · Health, Safety & Ethics →", "Module_6_Health_Safety_Security_Integrity_and_Ethics.html"],
           ["📚 Back to Handbook", "index.html#learning-hub/lsc-q3201"]
         ].forEach(([lbl, href]) => {
           const a = H("a", "nav-item", "<span>" + lbl + "</span>");
@@ -1914,8 +1916,10 @@
         m3.href = "Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html";
         const m4 = H("a", "nav-pill-btn", "← Module 4");
         m4.href = "Module_4_Line_Feeding_Operations.html";
+        const m6 = H("a", "nav-pill-btn", "Module 6 →");
+        m6.href = "Module_6_Health_Safety_Security_Integrity_and_Ethics.html";
 
-        left.append(backIdx, backHb, m1, m2, m3, m4);
+        left.append(backIdx, backHb, m1, m2, m3, m4, m6);
 
         const right = H("div", "topic-nav-group");
         const prevBtn = H("button", "nav-pill-btn", prev ? "◀ Prev: " + prev.number : "◀ Previous Topic");
@@ -2476,6 +2480,7 @@
             '      <a class="hero-btn" href="Module_2_Loading_Unloading_and_Receiving.html">Module 2</a>' +
             '      <a class="hero-btn" href="Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html">Module 3</a>' +
             '      <a class="hero-btn" href="Module_4_Line_Feeding_Operations.html">← Module 4</a>' +
+            '      <a class="hero-btn" href="Module_6_Health_Safety_Security_Integrity_and_Ethics.html">Module 6 →</a>' +
             '      <a class="hero-btn" href="index.html#learning-hub/lsc-q3201">📚 Back to Handbook</a>' +
             "    </div>" +
             "  </div>" +

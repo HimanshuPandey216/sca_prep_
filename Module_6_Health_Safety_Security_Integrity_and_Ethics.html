@@ -1,0 +1,3287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Module 6: Health, Safety, Security, Integrity and Ethics | LSC Participant Handbook</title>
+  <meta name="description" content="Official Module 6 / Chapter 6 (LSC/N9911) Interactive Study Notes for LSC Participant Handbook (LSC/Q3201, NSQF Level 3) – Health, Safety, Security, Integrity and Ethics at the Workplace across Units 6.1 to 6.8.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-soft: #eaf0fa;
+      --card: #ffffff;
+      --ink: #14213d;
+      --mut: #5b6785;
+      --navy: #0b2545;
+      --navy-2: #163d6e;
+      --or: #ff7a1a;
+      --or-2: #e66100;
+      --or-soft: rgba(255, 122, 26, 0.14);
+      --ln: #dde3f0;
+      --ok: #1a9d5c;
+      --ok-soft: rgba(26, 157, 92, 0.14);
+      --bad: #d64045;
+      --bad-soft: rgba(214, 64, 69, 0.12);
+      --shadow-sm: 0 4px 14px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 12px 30px rgba(11, 37, 69, 0.1);
+      --shadow-lg: 0 20px 48px rgba(11, 37, 69, 0.16);
+      --sb-w: 280px;
+      --hd-h: 64px;
+      --tr: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0a1628;
+        --bg-soft: #0f203a;
+        --card: #12233f;
+        --ink: #e8edf8;
+        --mut: #9fb0d0;
+        --ln: #25395e;
+        --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+        --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a1628;
+      --bg-soft: #0f203a;
+      --card: #12233f;
+      --ink: #e8edf8;
+      --mut: #9fb0d0;
+      --ln: #25395e;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--hd-h) + 20px);
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ================= TOP HEADER ================= */
+    header.top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      min-height: var(--hd-h);
+      background: linear-gradient(90deg, #0b2545, #143968);
+      color: #ffffff;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      padding: 10px 14px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      box-shadow: 0 4px 20px rgba(7, 19, 37, 0.32);
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .hub-back:hover {
+      background: var(--or);
+      border-color: var(--or);
+      transform: translateY(-1px);
+    }
+
+    .hub-back img {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+    }
+
+    .mod-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e4edfc;
+      font-size: 11.8px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .mod-pill-link:hover,
+    .mod-pill-link.active {
+      background: var(--or);
+      border-color: var(--or);
+      color: #ffffff;
+    }
+
+    .brand-title {
+      flex: 1;
+      min-width: 70px;
+      font-weight: 800;
+      font-size: 14.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1.3;
+      max-width: 220px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 7px 56px 7px 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      outline: none;
+      font-size: 13px;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .search-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .search-wrap input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--or);
+    }
+
+    .search-wrap input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-wrap .mag {
+      position: absolute;
+      left: 11px;
+      font-size: 13px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .search-wrap .clr {
+      position: absolute;
+      right: 32px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 0;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      font-size: 12px;
+      display: none;
+      place-items: center;
+    }
+
+    .search-wrap .clr.show {
+      display: grid;
+    }
+
+    .search-wrap kbd {
+      position: absolute;
+      right: 9px;
+      font-size: 10.5px;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 1px 5px;
+      border-radius: 5px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .ib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 6px 10px;
+      min-width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .ib:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    #pg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      width: 0;
+      transition: width 0.4s ease;
+    }
+
+    /* ================= SIDEBAR ================= */
+    #sb {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sb-w);
+      background: linear-gradient(180deg, #0b2545 0%, #091d36 100%);
+      color: #ffffff;
+      padding: calc(var(--hd-h) + 14px) 14px 20px;
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    body.hide #sb {
+      transform: translateX(-100%);
+    }
+
+    .sb-book-meta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .sb-book-meta strong {
+      display: block;
+      color: #ffb15e;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .sb-book-meta span {
+      color: #cbd7ee;
+    }
+
+    .sb-group-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8faad2;
+      padding: 8px 10px 2px;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #sb a.nav-item,
+    #sb button.nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #cfd8ee;
+      padding: 7.5px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr), transform var(--tr);
+    }
+
+    #sb a.nav-item:hover,
+    #sb button.nav-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    #sb a.nav-item.active,
+    #sb button.nav-item.active {
+      background: var(--or);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(255, 122, 26, 0.35);
+    }
+
+    .sb-done-mark {
+      font-size: 11px;
+      font-weight: 800;
+      color: #5eead4;
+      flex-shrink: 0;
+    }
+
+    .sb-nav-item.active .sb-done-mark {
+      color: #ffffff;
+    }
+
+    .sb-progress-card {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
+    .sb-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e6eefc;
+    }
+
+    .sb-progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .sb-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      transition: width 0.45s ease;
+    }
+
+    .sb-reset-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #d6e2f8;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr);
+    }
+
+    .sb-reset-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .sb-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 15, 30, 0.55);
+      z-index: 25;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    main {
+      margin-left: var(--sb-w);
+      padding: calc(var(--hd-h) + 22px) 28px 64px;
+      max-width: calc(1140px + var(--sb-w));
+      transition: margin-left 0.3s ease;
+    }
+
+    body.hide main {
+      margin-left: 0;
+      margin-inline: auto;
+      max-width: 1140px;
+    }
+
+    .search-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--or);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+    }
+
+    .search-status-bar.show {
+      display: flex;
+    }
+
+    .search-status-bar button {
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(640px 280px at 90% 0%, rgba(255, 122, 26, 0.28), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 60%, #1d4e89 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 165px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 177, 94, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd3a3;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.3vw, 36px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dce7fa;
+      max-width: 680px;
+    }
+
+    .st {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .st span {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(11, 37, 69, 0.55);
+      color: #ffffff;
+      transition: transform var(--tr), background var(--tr), border-color var(--tr);
+    }
+
+    .hero-btn.primary {
+      background: linear-gradient(135deg, var(--or), var(--or-2));
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(255, 122, 26, 0.35);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      background: var(--or);
+      border-color: var(--or);
+    }
+
+    .hero-thumb {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(5, 14, 30, 0.42);
+      border: 2px solid rgba(255, 177, 94, 0.5);
+    }
+
+    .hero-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* ================= SECTION & TOPIC TILES ================= */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 16px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    h2.unit-title {
+      color: var(--or);
+      margin: 34px 0 10px;
+      font-size: clamp(1.22rem, 2.2vw, 1.55rem);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ln);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .unit-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--or-soft);
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .unit-badge {
+      color: #ffb15e;
+    }
+
+    .obj-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .obj-list li {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .topic-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .topic-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr);
+    }
+
+    .topic-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--or);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topic-tile.completed {
+      border-left: 5px solid var(--ok);
+    }
+
+    .topic-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topic-num-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .topic-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--mut);
+    }
+
+    .topic-tile.completed .topic-status-pill {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .topic-tile h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .topic-tile p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mut);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .topic-tile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--ln);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .topic-tile-foot {
+      color: #ffb15e;
+    }
+
+    /* ================= TOPIC DETAIL PAGE & PREV/NEXT BAR ================= */
+    .topic-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 15px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topic-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr), transform var(--tr);
+    }
+
+    .nav-pill-btn:hover:not(:disabled) {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill-btn.primary {
+      background: linear-gradient(135deg, var(--or), var(--or-2));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .nav-pill-btn.primary:hover:not(:disabled) {
+      background: var(--or-2);
+    }
+
+    .nav-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .topic-header-card {
+      background:
+        radial-gradient(520px 220px at 95% 0%, rgba(255, 122, 26, 0.25), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topic-header-card h1 {
+      margin: 6px 0 6px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.2;
+    }
+
+    .topic-header-card p {
+      margin: 0;
+      color: #d6e4fa;
+      max-width: 720px;
+      font-size: 15px;
+    }
+
+    .topic-done-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background var(--tr), border-color var(--tr);
+      flex-shrink: 0;
+    }
+
+    .topic-done-label.is-done {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .topic-done-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* ================= CONTENT BLOCKS, CARDS & TABLES ================= */
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 9px;
+      margin-right: 6px;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .tag.ex {
+      background: var(--or);
+    }
+
+    .rv {
+      background: var(--or-soft);
+      border-left: 4px solid var(--or);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 14px 0 4px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .info-card {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 15px;
+      transition: transform var(--tr), border-color var(--tr);
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--or);
+    }
+
+    .info-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    :root[data-theme="dark"] .info-card h4 {
+      color: #ffb15e;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--mut);
+      line-height: 1.55;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+    }
+
+    table.lsc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 520px;
+    }
+
+    table.lsc-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, var(--navy), var(--navy-2));
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    table.lsc-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--ln);
+      vertical-align: top;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    table.lsc-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.lsc-table tbody tr:hover td {
+      background: var(--or-soft);
+    }
+
+    .detail-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-item {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .detail-item h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--navy);
+    }
+
+    :root[data-theme="dark"] .detail-item h4 {
+      color: #ffb15e;
+    }
+
+    .detail-item p {
+      margin: 0;
+      font-size: 14.3px;
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    /* ================= ANIMATED PROCESS FLOWS ================= */
+    .flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .flow-header h3 {
+      margin: 0;
+    }
+
+    .flow-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-btn {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr);
+    }
+
+    .flow-btn:hover,
+    .flow-btn.primary {
+      background: var(--or);
+      color: #ffffff;
+      border-color: var(--or);
+    }
+
+    .fl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .nd {
+      background: var(--bg);
+      border: 2px solid var(--ln);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      min-width: 96px;
+      flex: 1 1 110px;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr), background var(--tr);
+      color: var(--ink);
+    }
+
+    .nd i {
+      display: block;
+      font-style: normal;
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .nd b {
+      font-size: 12.5px;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .nd:hover {
+      border-color: var(--or);
+      transform: translateY(-3px);
+    }
+
+    .nd.on {
+      border-color: var(--or);
+      background: var(--card);
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(255, 122, 26, 0.25);
+    }
+
+    .ar {
+      color: var(--or);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .fi {
+      background: var(--bg);
+      border-left: 4px solid var(--or);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 0;
+      min-height: 50px;
+      color: var(--ink);
+      font-weight: 500;
+      transition: opacity 0.25s ease;
+    }
+
+    /* ================= SVG DIAGRAM BOXES ================= */
+    .svg-box {
+      border-radius: 14px;
+      overflow-x: auto;
+      border: 1px solid var(--ln);
+      margin-top: 12px;
+      background: #0b2545;
+      padding: 12px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes dashAnim {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .anim-dash {
+      stroke-dasharray: 6 6;
+      animation: dashAnim 1.4s linear infinite;
+    }
+
+    /* ================= FLASHCARDS & EXERCISES ================= */
+    .pg {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .fc {
+      perspective: 900px;
+      height: 152px;
+      cursor: pointer;
+    }
+
+    .fc > div {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .fc.f > div {
+      transform: rotateY(180deg);
+    }
+
+    .fc u {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(0deg);
+      text-decoration: none;
+      background: linear-gradient(135deg, #0b2545, #173f73);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .fc u::before {
+      content: "TERM · TAP TO FLIP";
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .fc u + u {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #ff7a1a, #e66100);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .fc u + u::before {
+      content: "DEFINITION";
+      opacity: 0.85;
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-retry {
+      background: var(--navy);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quiz-retry:hover {
+      background: var(--or);
+    }
+
+    .q {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .q b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .q label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background var(--tr);
+    }
+
+    .q label:hover {
+      background: var(--or-soft);
+    }
+
+    .q .go,
+    .fib-btn {
+      margin-top: 8px;
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 16px;
+      font-weight: 700;
+      transition: transform var(--tr), background var(--tr);
+    }
+
+    .q .go:hover:not(:disabled),
+    .fib-btn:hover {
+      background: var(--or-2);
+      transform: translateY(-1px);
+    }
+
+    .q .go:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .fib-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--ln);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14.5px;
+      margin: 4px 8px 4px 0;
+    }
+
+    .desc-ans {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border-left: 4px solid var(--ok);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .desc-ans.show {
+      display: block;
+    }
+
+    .fb {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .fb.ok { color: var(--ok); }
+    .fb.no { color: var(--bad); }
+
+    .hid {
+      display: none !important;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      #sb {
+        transform: translateX(-100%);
+      }
+
+      body.mob-open #sb {
+        transform: translateX(0);
+      }
+
+      body.mob-open .sb-backdrop {
+        display: block;
+      }
+
+      main {
+        margin-left: 0;
+        padding: calc(var(--hd-h) + 16px) 16px 48px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-thumb {
+        max-width: 170px;
+      }
+
+      .hub-back span,
+      .mod-pill-link {
+        display: none;
+      }
+
+      .search-wrap {
+        max-width: 210px;
+      }
+    }
+
+    @media print {
+      #sb, header.top-bar, .sb-backdrop, .flow-controls, .quiz-retry, .topic-nav-bar {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <button class="ib" id="mn" type="button" aria-label="Toggle sidebar">☰</button>
+    <a class="hub-back" href="index.html#learning-hub/lsc-q3201" title="Back to Supply Chain Associate Book in Learning Hub">
+      <img src="assets/images/logo.svg" alt="SupplyChain Learn">
+      <span>← Handbook</span>
+    </a>
+    <a class="mod-pill-link" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html" title="Open Module 1 / Chapter 1">Module 1</a>
+    <a class="mod-pill-link" href="Module_2_Loading_Unloading_and_Receiving.html" title="Open Module 2 / Chapter 2">Module 2</a>
+    <a class="mod-pill-link" href="Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html" title="Open Module 3 / Chapter 3">Module 3</a>
+    <a class="mod-pill-link" href="Module_4_Line_Feeding_Operations.html" title="Open Module 4 / Chapter 4">Module 4</a>
+    <a class="mod-pill-link" href="Module_5_Basic_Order_Fulfillment_and_Picking.html" title="Open Module 5 / Chapter 5">Module 5</a>
+    <button type="button" class="mod-pill-link active" id="hdMod6IndexBtn" title="Module 6 Topic Index">Module 6</button>
+    <b class="brand-title">🛡️ 6. Health, Safety, Security, Integrity &amp; Ethics</b>
+    <div class="search-wrap">
+      <span class="mag" aria-hidden="true">🔍</span>
+      <input id="se" type="search" placeholder="Search Module 6…" aria-label="Search Module 6 notes" autocomplete="off">
+      <button type="button" class="clr" id="seClr" aria-label="Clear search">&times;</button>
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <button class="ib" id="th" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">🌓</button>
+    <button class="ib" type="button" onclick="window.print()" aria-label="Print notes" title="Print notes">🖨</button>
+    <div id="pg"></div>
+  </header>
+
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+  <nav id="sb" aria-label="Module 6 topics navigation"></nav>
+  <main id="m"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = (s) => document.querySelector(s);
+      const H = (t, c, h) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        e.innerHTML = h || "";
+        return e;
+      };
+
+      const HUB_THEME_KEY = "scl_hub_theme_v1";
+      const MOD6_PROGRESS_KEY = "lsc_sca_mod6_v1";
+
+      /* ================= THEME SYNC ================= */
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(HUB_THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      }
+      initTheme();
+
+      $("#th").onclick = () => {
+        const r = document.documentElement;
+        const next = r.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        r.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem(HUB_THEME_KEY, next);
+        } catch (e) {}
+      };
+
+      /* ================= INDEPENDENT PROGRESS PERSISTENCE ================= */
+      let savedState = { done: {} };
+      try {
+        const raw = JSON.parse(localStorage.getItem(MOD6_PROGRESS_KEY));
+        if (raw && typeof raw === "object" && raw.done) {
+          savedState = raw;
+        }
+      } catch (e) {}
+
+      function persistProgress() {
+        try {
+          localStorage.setItem(MOD6_PROGRESS_KEY, JSON.stringify(savedState));
+        } catch (e) {}
+      }
+
+      /* ================= OFFICIAL CHAPTER 6 DATA (LSC/N9911 · Pages 103–149) ================= */
+      const LEARNING_OUTCOMES = [
+        "1. Detail the safety regulations and procedures w.r.t fire hazards, biohazards, etc.",
+        "2. Explain various PPE utilized in logistics and their uses.",
+        "3. Describe data safety regulations and clear worktable policy.",
+        "4. Explain the importance of taking care of personal health and hygiene.",
+        "5. Detail the standard procedures to be followed during emergency situations.",
+        "6. Explain 5s at workplace and code of ethics."
+      ];
+
+      const TOPICS = [
+        // Unit 6.1
+        {
+          id: "6.1.1",
+          hash: "topic-6-1-1",
+          unitNumber: "Unit 6.1",
+          unitTitle: "Unit 6.1 - What is Integrity & Ethics?",
+          unitObjectives: [
+            "1. Explain the concepts of integrity & ethics.",
+            "2. Discuss the difference between integrity and ethics."
+          ],
+          number: "6.1.1",
+          title: "Ethics",
+          pdfPages: "Pages 105–106",
+          shortDesc: "Definition of Ethics, mandatory organizational codes, Code of Conduct vs. Code of Ethics vs. Statement of Values, and the six corporate core values.",
+          highlights: ["Concepts of Code of Ethics", "6 Core Corporate Values", "Practice Quiz"]
+        },
+        {
+          id: "6.1.2",
+          hash: "topic-6-1-2",
+          unitNumber: "Unit 6.1",
+          unitTitle: "Unit 6.1 - What is Integrity & Ethics?",
+          unitObjectives: [
+            "1. Explain the concepts of integrity & ethics.",
+            "2. Discuss the difference between integrity and ethics."
+          ],
+          number: "6.1.2",
+          title: "Integrity",
+          pdfPages: "Pages 107–108",
+          shortDesc: "Integrity as an internal personal choice to be fair and honest, workplace integrity behaviors, real-life examples, and what differentiates Ethics from Integrity.",
+          highlights: ["Ethics vs. Integrity Table", "6 Workplace Rules", "Practice Quiz"]
+        },
+        // Unit 6.2
+        {
+          id: "6.2.1",
+          hash: "topic-6-2-1",
+          unitNumber: "Unit 6.2",
+          unitTitle: "Unit 6.2 - Seven Key Principles of Ethics in Logistics Industry",
+          unitObjectives: [
+            "1. Identify the seven main principles of Ethics in Logistics."
+          ],
+          number: "6.2.1",
+          title: "Ethics Principle",
+          pdfPages: "Pages 109–113",
+          shortDesc: "All 7 pillars of Logistics Ethics: Honesty, Integrity, Leadership & Respect, Accountability, Openness, Fairness, and Selflessness & Non-judgemental reporting.",
+          highlights: ["7 Logistics Principles", "Honesty vs. Integrity", "Practice Quiz"]
+        },
+        // Unit 6.3
+        {
+          id: "6.3.1",
+          hash: "topic-6-3-1",
+          unitNumber: "Unit 6.3",
+          unitTitle: "Unit 6.3 - Identification of Corrupt Practices & Laws",
+          unitObjectives: [
+            "1. Identify the corrupt practices in the logistics industry & create awareness."
+          ],
+          number: "6.3.1",
+          title: "Corrupt Practices & Laws",
+          pdfPages: "Pages 114–115",
+          shortDesc: "How intermediaries, slush funds, and corruption across Local, State, and Port/Airport levels inflate logistics cost, procurement fraud risks, and internal compliance controls.",
+          highlights: ["Local / State / Port Levels", "Procurement Fraud", "Practice Quiz"]
+        },
+        {
+          id: "6.3.2",
+          hash: "topic-6-3-2",
+          unitNumber: "Unit 6.3",
+          unitTitle: "Unit 6.3 - Identification of Corrupt Practices & Laws",
+          unitObjectives: [
+            "1. Identify the corrupt practices in the logistics industry & create awareness."
+          ],
+          number: "6.3.2",
+          title: "Anti-corruption laws in India",
+          pdfPages: "Page 116",
+          shortDesc: "Five Indian anti-corruption Acts, 6-month to 7-year bribery sentences, UNCAC, Lokpal Act 2013, Whistle-Blowers Protection Act 2011, and PCA vs. US FCPA comparison.",
+          highlights: ["5 Major Indian Acts", "PCA vs. US FCPA", "Practice Quiz"]
+        },
+        // Unit 6.4
+        {
+          id: "6.4.1",
+          hash: "topic-6-4-1",
+          unitNumber: "Unit 6.4",
+          unitTitle: "Unit 6.4 - Code of Conduct & Etiquette",
+          unitObjectives: [
+            "1. Practice the prescribed code of conduct and etiquette"
+          ],
+          number: "6.4.1",
+          title: "Employee Etiquette",
+          pdfPages: "Pages 118–119",
+          shortDesc: "16 mandatory employee etiquette standards covering punctuality, dress code, zero alcohol, data confidentiality, silent phones, clutter-free desks, email etiquette, and dignity.",
+          highlights: ["16 Etiquette Rules", "Clear Worktable Policy", "Practice Quiz"]
+        },
+        // Unit 6.5
+        {
+          id: "6.5.1",
+          hash: "topic-6-5-1",
+          unitNumber: "Unit 6.5",
+          unitTitle: "Unit 6.5 - Document Integrity & Ethics Violation/Escalation Matrix",
+          unitObjectives: [
+            "1. Identify what ethics & integrity violations are.",
+            "2. Document them & act promptly.",
+            "3. Report violations as per the laid down escalation matrix."
+          ],
+          number: "6.5.1",
+          title: "Cyber Incidents",
+          pdfPages: "Pages 121–122",
+          shortDesc: "Why physical transport relies on data, four essential cybersecurity safeguards (protocols, vendor liability, specialist partners, penetration audits), and transport cyber threats.",
+          highlights: ["4 Cybersecurity Pillars", "Vendor Data Liability", "Practice Quiz"]
+        },
+        {
+          id: "6.5.2",
+          hash: "topic-6-5-2",
+          unitNumber: "Unit 6.5",
+          unitTitle: "Unit 6.5 - Document Integrity & Ethics Violation/Escalation Matrix",
+          unitObjectives: [
+            "1. Identify what ethics & integrity violations are.",
+            "2. Document them & act promptly.",
+            "3. Report violations as per the laid down escalation matrix."
+          ],
+          number: "6.5.2",
+          title: "Integrity & Ethics Violations",
+          pdfPages: "Pages 123–126",
+          shortDesc: "Ethical decision-making algorithm (Fig 6.5.2), 6-step Action Decision-Making Model, confidential Ethics Helpline reporting, and Grievance Redressal flow.",
+          highlights: ["Decision Algorithm SVG", "6-Step Action Model", "Grievance Redressal"]
+        },
+        {
+          id: "6.5.3",
+          hash: "topic-6-5-3",
+          unitNumber: "Unit 6.5",
+          unitTitle: "Unit 6.5 - Document Integrity & Ethics Violation/Escalation Matrix",
+          unitObjectives: [
+            "1. Identify what ethics & integrity violations are.",
+            "2. Document them & act promptly.",
+            "3. Report violations as per the laid down escalation matrix."
+          ],
+          number: "6.5.3",
+          title: "Escalation Matrix",
+          pdfPages: "Page 127",
+          shortDesc: "Governance escalation tiers (Employees → Compliance Dept → CCO/CEO → Audit Committee), Credit Suisse case study, top-officer reporting, and strict non-retaliation.",
+          highlights: ["Governance Tiers", "Credit Suisse Case", "Non-Retaliation"]
+        },
+        // Unit 6.6
+        {
+          id: "6.6.1",
+          hash: "topic-6-6-1",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "1. Describe Safety regulations",
+            "2. Explain fire hazard",
+            "3. Elaborate biohazard",
+            "4. Identify safety equipment",
+            "5. Understand key principals of ergonomics",
+            "6. Understand benefits of ergonomics",
+            "7. Understand legal aspect of ergonomics"
+          ],
+          number: "6.6.1",
+          title: "Key Principles of Ergonomics in the Warehouse Environment",
+          pdfPages: "Pages 129–130",
+          shortDesc: "Six foundational ergonomic principles preventing MSDs and fatigue: Anthropometry, Workstation Design, Material Handling, Lighting & Visibility, Noise Control, and Work Organization.",
+          highlights: ["6 Ergonomic Principles", "Neutral Body Posture", "Practice Quiz"]
+        },
+        {
+          id: "6.6.2",
+          hash: "topic-6-6-2",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "5. Understand key principals of ergonomics",
+            "6. Understand benefits of ergonomics"
+          ],
+          number: "6.6.2",
+          title: "Benefits of Ergonomics in the Warehouse Environment",
+          pdfPages: "Page 130",
+          shortDesc: "Six organizational & worker benefits: Reduced Injuries (MSDs), Increased Productivity, Worker Comfort, Enhanced Quality & Accuracy, Reduced Absenteeism/Turnover, and Cost Savings.",
+          highlights: ["MSD Reduction", "Quality & Cost Savings", "Practice Quiz"]
+        },
+        {
+          id: "6.6.3",
+          hash: "topic-6-6-3",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "7. Understand legal aspect of ergonomics"
+          ],
+          number: "6.6.3",
+          title: "Legal and Regulatory Considerations",
+          pdfPages: "Page 131",
+          shortDesc: "Six legal frameworks governing ergonomics: OHS Laws, Ergonomics Standards, Manual Handling, Display Screen Equipment (DSE), Disability/Accessibility, and Incident Reporting.",
+          highlights: ["DSE & Manual Handling", "6 Legal Areas", "Practice Quiz"]
+        },
+        {
+          id: "6.6.4",
+          hash: "topic-6-6-4",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "5. Understand key principals of ergonomics",
+            "6. Understand benefits of ergonomics"
+          ],
+          number: "6.6.4",
+          title: "Importance of Worker Participation",
+          pdfPages: "Page 132",
+          shortDesc: "Six reasons worker engagement drives ergonomic success: Expertise utilization, Ownership, Enhanced Design, Hazard Identification, Heightened Compliance, and Sustainable Solutions.",
+          highlights: ["6 Participation Drivers", "Hazard Pinpointing", "Practice Quiz"]
+        },
+        {
+          id: "6.6.5",
+          hash: "topic-6-6-5",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "1. Describe Safety regulations"
+          ],
+          number: "6.6.5",
+          title: "Safety Regulation",
+          pdfPages: "Page 133",
+          shortDesc: "Why safety rules fail under shortcuts, Finished Goods vs. Raw Materials sites, corporate obligations, and 6 mandatory warehouse safety rules.",
+          highlights: ["6 Warehouse Rules", "Corporate Obligation", "Practice Quiz"]
+        },
+        {
+          id: "6.6.6",
+          hash: "topic-6-6-6",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "2. Explain fire hazard"
+          ],
+          number: "6.6.6",
+          title: "Safety Against Fire Hazard",
+          pdfPages: "Pages 133–134",
+          shortDesc: "Six fire hazard prevention mandates: banning flammables, evacuation plan, illuminated exits/signage, quarterly fire drills minimum, regular alarm testing, and HSE officer.",
+          highlights: ["Quarterly Fire Drills", "HSE Officer & Plan", "Practice Quiz"]
+        },
+        {
+          id: "6.6.7",
+          hash: "topic-6-6-7",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "3. Elaborate biohazard"
+          ],
+          number: "6.6.7",
+          title: "Safety Against Biohazard",
+          pdfPages: "Pages 134–135",
+          shortDesc: "Four primary biological hazard agents (Bacteria, Viruses, Fungi, Parasites) plus the 5-step Biohazard Risk Management & Hierarchy of Controls framework.",
+          highlights: ["4 Biohazard Pathogens", "5-Step Risk Assessment", "Practice Quiz"]
+        },
+        {
+          id: "6.6.7-ppe",
+          hash: "topic-6-6-7-ppe",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "4. Identify safety equipment"
+          ],
+          number: "6.6.7 PPE",
+          title: "PPE (Printed as Section 6.6.7)",
+          pdfPages: "Pages 135–136",
+          shortDesc: "Eight categories of Personal Protective Equipment shielding head, eyes/face, ears, lungs, skin, body, height-work, and feet, with an interactive PPE Body Map SVG.",
+          highlights: ["8 PPE Categories", "Interactive PPE SVG", "Practice Quiz"]
+        },
+        {
+          id: "6.6.9",
+          hash: "topic-6-6-9",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "1. Describe Safety regulations"
+          ],
+          number: "6.6.9",
+          title: "Organization Procedure on Safety",
+          pdfPages: "Page 137",
+          shortDesc: "Safety accountability for warehouse roles, mandatory refresher training, prompt incident reporting, and the 6 workplace hazard categories (Physical to Psychological).",
+          highlights: ["6 Hazard Categories", "Proactive Safety Culture", "Practice Quiz"]
+        },
+        {
+          id: "6.6.10",
+          hash: "topic-6-6-10",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "1. Describe Safety regulations"
+          ],
+          number: "6.6.10",
+          title: "Unsafe Working Condition and Reporting",
+          pdfPages: "Pages 137–138",
+          shortDesc: "Common unsafe conditions causing warehouse accidents: wet/spill floors, exposed cords/hoses, fatigue from excessive overtime, poor ventilation, damaged infrastructure, and PPE non-compliance.",
+          highlights: ["6 Unsafe Conditions", "Associate Responsibility", "Practice Quiz"]
+        },
+        {
+          id: "6.6.11",
+          hash: "topic-6-6-11",
+          unitNumber: "Unit 6.6",
+          unitTitle: "Unit 6.6 - Personal Safety",
+          unitObjectives: [
+            "1. Describe Safety regulations",
+            "2. Explain fire hazard",
+            "4. Identify safety equipment"
+          ],
+          number: "6.6.11",
+          title: "Safety at Workplace",
+          pdfPages: "Pages 138–139",
+          shortDesc: "Preventing Slips, Trips, and Falls (the #1 workplace injury cause), Fire Safety frequency (weekly alarm tests, quarterly drills, fire warden), PPE compliance, and staff safety incentives.",
+          highlights: ["Slips/Trips/Falls 6 Tips", "Fire Warden & Weekly Alarm", "Practice Quiz"]
+        },
+        // Unit 6.7
+        {
+          id: "6.7.1",
+          hash: "topic-6-7-1",
+          unitNumber: "Unit 6.7",
+          unitTitle: "Unit 6.7 - Workplace Cleanliness & 5S",
+          unitObjectives: [
+            "1. Explain the workplace cleanliness etiquettes"
+          ],
+          number: "6.7.1",
+          title: "Workplace Cleanliness",
+          pdfPages: "Page 141",
+          shortDesc: "Unobstructed pathways/exits/first aid, approved hazardous containers vs. separate combustible storage, daily dock & sprinkler checks, hoist hook latches, weekly ladder inspections, and safety signs.",
+          highlights: ["Daily Dock & Weekly Ladders", "Chemical Separation", "Practice Quiz"]
+        },
+        {
+          id: "6.7.2",
+          hash: "topic-6-7-2",
+          unitNumber: "Unit 6.7",
+          unitTitle: "Unit 6.7 - Workplace Cleanliness & 5S",
+          unitObjectives: [
+            "2. Elaborate the concept of 5S"
+          ],
+          number: "6.7.2",
+          title: "Safety Regulation (5S System)",
+          pdfPages: "Pages 142–144",
+          shortDesc: "Complete 5S methodology: Seiri (Sort), Seiton (Set in Order/Stabilize), Seiso (Shine/Cleaning), Seiketsu (Standardize), and Shitsuke (Sustain/Discipline) with animated workflow.",
+          highlights: ["5 Japanese 5S Pillars", "Animated 5S Flow", "Warehouse Examples"]
+        },
+        // Unit 6.8
+        {
+          id: "6.8.1",
+          hash: "topic-6-8-1",
+          unitNumber: "Unit 6.8",
+          unitTitle: "Unit 6.8 - Personal Health & Hygiene",
+          unitObjectives: [
+            "1. Explain the importance of personal health and hygiene"
+          ],
+          number: "6.8.1",
+          title: "Personal Health and Hygiene",
+          pdfPages: "Page 145",
+          shortDesc: "Official hygiene policies and 4 workplace standards: cover coughs/sneezes with elbow/tissue, avoid touching face/eyes/nose/mouth, use closed bins, stay home when infectious.",
+          highlights: ["4 Workplace Standards", "Closed-Bin Disposal", "Practice Quiz"]
+        },
+        {
+          id: "6.8.2",
+          hash: "topic-6-8-2",
+          unitNumber: "Unit 6.8",
+          unitTitle: "Unit 6.8 - Personal Health & Hygiene",
+          unitObjectives: [
+            "2. Describe the preventive health check-up"
+          ],
+          number: "6.8.2",
+          title: "Preventive Health Check-up",
+          pdfPages: "Pages 145–146",
+          shortDesc: "Proactive symptomless health screenings, early disease detection, fewer costly emergencies/absences, employer tax savings, and higher morale & loyalty.",
+          highlights: ["Symptomless Detection", "Cost & Morale Value", "Practice Quiz"]
+        },
+        {
+          id: "6.8.3",
+          hash: "topic-6-8-3",
+          unitNumber: "Unit 6.8",
+          unitTitle: "Unit 6.8 - Personal Health & Hygiene",
+          unitObjectives: [
+            "3. Explain the procedure to handle emergency situations"
+          ],
+          number: "6.8.3",
+          title: "Handling Emergency Situations",
+          pdfPages: "Page 146",
+          shortDesc: "Six immediate post-accident emergency actions: assume control, provide first aid/call emergency services, prevent secondary hazards, record witnesses, preserve evidence, evacuate on fire.",
+          highlights: ["6 Emergency Actions", "Evidence Preservation", "Practice Quiz"]
+        },
+        {
+          id: "6.8.4",
+          hash: "topic-6-8-4",
+          unitNumber: "Unit 6.8",
+          unitTitle: "Unit 6.8 - Personal Health & Hygiene",
+          unitObjectives: [
+            "4. Explain the importance of fire safety drill"
+          ],
+          number: "6.8.4",
+          title: "Fire Safety Drill",
+          pdfPages: "Pages 146–147",
+          shortDesc: "Two parts of every drill: 5 alarm-response actions (calm, stop work, no belongings, no elevators, close unlocked door) and 5 building-navigation actions (Exit signs, hot-door check, stairs, crawl low).",
+          highlights: ["5 Alarm + 5 Nav Steps", "Animated Drill Flow", "Practice Quiz"]
+        },
+        {
+          id: "6.8.5",
+          hash: "topic-6-8-5",
+          unitNumber: "Unit 6.8",
+          unitTitle: "Unit 6.8 - Personal Health & Hygiene",
+          unitObjectives: [
+            "3. Explain the procedure to handle emergency situations",
+            "4. Explain the importance of fire safety drill"
+          ],
+          number: "6.8.5",
+          title: "Rescue Against Fire Hazard",
+          pdfPages: "Page 147",
+          shortDesc: "Alarm & calling 999 or 112, extinguishing person-on-fire safely (non-flammable sheet/blanket/roll), and burn first aid (cold running tap water 20 min minimum, no ice/butter/creams, >20% medical care).",
+          highlights: ["999 / 112 Emergency", "20-Min Cold Water Rule", "Practice Quiz"]
+        },
+        // Summary & Official Exercise
+        {
+          id: "summary",
+          hash: "topic-summary",
+          unitNumber: "Exercise & Wrap-Up",
+          unitTitle: "Exercise & Wrap-Up (Page 149)",
+          unitObjectives: [
+            "Revise all key Ethics, Security, Safety, 5S, and Health terminology via 16 interactive flashcards.",
+            "Complete the Official Handbook Exercise (4 Descriptive Questions + 5 Fill in the Blanks, Page 149) and take the 20-question Mixed Chapter 6 Test."
+          ],
+          number: "Summary",
+          title: "Flashcards, Chapter Takeaways & Handbook Exercise",
+          pdfPages: "Page 149",
+          shortDesc: "16 tap-to-flip flashcards, complete Unit 6.1–6.8 revision notes, Official Page 149 Descriptive Questions & Fill-in-the-Blanks, and a 20-question Mixed Chapter Test.",
+          highlights: ["16 Flashcards", "Official Page 149 Exercise", "20-Q Chapter Test"]
+        }
+      ];
+
+      /* Animated Process Flows */
+      const GRIEVANCE_FLOW = [
+        ["📩", "1. Input Received", "Report arrives confidentially or anonymously from employee, citizen, or customer via Ethics Helpline, email, phone, in-person, or mail."],
+        ["🔢", "2. Acknowledgement & Routing", "A tracking reference is issued and the report goes straight to the Chief Compliance Officer & ethics officials (escalating to Senior Executives if delayed)."],
+        ["⚖️", "3. Investigation & Action", "Confirmed breaches of Code of Conduct, company policies, or law undergo investigation, status tracking, and corrective action."],
+        ["📣", "4. Notification & Verification", "An Action Taken Notification is sent; the reporter verifies resolution or flags unresolved issues cleanly."],
+        ["📊", "5. Reports & Statistics", "Closed cases generate compliance reports and statistics for Board Audit Committee oversight and continuous improvement."]
+      ];
+
+      const FIVE_S_FLOW = [
+        ["🏷️", "1. Seiri · Sort", "Systematically remove unwanted/unnecessary items (waste strapping, broken pallets, damaged cartons, redundant packaging); classify by frequency of use (frequent, rare, unused) and red-tag unused stock."],
+        ["📐", "2. Seiton · Set in Order", "\"A place for everything & everything in its place\": position frequently used tools near workstations; move rare items, GRN/invoices, and reserve stock away from primary aisles."],
+        ["🧹", "3. Seiso · Shine", "Keep offices, loading docks, operational zones, and restrooms spotless; assign cleaning accountability across every employee from associates to executives."],
+        ["📏", "4. Seiketsu · Standardize", "Make Sort, Set in Order, and Shine uniform across the warehouse through consistent labelling, filing, color categorization, and clear floor signage to cut errors."],
+        ["🔁", "5. Shitsuke · Sustain", "Embed 5S into daily discipline and habit through self-awareness, recurring 5S checklists, team training, and continuous improvement culture."]
+      ];
+
+      const FIRE_DRILL_FLOW = [
+        ["🚨", "1. Alarm Sounds", "Stay calm, avoid panic/noise to hear instructions, stop work immediately, and DO NOT delay to finish tasks or gather personal belongings."],
+        ["🚪", "2. Check Doors & Exit", "Follow illuminated 'Exit' signs. Before opening any closed door, feel for heat or look for smoke—choose an alternate route if hot. Last person out closes the door without locking."],
+        ["🪜", "3. Stairs Only (Never Lifts)", "Always descend using stairways—never elevators during fires. If encountering smoke, crawl low to reduce smoke inhalation and keep visibility."],
+        ["🤝", "4. Assembly & 999 / 112", "Gather at the designated sky lobby/main lobby/ground-floor assembly point. Activate nearest fire alarm if safe without delaying escape and dial emergency services (999 or 112)."],
+        ["🩹", "5. Rescue & Burn Aid", "Cover person on fire with non-flammable sheet/blanket and roll to smother. Treat burns with cool running water for 20+ min (NO ice, butter, or creams); seek medical care if blisters or >20% body area."]
+      ];
+
+      /* 16 Key-Term Flashcards */
+      const FLASHCARDS = [
+        ["Ethics", "External rules and regulations formed to guide individuals under moral principles; organizations impose a mandatory Code of Ethics."],
+        ["Integrity", "Internal personal choice to be fair and honest in actions and words—even when unobserved or without written rules."],
+        ["6 Corporate Core Values", "Trustworthiness, Respect, Responsibility, Fairness, Caring, and Citizenship (Fig 6.1.3)."],
+        ["Honesty vs. Integrity Principle", "Honesty tells the truth about what we say we will do; integrity upholds honesty in action. Honesty cannot guarantee integrity, whereas integrity guarantees honesty."],
+        ["PCA vs. US FCPA", "India's Prevention of Corruption Act (PCA, 1988) targets primarily the bribe taker (and makes facilitation payments illegal); US FCPA focuses on the bribe giver."],
+        ["Whistle-Blowers Protection Act", "2011 Indian law (Presidential assent 9 May 2014) investigating public-servant corruption while protecting people who expose wrongdoing."],
+        ["Workplace Data & Clear Desk", "Confidential company data must never be shared outside; keep workstations clutter-free of unwanted files and do not eat lunch at desks."],
+        ["Ethical Decision Algorithm", "Ask 4 checks before acting: 1) Is it legal? 2) Could it violate policy? 3) Financial gain? 4) Employee expectations? If unsure, ask supervisor / Compliance / VCU Helpline."],
+        ["Non-Retaliation Rule", "Good-faith ethics or violation reports via Ethics Hotlines may be anonymous and must never face retaliation (Escalation Matrix, p. 127)."],
+        ["Ergonomics & Anthropometry", "Scientific workstation/task design matching workers' physical dimensions (height, reach, body size) to prevent musculoskeletal disorders (MSDs)."],
+        ["4 Primary Biohazard Types", "Bacteria (treated with antibiotics), Viruses (COVID-19, flu, measles), Fungi (~300 pathogenic species), and Parasites (live on/in hosts)."],
+        ["Slips, Trips & Falls", "The #1 single biggest cause of work-related injuries worldwide—prevented via good housekeeping, warning signs, anti-slip paint/tape/shoes, level floors, height training."],
+        ["Fire Drill & Alarm Frequency", "Official Handbook standards: fire evacuation plan & HSE officer, fire drills quarterly at minimum, and fire alarms tested weekly (p. 139)."],
+        ["5S Japanese Words", "Seiri (Sort), Seiton (Set in Order), Seiso (Shine), Seiketsu (Standardize), and Shitsuke (Sustain/Discipline)."],
+        ["Emergency Scene First Steps", "Assume control, give immediate first aid/call help, guard against secondary accidents (e.g. spills), record witnesses, preserve evidence, follow evacuation plan."],
+        ["Burn First Aid (20-Min Rule)", "Apply cold running tap water for at least 20 minutes (or alternate 2 wet cloths every 2 min); keep rest warm; NEVER use ice, butter, or creams; remove clothing/jewellery."]
+      ];
+
+      /* Official Handbook Exercise (Page 149) */
+      const HANDBOOK_DESC = [
+        {
+          q: "1. Define the terms - integrity and ethics in simple words",
+          ans: "<strong>Ethics</strong> are external rules, regulations, and moral principles imposed by an organization to maintain professionalism and protect clients, employees, and society. <strong>Integrity</strong> is an internal personal choice to remain truthful, fair-minded, and honest in words and actions—doing the right thing even when no one is watching."
+        },
+        {
+          q: "2. List any six corporate codes of ethics",
+          ans: "Per Fig 6.1.3 (Page 106), the six core corporate codes of ethics values are: <strong>1. Trustworthiness · 2. Respect · 3. Responsibility · 4. Fairness · 5. Caring · 6. Citizenship</strong>."
+        },
+        {
+          q: "3. Give three examples of ethical behaviour",
+          ans: "Examples from Units 6.1–6.4: (1) Reporting data and records accurately, honestly, and on time under confidentiality laws; (2) Treating all colleagues, subordinates, and customers fairly without bias or bribery; (3) Keeping confidential client/company data secure and following the Code of Conduct."
+        },
+        {
+          q: "4. Give three examples of Integrity in the workplace",
+          ans: "Examples from Fig 6.1.4 & Unit 6.1.2 (Page 107): (1) Never steal workplace supplies or take credit for a teammate's work/ideas; (2) Step out of any conflict of interest immediately and disclose everything openly in business deals; (3) Don't let teammates take the fall—own up to mistakes and refuse unlawful orders even at personal cost."
+        }
+      ];
+
+      const HANDBOOK_FIBS = [
+        {
+          prompt: "1. There are __________ primary types of biological hazards.",
+          accept: ["4", "four"],
+          canonical: "four (4)",
+          exp: "Unit 6.6.7 (Page 134): The four primary types of biological hazards are Bacteria, Viruses, Fungi, and Parasites."
+        },
+        {
+          prompt: "2. Parasites are __________.",
+          accept: ["organisms residing on or within hosts", "organisms", "living organisms", "biohazard", "pathogens", "biological agents", "sustenance"],
+          canonical: "organisms residing on or within hosts for sustenance (reliant on hosts for their life cycles)",
+          exp: "Unit 6.6.7 Categories of Biohazards (Page 134): 'Parasites: Organisms residing on or within hosts for sustenance, although reliant on hosts for their life cycles, capable of inducing disease and mortality.'"
+        },
+        {
+          prompt: "3. Data could be in form of __________.",
+          accept: ["records", "documents", "files", "digital", "physical", "information", "paper", "electronic"],
+          canonical: "digital or physical records, documents, files, and information",
+          exp: "Units 6.2.1 & 6.4.1 (Pages 110, 118, 121): Information and data recorded in physical/digital files, records, emails, and supply-chain IT systems must remain protected and confidential."
+        },
+        {
+          prompt: "4. __________ is a workplace organization methodology aimed at enhancing employee efficiency, effectiveness, and safety.",
+          accept: ["5s", "5 s"],
+          canonical: "5S",
+          exp: "Unit 6.7.2 (Page 142): 'The 5S system is a workplace organization methodology aimed at enhancing employee efficiency, effectiveness, and safety.'"
+        },
+        {
+          prompt: "5. As a corporate, companies are also officially __________ to implement and maintain safety procedures.",
+          accept: ["obligated", "required", "mandated", "responsible"],
+          canonical: "obligated",
+          exp: "Unit 6.6.5 Safety Regulation (Page 133): 'As corporations, companies are obligated to officially implement and maintain safety procedures.'"
+        }
+      ];
+
+      /* M6_Q Practice Question Bank (56 Questions across all 27 topics) */
+      const TF_OPTS = ["True", "False"];
+      const M6_Q = [
+        // 6.1.1 (2)
+        ["6.1.1", "Which concept in Fig 6.1.1 is the most comprehensive document consisting of general statements that serve as principles and the basis for rules of conduct?", ["Code of ethics (corporate/business ethics)", "Shift meal voucher", "Daily truck gate pass", "Empty bin label"], 0, "Unit 6.1.1 Fig 6.1.1 (Page 105)."],
+        ["6.1.1", "Which six core values make up Corporate Codes of Ethics in Fig 6.1.3?", ["Speed, Volume, Profit, Overtime, Secrecy, Shortcuts", "Trustworthiness, Respect, Responsibility, Fairness, Caring, Citizenship", "Pallet, Crate, Forklift, Rack, Conveyor, Ramp", "Cash, Commission, Slush fund, Bribe, Graft, Bonus"], 1, "Unit 6.1.1 Fig 6.1.3 (Page 106)."],
+
+        // 6.1.2 (2)
+        ["6.1.2", "How do Ethics and Integrity fundamentally differ according to Unit 6.1.2?", ["Ethics is internal and optional; integrity is forced", "Integrity is an internal personal choice; ethics consists of external rules that can be imposed on individuals", "They have opposite goals in business", "Integrity only applies to truck drivers"], 1, "Unit 6.1.2 (Pages 107–108)."],
+        ["6.1.2", "Returning to a store to pay for something forgotten and telling a cashier when over-returned change are examples of personal integrity.", TF_OPTS, 0, "True — Unit 6.1.2 Page 107."],
+
+        // 6.2.1 (3)
+        ["6.2.1", "According to Ethics Principle 2 (Page 110), what is the critical difference between Honesty and Integrity?", ["Honesty cannot guarantee integrity, whereas integrity can guarantee honesty", "Neither applies in logistics", "Honesty is optional if profits rise", "Integrity ignores codes of conduct"], 0, "Unit 6.2.1 Ethics Principle 2 (Page 110)."],
+        ["6.2.1", "Under Ethics Principle 5 (Openness), if terms were hidden only in 'small print' after a contract is signed, what happens to business credibility?", ["It harms credibility, trust, and risks future business when customers switch vendors", "It strengthens long-term partnerships automatically", "It exempts the company from antitrust law", "It guarantees zero queries"], 0, "Unit 6.2.1 Ethics Principle 5 (Page 112)."],
+        ["6.2.1", "What golden guidance closes Ethics Principle 7 (Selflessness & Non-judgemental)?", ["'If in doubt, always ask before acting!'", "'Wait until the audit ends to report bribery'", "'Only CEOs follow the code of conduct'", "'Never admit mistakes on the floor'"], 0, "Unit 6.2.1 Page 113."],
+
+        // 6.3.1 (2)
+        ["6.3.1", "In Indian logistics operations, how are improper payments typically disguised by corrupt third-party intermediaries?", ["Transparent e-tendering logs", "Fake documents, excessive commissions/margins, slush funds parked with third parties, and cash payments", "Standard GST invoices only", "Open employee townhalls"], 1, "Unit 6.3.1 (Page 114)."],
+        ["6.3.1", "Excessive political interference across local, state, and port/airport levels raises logistics costs manifold and makes Indian goods less competitive globally.", TF_OPTS, 0, "True — Unit 6.3.1 (Pages 114–115)."],
+
+        // 6.3.2 (2)
+        ["6.3.2", "How does India's Prevention of Corruption Act (PCA) differ from the US Foreign Corrupt Practices Act (FCPA)?", ["PCA targets primarily the bribe taker and makes facilitation payments illegal in India, whereas FCPA focuses on the bribe giver", "PCA allows facilitation cash at ports", "PCA only applies to private warehouses", "FCPA is an Indian parliamentary law"], 0, "Unit 6.3.2 (Page 116)."],
+        ["6.3.2", "Under Indian anti-corruption laws, imprisonment sentences for bribery can range from:", ["1 day to 2 weeks", "6 months to 7 years", "Mandatory lifetime exile", "No criminal penalty exists"], 1, "Unit 6.3.2 (Page 116)."],
+
+        // 6.4.1 (2)
+        ["6.4.1", "According to Unit 6.4.1, if office timing starts at 9:00 AM, when should a disciplined employee arrive?", ["9:15 AM", "8:50 AM", "10:00 AM", "After lunch"], 1, "Unit 6.4.1 (Page 118)."],
+        ["6.4.1", "Which workplace behaviors violate Employee Etiquette in Unit 6.4.1?", ["Spreading rumours, eating lunch at a cluttered desk, loud ringtones/earbuds, reading colleagues' emails, and arriving intoxicated", "Greeting coworkers with a smile", "Looping supervisors on clear emails", "Treating female employees with respect and dignity"], 0, "Unit 6.4.1 (Pages 118–119)."],
+
+        // 6.5.1 (2)
+        ["6.5.1", "Why is the logistics sector exceptionally vulnerable to cyber incidents?", ["Because it uses zero computers", "Because physical movement of goods depends directly on continuous data and information exchange", "Only ships carry barcodes", "Cyber attacks only target cafeterias"], 1, "Unit 6.5.1 Cyber Incidents (Page 121)."],
+        ["6.5.1", "Encouraging white-hat hackers, regular penetration testing, and annual or bi-annual security audits helps protect logistics networks and IP.", TF_OPTS, 0, "True — Unit 6.5.1 Pillar 4 (Page 122)."],
+
+        // 6.5.2 (2)
+        ["6.5.2", "In the Decision-Making Algorithm (Fig 6.5.2), when should you choose 'Go for it'?", ["Whenever a task saves 5 minutes under stress", "Only when the action is legal, does NOT violate policy, does NOT financially benefit you improperly, and aligns with Employee Expectations", "Whenever no supervisor is nearby", "Whenever a vendor offers cash"], 1, "Unit 6.5.2 Fig 6.5.2 (Page 123)."],
+        ["6.5.2", "Employees using the Ethics Helpline to report potential breaches may choose to identify themselves or remain anonymous.", TF_OPTS, 0, "True — Unit 6.5.2 (Page 126)."],
+
+        // 6.5.3 (2)
+        ["6.5.3", "In an Escalation Matrix (Credit Suisse case, p. 127), to whom are alleged violations by very senior officers (CEO, CFO, Head of Accounting) reported?", ["Warehouse trainees", "The General Counsel or the Audit Committee of the Board of Directors", "Only the accused officer directly", "Social media comment boards"], 1, "Unit 6.5.3 (Page 127)."],
+        ["6.5.3", "Retaliation against any employee for a violation report made in good faith is strictly prohibited.", TF_OPTS, 0, "True — Unit 6.5.3 (Page 127)."],
+
+        // 6.6.1 (2)
+        ["6.6.1", "Which ergonomic principle designs tools, workstations, and equipment around workers' physical dimensions (height, reach, body size)?", ["Cost accounting", "Anthropometry", "Batch picking", "Tariff valuation"], 1, "Unit 6.6.1 Principle 1 (Page 129)."],
+        ["6.6.1", "Proper warehouse lighting, minimized glare, sound insulation for noise control, and minimizing excessive reaching/twisting are core ergonomic principles.", TF_OPTS, 0, "True — Unit 6.6.1 Principles 4–6 (Page 130)."],
+
+        // 6.6.2 (2)
+        ["6.6.2", "What are MSDs mitigated by ergonomic warehouse design?", ["Mobile Shipment Dockets", "Musculoskeletal Disorders (strains, sprains, and repetitive motion injuries)", "Multi-State Duties", "Minimum Stock Deviations"], 1, "Unit 6.6.2 (Page 130)."],
+        ["6.6.2", "Ergonomic workstations increase worker fatigue and error rates across long shifts.", TF_OPTS, 1, "False — Ergonomics reduces fatigue, cuts mistakes, improves accuracy, and yields long-term cost savings (Page 130)."],
+
+        // 6.6.3 (2)
+        ["6.6.3", "What do Display Screen Equipment (DSE) regulations require where workers regularly use computers, laptops, or tablets?", ["Adjustable workstations, ergonomic chairs, and proper screen/keyboard/mouse positioning", "Turning monitors off every 10 minutes", "Standing on pallet jacks", "Sharing one password globally"], 0, "Unit 6.6.3 (Page 131)."],
+        ["6.6.3", "Disability and accessibility laws may require employers to provide ergonomic modifications or assistive devices for employees with disabilities.", TF_OPTS, 0, "True — Unit 6.6.3 Law 5 (Page 131)."],
+
+        // 6.6.4 (2)
+        ["6.6.4", "Why is direct worker participation vital to ergonomic programs in a warehouse?", ["Workers hold first-hand knowledge of physical demands, overlooked hazards, and practical job-task fixes, lifting compliance and sustainability", "So management avoids all safety laws", "Only managers lift cartons", "Workers never experience repetitive motions"], 0, "Unit 6.6.4 (Page 132)."],
+        ["6.6.4", "Excluding workers from ergonomic decisions builds higher trust and faster long-term adoption.", TF_OPTS, 1, "False — Inclusion builds ownership, trust, practicality, and higher adherence (Page 132)."],
+
+        // 6.6.5 (2)
+        ["6.6.5", "According to Unit 6.6.5, where do companies typically store Finished Goods vs. Raw Materials?", ["Finished Goods in warehouses; Raw Materials at manufacturing sites", "Both strictly on city highways", "Raw materials only in retail stores", "Neither requires safety rules"], 0, "Unit 6.6.5 (Page 133)."],
+        ["6.6.5", "Ensuring safety equipment is used at all times, eliminating hazards, labelling hazardous zones, and safe lifting are core warehouse safety rules.", TF_OPTS, 0, "True — Unit 6.6.5 (Page 133)."],
+
+        // 6.6.6 (2)
+        ["6.6.6", "How frequently at minimum must a warehouse conduct fire drills under Unit 6.6.6?", ["Once every five years", "On a quarterly basis at minimum", "Only after an actual fire", "Once every decade"], 1, "Unit 6.6.6 Rule 4 (Page 133)."],
+        ["6.6.6", "Companies should prohibit matches, explosives, and flammable oils inside warehouse premises and designate an HSE officer.", TF_OPTS, 0, "True — Unit 6.6.6 Rules 1 & 6 (Page 133)."],
+
+        // 6.6.7 Biohazard (2)
+        ["6.6.7", "Which four biological hazard categories are detailed in Unit 6.6.7?", ["Steel, Wood, Plastic, Concrete", "Bacteria, Viruses, Fungi, Parasites", "Pallets, Forks, Scanners, Tapes", "Wind, Rain, Hail, Snow"], 1, "Unit 6.6.7 Categories of Biohazards (Page 134)."],
+        ["6.6.7", "Under Step 4 of Biohazard Risk Management (Page 135), organizations employing five or more employees are mandated to:", ["Ignore non-routine work", "Maintain written documentation of hazard identification, at-risk individuals, and mitigation strategies", "Avoid risk reviews forever", "Mix medical waste with food"], 1, "Unit 6.6.7 Step 4 (Page 135)."],
+
+        // 6.6.7-ppe (2)
+        ["6.6.7-ppe", "Which PPE items belong to skin/height/respiratory/eye protection in Unit 6.6.7 PPE?", ["Gloves/gauntlets/sunscreen, fall arrest harnesses, respiratory equipment, safety glasses/face shields", "Desktop staplers and paper clips", "Single-wall corrugated cardboard", "Waterproof invoice pouches"], 0, "Unit 6.6.7 PPE (Pages 135–136)."],
+        ["6.6.7-ppe", "Safety boots, high-visibility vests, helmets, and earmuffs/earplugs protect operators and visitors from workplace hazards.", TF_OPTS, 0, "True — Unit 6.6.7 PPE (Pages 135–136)."],
+
+        // 6.6.9 (2)
+        ["6.6.9", "Which six hazard categories classify organizational safety procedures in Unit 6.6.9?", ["Local, State, Port, Customs, Tax, GST", "Physical, Safety, Ergonomic, Chemical, Biological, Psychological", "Sort, Set, Shine, Pick, Pack, Ship", "Batch, Zone, Wave, Discrete, Kitting, Line"], 1, "Unit 6.6.9 (Page 137)."],
+        ["6.6.9", "Stress, workplace violence, victimization, and sexual harassment fall under Psychological hazards.", TF_OPTS, 0, "True — Unit 6.6.9 (Page 137)."],
+
+        // 6.6.10 (2)
+        ["6.6.10", "Which unsafe conditions in Unit 6.6.10 trigger warehouse accidents?", ["Spillages/wet floors, uncovered power cords/hoses, excessive overtime fatigue, inadequate ventilation, broken windows/damaged doors/floors, and PPE failure", "Weekly ladder inspections", "Clean clutter-free packing desks", "Quarterly fire drills"], 0, "Unit 6.6.10 (Page 137)."],
+        ["6.6.10", "Warehouse associates share responsibility for ensuring all workers use required PPE for safe work practices.", TF_OPTS, 0, "True — Unit 6.6.10 (Page 137)."],
+
+        // 6.6.11 (2)
+        ["6.6.11", "What is cited as the single biggest reason for work-related injuries across the world in Unit 6.6.11?", ["Email formatting", "Slips, trips, and falls", "Office plant watering", "Barcoding speed"], 1, "Unit 6.6.11 (Page 138)."],
+        ["6.6.11", "In Fig 6.6.6 Fire Safety (Page 139), how often should fire alarms be tested and a fire warden designated?", ["Test fire alarms weekly and designate a fire warden", "Test alarms once every 5 years", "Only test after shifting racks", "Never designate a warden"], 0, "Unit 6.6.11 Fig 6.6.6 (Page 139)."],
+
+        // 6.7.1 (2)
+        ["6.7.1", "How frequently must dock areas and wooden/metal/fiberglass ladders be inspected under Unit 6.7.1?", ["Dock area daily; ladders weekly", "Both once per decade", "Only when a crane breaks", "Never"], 0, "Unit 6.7.1 (Page 141)."],
+        ["6.7.1", "Highly combustible chemicals must be stored separately in designated areas using approved containers, never blocking exits or fire extinguishers.", TF_OPTS, 0, "True — Unit 6.7.1 (Page 141)."],
+
+        // 6.7.2 (3)
+        ["6.7.2", "What are the five Japanese terms that give the 5S methodology its name?", ["Seiri (Sort), Seiton (Set in Order), Seiso (Shine), Seiketsu (Standardize), Shitsuke (Sustain)", "Kaizen, Kanban, Muda, Poka, Heijunka", "FIFO, FEFO, LIFO, JIT, WMS", "IEC, RCMC, DGFT, LC, FOB"], 0, "Unit 6.7.2 (Page 142)."],
+        ["6.7.2", "During which 5S phase are waste strapping materials, broken pallet pieces, and damaged boxes systematically removed?", ["1. Sorting (Seiri)", "3. Shine (Seiso)", "4. Standardize (Seiketsu)", "5. Sustain (Shitsuke)"], 0, "Unit 6.7.2 Step 1 (Page 143)."],
+        ["6.7.2", "Keeping checklists to turn Sort, Set in Order, and Shine into daily habits is the goal of Step 5 (Sustain/Discipline).", TF_OPTS, 0, "True — Unit 6.7.2 Step 5 (Page 144)."],
+
+        // 6.8.1 (2)
+        ["6.8.1", "Which four personal hygiene practices are mandated in Unit 6.8.1?", ["Cover coughs/sneezes with elbow/tissue, avoid touching face/eyes/nose/mouth, dispose tissues in closed bins, stay home if infectious", "Eat lunch on the pick table", "Come to work regardless of contagious fever", "Use open waste piles"], 0, "Unit 6.8.1 (Page 145)."],
+        ["6.8.1", "Having a written official workplace hygiene policy clarifies expectations and reduces awkwardness.", TF_OPTS, 0, "True — Unit 6.8.1 (Page 145)."],
+
+        // 6.8.2 (2)
+        ["6.8.2", "How do preventive workplace health screenings benefit both employees and employers?", ["Early detection of symptomless diseases, fewer medical emergencies & absenteeism, higher loyalty/morale, and potential tax savings", "Higher absenteeism rates", "Delayed treatment of illness", "Zero impact on productivity"], 0, "Unit 6.8.2 (Pages 145–146)."],
+        ["6.8.2", "Waiting until severe symptoms trigger a medical emergency is safer than routine preventive check-ups.", TF_OPTS, 1, "False — Preventive check-ups detect silent issues early and mitigate sudden emergencies (Page 145)."],
+
+        // 6.8.3 (2)
+        ["6.8.3", "During an accident/emergency in a warehouse, why must access be restricted (e.g., around a chemical spill) and the scene secured?", ["To prevent secondary accidents and preserve material evidence without tampering", "To speed up forklift traffic over the spill", "To hide witness names", "To resume packing on wet floors"], 0, "Unit 6.8.3 (Page 146)."],
+        ["6.8.3", "Immediate priorities in an emergency include assuming control, caring for injured individuals with first aid/emergency calls, and gathering witness info.", TF_OPTS, 0, "True — Unit 6.8.3 (Page 146)."],
+
+        // 6.8.4 (2)
+        ["6.8.4", "If you are the last person leaving a room during a fire evacuation drill, what should you do?", ["Lock the door behind you", "Close the door behind you without locking it (to slow fire, smoke, and heat spread)", "Prop the door wide open", "Wait inside for the elevator"], 1, "Unit 6.8.4 Step 5 (Page 147)."],
+        ["6.8.4", "During a fire evacuation, if a door feels hot or emits smoke, you should crawl or seek an alternate exit route rather than opening it—and never use elevators.", TF_OPTS, 0, "True — Unit 6.8.4 Navigating Through the Building (Page 147)."],
+
+        // 6.8.5 (3)
+        ["6.8.5", "What emergency numbers and burn first-aid cooling duration are taught in Unit 6.8.5?", ["Call 999 or 112; apply cold running tap water for at least 20 minutes", "Apply ice and butter for 2 minutes", "Wait 2 hours before calling", "Keep rings/tight clothing wrapped onto the burn"], 0, "Unit 6.8.5 Rescue Against Fire Hazard (Page 147)."],
+        ["6.8.5", "Which substances should NEVER be applied to a burn injury according to Unit 6.8.5?", ["Ice, butter, and creams", "Cool running tap water", "Alternating cool wet cloths every 2 minutes when water is unavailable", "Medical check for >20% or blistered burns"], 0, "Unit 6.8.5 (Page 147)."]
+      ];
+
+      /* ================= ROUTING STATE ================= */
+      function parseViewFromHash() {
+        const h = (window.location.hash || "").replace(/^#/, "");
+        if (!h || h === "index") return "index";
+        const found = TOPICS.find((t) => t.hash === h);
+        return found ? found.hash : "index";
+      }
+
+      let currentView = parseViewFromHash();
+      let activeTimers = [];
+
+      function clearFlowTimers() {
+        activeTimers.forEach((id) => clearInterval(id));
+        activeTimers = [];
+      }
+
+      function navigateTo(viewHash) {
+        currentView = viewHash;
+        try {
+          history.pushState(null, "", "#" + viewHash);
+        } catch (e) {
+          window.location.hash = viewHash;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.body.classList.remove("mob-open");
+      }
+
+      function updateProgressUI() {
+        const total = TOPICS.length;
+        const done = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const pg = $("#pg");
+        if (pg) pg.style.width = pct + "%";
+        const lbl = $("#sbProgLbl");
+        const fill = $("#sbProgFill");
+        if (lbl) lbl.textContent = done + " / " + total + " (" + pct + "%)";
+        if (fill) fill.style.width = pct + "%";
+
+        const idxLbl = $("#idxProgText");
+        const idxPct = $("#idxProgPct");
+        if (idxLbl) idxLbl.textContent = done + " of " + total + " topics completed";
+        if (idxPct) idxPct.textContent = pct + "%";
+
+        buildSidebar();
+      }
+
+      function toggleTopicDone(topicId, checked) {
+        if (checked) {
+          savedState.done[topicId] = true;
+        } else {
+          delete savedState.done[topicId];
+        }
+        persistProgress();
+        updateProgressUI();
+      }
+
+      /* ================= INTERACTIVE ANIMATED FLOW BUILDER ================= */
+      function buildAnimatedFlow(title, tagText, steps) {
+        const w = H("div", "section-card");
+        w.innerHTML =
+          '<div class="flow-header">' +
+          '  <div><h3 style="margin:0 0 4px">' + title + '</h3><span class="tag ex">' + tagText + '</span><small style="color:var(--mut)">Click any stage or use controls</small></div>' +
+          '  <div class="flow-controls">' +
+          '    <button type="button" class="flow-btn" data-act="prev">◀ Prev</button>' +
+          '    <button type="button" class="flow-btn primary" data-act="play">⏸ Pause</button>' +
+          '    <button type="button" class="flow-btn" data-act="next">Next ▶</button>' +
+          "  </div>" +
+          "</div>";
+
+        const fl = H("div", "fl");
+        const fi = H("p", "fi", steps[0][2]);
+        let idx = 0;
+        let playing = true;
+
+        const nodes = steps.map((st, j) => {
+          const n = H("div", "nd", "<i>" + st[0] + "</i><b>" + st[1] + "</b>");
+          n.onclick = () => selectStep(j);
+          fl.append(n);
+          if (j < steps.length - 1) fl.append(H("span", "ar", "➜"));
+          return n;
+        });
+
+        function selectStep(j) {
+          idx = (j + steps.length) % steps.length;
+          nodes.forEach((n, y) => n.classList.toggle("on", y === idx));
+          fi.style.opacity = "0.4";
+          fi.textContent = steps[idx][2];
+          requestAnimationFrame(() => { fi.style.opacity = "1"; });
+        }
+
+        selectStep(0);
+        const timer = setInterval(() => {
+          if (playing) selectStep(idx + 1);
+        }, 3000);
+        activeTimers.push(timer);
+
+        const playBtn = w.querySelector('[data-act="play"]');
+        w.querySelector('[data-act="prev"]').onclick = () => selectStep(idx - 1);
+        w.querySelector('[data-act="next"]').onclick = () => selectStep(idx + 1);
+        playBtn.onclick = () => {
+          playing = !playing;
+          playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+        };
+
+        w.append(fl, fi);
+        return w;
+      }
+
+      /* ================= UNIFIED SIDEBAR ================= */
+      function buildSidebar() {
+        const sb = $("#sb");
+        sb.innerHTML = "";
+
+        sb.append(
+          H(
+            "div",
+            "sb-book-meta",
+            "<strong>LSC Participant Handbook</strong><span>Module 6 · Ref: LSC/N9911<br>LSC/Q3201 · v2.0 · NSQF Level 3</span>"
+          )
+        );
+
+        const nav = H("div", "sb-nav");
+
+        const idxBtn = H(
+          "button",
+          "nav-item" + (currentView === "index" ? " active" : ""),
+          "<span>🏠 Module 6 Index</span>"
+        );
+        idxBtn.type = "button";
+        idxBtn.onclick = () => navigateTo("index");
+        nav.append(idxBtn);
+
+        let lastUnit = "";
+        TOPICS.forEach((t) => {
+          if (t.unitNumber !== lastUnit) {
+            nav.append(H("div", "sb-group-lbl", t.unitNumber));
+            lastUnit = t.unitNumber;
+          }
+          const isDone = !!savedState.done[t.id];
+          const btn = H(
+            "button",
+            "nav-item sb-nav-item" + (currentView === t.hash ? " active" : ""),
+            "<span>" + (t.id === "summary" ? "📝 " : t.number + " · ") + t.title + "</span>" +
+            (isDone ? '<span class="sb-done-mark">✓</span>' : "")
+          );
+          btn.type = "button";
+          btn.onclick = () => navigateTo(t.hash);
+          nav.append(btn);
+        });
+
+        nav.append(H("div", "sb-group-lbl", "Switch Module / Book"));
+        [
+          ["← Module 1 (Chapter 1)", "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html"],
+          ["← Module 2 (Chapter 2)", "Module_2_Loading_Unloading_and_Receiving.html"],
+          ["← Module 3 (Chapter 3)", "Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html"],
+          ["← Module 4 (Chapter 4)", "Module_4_Line_Feeding_Operations.html"],
+          ["← Module 5 (Chapter 5)", "Module_5_Basic_Order_Fulfillment_and_Picking.html"],
+          ["📚 Back to Handbook", "index.html#learning-hub/lsc-q3201"]
+        ].forEach(([lbl, href]) => {
+          const a = H("a", "nav-item", "<span>" + lbl + "</span>");
+          a.href = href;
+          nav.append(a);
+        });
+
+        sb.append(nav);
+
+        const total = TOPICS.length;
+        const done = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        const progCard = H(
+          "div",
+          "sb-progress-card",
+          '<div class="sb-progress-head"><span>Module 6 Progress</span><span id="sbProgLbl">' + done + " / " + total + " (" + pct + '%)</span></div>' +
+          '<div class="sb-progress-bar"><div class="sb-progress-fill" id="sbProgFill" style="width:' + pct + '%"></div></div>' +
+          '<button type="button" class="sb-reset-btn" id="resetMod6Btn">Reset Module 6 Progress</button>'
+        );
+        progCard.querySelector("#resetMod6Btn").onclick = () => {
+          savedState.done = {};
+          persistProgress();
+          updateProgressUI();
+          render();
+        };
+        sb.append(progCard);
+      }
+
+      /* ================= TOPIC PREV/NEXT BAR ================= */
+      function buildNavStrip(topicIdx) {
+        const prev = topicIdx > 0 ? TOPICS[topicIdx - 1] : null;
+        const next = topicIdx < TOPICS.length - 1 ? TOPICS[topicIdx + 1] : null;
+
+        const bar = H("div", "topic-nav-bar");
+        const left = H("div", "topic-nav-group");
+        const backIdx = H("button", "nav-pill-btn", "← Back to Module 6 Index");
+        backIdx.type = "button";
+        backIdx.onclick = () => navigateTo("index");
+
+        const backHb = H("a", "nav-pill-btn", "📚 Handbook");
+        backHb.href = "index.html#learning-hub/lsc-q3201";
+
+        const m1 = H("a", "nav-pill-btn", "Module 1");
+        m1.href = "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html";
+        const m2 = H("a", "nav-pill-btn", "Module 2");
+        m2.href = "Module_2_Loading_Unloading_and_Receiving.html";
+        const m3 = H("a", "nav-pill-btn", "Module 3");
+        m3.href = "Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html";
+        const m4 = H("a", "nav-pill-btn", "Module 4");
+        m4.href = "Module_4_Line_Feeding_Operations.html";
+        const m5 = H("a", "nav-pill-btn", "← Module 5");
+        m5.href = "Module_5_Basic_Order_Fulfillment_and_Picking.html";
+
+        left.append(backIdx, backHb, m1, m2, m3, m4, m5);
+
+        const right = H("div", "topic-nav-group");
+        const prevBtn = H("button", "nav-pill-btn", prev ? "◀ Prev: " + prev.number : "◀ Previous Topic");
+        prevBtn.type = "button";
+        if (!prev) {
+          prevBtn.disabled = true;
+        } else {
+          prevBtn.onclick = () => navigateTo(prev.hash);
+        }
+
+        const nextBtn = H("button", "nav-pill-btn primary", next ? "Next: " + next.number + " ▶" : "Finish · Index ▶");
+        nextBtn.type = "button";
+        nextBtn.onclick = () => navigateTo(next ? next.hash : "index");
+
+        right.append(prevBtn, nextBtn);
+        bar.append(left, right);
+        return bar;
+      }
+
+      /* ================= INTERACTIVE QUIZ BUILDER ================= */
+      function buildInteractiveQuiz(heading, badgeText, qList, uidPrefix) {
+        const card = H("div", "section-card sx");
+        card.innerHTML =
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">' +
+          '  <h3 style="margin:0">' + heading + '</h3>' +
+          '  <span class="unit-badge">' + badgeText + '</span>' +
+          "</div>";
+
+        const body = H("div");
+        card.append(body);
+
+        function renderQ() {
+          let sc = 0;
+          let n = 0;
+          body.innerHTML = "";
+
+          const hd = H(
+            "div",
+            "quiz-top",
+            '<b>Score: <span class="q-sc">0 / 0</span> of ' + qList.length + '</b><button type="button" class="quiz-retry">↻ Reset Quiz</button>'
+          );
+          const scSpan = hd.querySelector(".q-sc");
+          hd.querySelector(".quiz-retry").onclick = renderQ;
+          body.append(hd);
+
+          qList.forEach((q, i) => {
+            const d = H("div", "q");
+            const rName = uidPrefix + "_" + i + "_" + Math.floor(Math.random() * 10000);
+            d.innerHTML =
+              "<b>" + (i + 1) + ". " + q[1] + "</b>" +
+              q[2].map((opt, j) => '<label><input type="radio" name="' + rName + '" value="' + j + '"><span>' + opt + "</span></label>").join("") +
+              '<button type="button" class="go">Submit</button><div class="fb"></div>';
+
+            const b = d.querySelector(".go");
+            const fb = d.querySelector(".fb");
+            b.onclick = () => {
+              const r = d.querySelector("input:checked");
+              if (!r) {
+                fb.className = "fb no";
+                fb.textContent = "Pick an option first.";
+                return;
+              }
+              const ok = Number(r.value) === q[3];
+              n++;
+              if (ok) sc++;
+              b.disabled = true;
+              d.querySelectorAll("input").forEach((x) => (x.disabled = true));
+              fb.className = "fb " + (ok ? "ok" : "no");
+              fb.textContent = (ok ? "✅ Correct. " : "❌ Not quite. Answer: " + q[2][q[3]] + ". ") + q[4];
+              scSpan.textContent = sc + " / " + n;
+            };
+            body.append(d);
+          });
+        }
+
+        renderQ();
+        return card;
+      }
+
+      /* ================= TOPIC CONTENT RENDERER ================= */
+      function renderTopicContent(topic, container) {
+        container.append(
+          H(
+            "div",
+            "section-card sx",
+            '<h3 style="margin:0 0 8px">' + topic.unitTitle + " — Unit Objectives</h3>" +
+            '<ul class="obj-list">' + topic.unitObjectives.map((o) => "<li>" + o + "</li>").join("") + "</ul>"
+          )
+        );
+
+        if (topic.id === "6.1.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Moral Principles & Code of Ethics (Pages 105–106)</span>' +
+              '<h3 style="margin:8px 0 8px">6.1.1 Ethics</h3>' +
+              "<p>Ethics are rules formed to allow individuals to work under a set of moral principles. Almost all organizations enforce a set code of ethics on their employees so operations run with minimal disruption from stakeholders, maintaining professionalism and protecting <strong>the client, employee, and society at large</strong>. Where a code of ethics exists, every employee must follow it mandatorily.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Codes of Conduct (Employee Ethics)</h4><p>Formal statements describing what an organization expects of its employees.</p></div>' +
+              '  <div class="info-card"><h4>2. Codes of Ethics (Corporate/Business Ethics)</h4><p>Most comprehensive document containing general statements serving as principles and the basis for rules of conduct.</p></div>' +
+              '  <div class="info-card"><h4>3. Statement of Values</h4><p>Serves the general public and directly addresses broader stakeholder interests.</p></div>' +
+              "</div>" +
+              '<div class="rv">📘 <strong>Glossary of Corporate Governance (Fig 6.1.2) &amp; Six Core Values (Fig 6.1.3):</strong> A code of ethics acts as a blueprint for culture of values covering business standards (customer satisfaction, product quality, safety, employee rights) and values (mutual trust, respect, honesty). The six core corporate values are: <strong>1. Trustworthiness · 2. Respect · 3. Responsibility · 4. Fairness · 5. Caring · 6. Citizenship</strong>.</div>'
+            )
+          );
+        }
+
+        if (topic.id === "6.1.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Personal Choice & Workplace Integrity (Pages 107–108)</span>' +
+              '<h3 style="margin:8px 0 8px">6.1.2 Integrity</h3>' +
+              "<p><strong>Integrity</strong> is defined as the quality of being fair and honest. Unlike ethics (which is external and can be forced on a person regardless of agreement), integrity is <strong>internal</strong>, comes from within, and cannot be imposed. A person with integrity acts rightly whether observed or not and whether rules exist or not; in rare conflicts, personal integrity may even stand above flawed external codes.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>Real-Life Integrity Examples</h4><p>• Keep promises even with extra effort<br>• Return to pay for items forgotten<br>• Alert the cashier if extra change is given<br>• Never gossip or speak badly of others<br>• Stay faithful &amp; never betray a friend&#39;s trust</p></div>' +
+              '  <div class="info-card"><h4>Integrity at Workplace (Fig 6.1.4)</h4><p>• Don&#39;t let teammates take the fall—work as a team<br>• Never steal workplace supplies<br>• Exit conflicts of interest promptly<br>• Don&#39;t claim praise for someone else&#39;s work/idea<br>• Put all terms on the table in business deals<br>• Refuse unethical requests even if it means finding an ethical employer</p></div>' +
+              "</div>" +
+              '<h4 style="margin:14px 0 8px">What Differentiates Ethics from Integrity? (Page 108)</h4>' +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th>Dimension</th><th>Ethics</th><th>Integrity</th></tr></thead><tbody>' +
+              "  <tr><td><strong>Definition</strong></td><td>Rules and regulations allowing an individual to work under ethical principles</td><td>Quality of being truthful, fair-minded, and honest</td></tr>" +
+              "  <tr><td><strong>Origin</strong></td><td>More <strong>external</strong> (organization / profession)</td><td>More <strong>internal</strong> (comes from within)</td></tr>" +
+              "  <tr><td><strong>Choice vs. Duty</strong></td><td>Not a personal choice (mandatory compliance)</td><td>A personal choice guiding behaviour</td></tr>" +
+              "  <tr><td><strong>Enforcement</strong></td><td>Can be imposed on individuals</td><td>Cannot be imposed on anyone</td></tr>" +
+              "</tbody></table></div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.2.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Seven Main Principles in Logistics (Pages 109–113)</span>' +
+              '<h3 style="margin:8px 0 10px">6.2.1 Seven Key Ethics Principles</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Honesty</h4><p>Present information truthfully without deceit; maintain total transparency in expertise and law; ensure data and records are captured precisely, timely, and under data protection &amp; confidentiality laws.</p></li>' +
+              '  <li class="detail-item"><h4>2. Integrity</h4><p>Where honesty ends in what we say, integrity defines how we act. <em>Honesty cannot guarantee integrity, whereas integrity guarantees honesty.</em> Includes <strong>Responsibility</strong> (consistency even when profits suffer) and <strong>Fairness &amp; admitting mistakes</strong> openly to improve processes.</p></li>' +
+              '  <li class="detail-item"><h4>3. Leadership &amp; Respect for others</h4><p>Set the standard by example. Great leaders communicate clearly while welcoming constructive criticism regardless of rank, and invest in informal team-building to lift commitment and cut staff turnover.</p></li>' +
+              '  <li class="detail-item"><h4>4. Accountability (Core Value)</h4><p>Built on <strong>Transparency</strong> (accurate records per law &amp; policy), <strong>Accuracy &amp; Timeliness</strong> (immediate logging so records aren&#39;t forgotten), and <strong>Finance</strong> (clean audit trails across frequent transactions).</p></li>' +
+              '  <li class="detail-item"><h4>5. Openness</h4><p>Convey terms and conditions openly when discussing customer services—never hide critical expectations in small print, protecting long-term trust and vendor retention.</p></li>' +
+              '  <li class="detail-item"><h4>6. Fairness</h4><p>Remain reasonable and compliant with antitrust, anti-corruption, and anti-bribery laws across national/international suppliers so competition stays fair without unfair advantage.</p></li>' +
+              '  <li class="detail-item"><h4>7. Selflessness &amp; Non-judgemental</h4><p>Allow confidential, non-intimidatory reporting of bribery or antitrust breaches; foster fair growth for employees of all grades (not just CEOs); and follow the golden rule: <strong>"If in doubt, always ask before acting!"</strong></p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "6.3.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Corruption Risks & Cost Impact (Pages 114–115)</span>' +
+              '<h3 style="margin:8px 0 8px">6.3.1 Corrupt Practices in Logistics</h3>' +
+              "<p>Corruption and informal executive comfort are a primary driver of high logistics costs in India, creating hidden off-book income via third-party intermediaries—disguised through <strong>fake documents, excessive commissions/margins, slush funds, and cash payments</strong>.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>At Local Level</h4><p>Labour unions, recovery agents, brokers, illegal toll booths, illegal parking lots, and petrol pumps controlled locally to generate black money.</p></div>' +
+              '  <div class="info-card"><h4>At State Level</h4><p>Flying squads, police inaction, excise/tax officials, and highway theft interfering with smooth freight transit.</p></div>' +
+              '  <div class="info-card"><h4>At Ports &amp; Airports</h4><p>Container Freight Station (CFS) operations, terminal handling, container movements, equipment rentals, and port labour unions.</p></div>' +
+              "</div>" +
+              '<div class="rv">⚠️ <strong>Procurement Fraud &amp; Remedies (Page 115):</strong> Red tape and absent e-tendering enable collusive bidding, false claims, rigged specs, fake invoices, phantom contractors, counterfeit materials, and duplicate payments (Burguet &amp; Yeon-Koo Che, 2004; KPMG Global Transport, 2015). Solution: robust internal controls, background criminal-record checks, KPI benchmarks, travel/gift declarations, and customized anti-corruption compliance programs.</div>'
+            )
+          );
+        }
+
+        if (topic.id === "6.3.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Legal Framework Against Bribery (Page 116)</span>' +
+              '<h3 style="margin:8px 0 8px">6.3.2 Anti-corruption laws in India</h3>' +
+              "<p>Under Indian law, bribery sentences range from <strong>6 months to 7 years</strong>, and India signed (2005) &amp; ratified (2011) the <strong>United Nations Convention against Corruption</strong>.</p>" +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:280px">Act / Institution</th><th>Key Legal Provision</th></tr></thead><tbody>' +
+              "  <tr><td><strong>Indian Penal Code, 1860</strong></td><td>Imprisonment and penalties against corrupt public servants.</td></tr>" +
+              "  <tr><td><strong>Income Tax Act, 1961 (Prosecution)</strong></td><td>Tax prosecution provisions targeting unaccounted/illicit income.</td></tr>" +
+              "  <tr><td><strong>Benami Transactions (Prohibition) Act, 1988</strong></td><td>Prohibits holding property/assets in another person&#39;s name.</td></tr>" +
+              "  <tr><td><strong>Prevention of Money Laundering Act, 2002</strong></td><td>Authorizes confiscation of properties belonging to corrupt public servants.</td></tr>" +
+              "  <tr><td><strong>Prevention of Corruption Act (PCA), 1988</strong></td><td>Main anti-corruption law targeting primarily the <strong>bribe taker</strong>; <strong>facilitation payments are illegal</strong> in India (contrast with US FCPA focusing on bribe giver).</td></tr>" +
+              "  <tr><td><strong>Lokpal &amp; Lokayuktas Act, 2013</strong></td><td>In force from 16 Jan 2014; creates Lokpal to inquire into corruption allegations against public servants.</td></tr>" +
+              "  <tr><td><strong>Whistle-Blowers Protection Act, 2011</strong></td><td>Presidential assent 9 May 2014; investigates misuse of power and protects citizens exposing wrongdoing.</td></tr>" +
+              "</tbody></table></div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.4.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Workplace Code of Conduct (Pages 118–119)</span>' +
+              '<h3 style="margin:8px 0 8px">6.4.1 Employee Etiquette (16 Workplace Rules)</h3>' +
+              "<p>Employee etiquette is the prescribed Code of Conduct followed at work—preventing workplace tension, stress, and misunderstandings while boosting productivity and job satisfaction (Fig 6.4.1).</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>Time &amp; Attitude</h4><p>• Respect the organization (not just a paycheck—no loitering/gossip)<br>• Be punctual (arrive <strong>8:50 AM</strong> for 9 AM shift)<br>• Leave personal problems outside<br>• Greet co-workers with a smile</p></div>' +
+              '  <div class="info-card"><h4>Appearance &amp; Sobriety</h4><p>• Follow formal dress code (avoid jeans, T-shirts, shorts, revealing outfits/blouses)<br>• Never enter under alcohol influence (strict offence)</p></div>' +
+              '  <div class="info-card"><h4>Data, Desk &amp; Phones</h4><p>• Never share company <strong>"Data"</strong> externally<br>• Keep phones on silent mode; no loud ringtones, long personal calls, or earbuds<br>• Keep workstations <strong>clutter-free</strong>; avoid eating lunch at your desk</p></div>' +
+              '  <div class="info-card"><h4>Teamwork, Emails &amp; Privacy</h4><p>• Own up to mistakes—no blame games<br>• Write clear emails &amp; loop superiors<br>• Respect all colleagues &amp; treat female staff with utmost dignity<br>• No undue positional favours, rumours, or reading others&#39; emails/envelopes</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.5.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Data Security in Supply Chains (Pages 121–122)</span>' +
+              '<h3 style="margin:8px 0 8px">6.5.1 Cyber Incidents &amp; Safeguards</h3>' +
+              "<p>Because physical freight movement runs directly on real-time data exchange, logistics networks are prime cyber targets (crimeware, espionage, insider misuse, web attacks, data theft, DoS, payment skimmers). Data leakage disrupts supply chains and raises procurement spend.</p>" +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Deploy industry-leading cybersecurity protocols</h4><p>Train staff on regular password rotation, avoiding phishing links/social engineering, never leaking secrets, and keeping security software updated.</p></li>' +
+              '  <li class="detail-item"><h4>2. Attain global network visibility with vendors</h4><p>Bind third-party vendors via contracts enforcing strict information security &amp; legal liability, backed by end-to-end supply chain visibility tools.</p></li>' +
+              '  <li class="detail-item"><h4>3. Engage specialist security partners</h4><p>Deploy real-time container tracking, network firewalls, mobile device management (MDM), and user-defined access controls against warehouse, port, or virtual theft.</p></li>' +
+              '  <li class="detail-item"><h4>4. Conduct regular security audits and analysis</h4><p>Perform annual/bi-annual penetration testing and employ white-hat hackers to close network weak points and safeguard IP.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "6.5.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Fig 6.5.2 Algorithm & Action Model (Pages 123–126)</span>' +
+              '<h3 style="margin:8px 0 8px">6.5.2 Resolving Integrity &amp; Ethics Violations</h3>' +
+              "<p>Work stress and rushed decisions can cloud ethical judgement. When facing an ethical dilemma, pause and run through the Decision-Making Algorithm (Remember: <em>inaction itself carries severe consequences</em>). When unsure, ask your supervisor, Integrity &amp; Compliance Office, or <strong>VCU Helpline</strong>.</p>" +
+              '<div class="svg-box"><svg viewBox="0 0 700 185" fill="none">' +
+              '<rect x="12" y="14" width="124" height="58" rx="10" fill="#132b4f" stroke="#5eead4" stroke-width="1.6"/>' +
+              '<text x="74" y="40" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">1. Is it legal?</text>' +
+              '<text x="74" y="56" text-anchor="middle" fill="#5eead4" font-size="9.5">Yes ➜ Continue</text>' +
+              '<path d="M138 43 H164" stroke="#5eead4" stroke-width="2" class="anim-dash"/>' +
+
+              '<rect x="166" y="14" width="142" height="58" rx="10" fill="#132b4f" stroke="#38bdf8" stroke-width="1.6"/>' +
+              '<text x="237" y="38" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">2. Violate policy?</text>' +
+              '<text x="237" y="55" text-anchor="middle" fill="#7dd3fc" font-size="9.5">No ➜ Continue</text>' +
+              '<path d="M310 43 H336" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>' +
+
+              '<rect x="338" y="14" width="150" height="58" rx="10" fill="#132b4f" stroke="#fbbf24" stroke-width="1.6"/>' +
+              '<text x="413" y="38" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">3. Financial bias?</text>' +
+              '<text x="413" y="55" text-anchor="middle" fill="#fbbf24" font-size="9.5">No ➜ Continue</text>' +
+              '<path d="M490 43 H516" stroke="#fbbf24" stroke-width="2" class="anim-dash"/>' +
+
+              '<rect x="518" y="14" width="168" height="58" rx="10" fill="#132b4f" stroke="#a78bfa" stroke-width="1.6"/>' +
+              '<text x="602" y="38" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">4. Meets expectations?</text>' +
+              '<text x="602" y="55" text-anchor="middle" fill="#c4b5fd" font-size="9.5">Yes ➜ Go For It ✓</text>' +
+
+              '<rect x="12" y="96" width="320" height="72" rx="10" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>' +
+              '<text x="172" y="122" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="800">NO to Q1/Q4 OR YES to Q2/Q3 ➜ DON&#39;T DO IT !</text>' +
+              '<text x="172" y="144" text-anchor="middle" fill="#fee2e2" font-size="9.5">Or if "Not Sure": Pause &amp; Ask Supervisor / Compliance / Helpline</text>' +
+
+              '<rect x="352" y="96" width="334" height="72" rx="10" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>' +
+              '<text x="519" y="122" text-anchor="middle" fill="#bbf7d0" font-size="11" font-weight="800">6-STEP ACTION DECISION-MAKING MODEL</text>' +
+              '<text x="519" y="142" text-anchor="middle" fill="#dcfce7" font-size="9.5">Act Responsibly · Core Values · Trust Judgment</text>' +
+              '<text x="519" y="157" text-anchor="middle" fill="#dcfce7" font-size="9.5">Stakeholder Impact · Obey Rules · Notify Appropriate Persons</text>' +
+              "</svg></div>"
+            )
+          );
+
+          container.append(buildAnimatedFlow("Grievance Redressal & Helpline Workflow (Page 126)", "Confidential / Anonymous Reporting", GRIEVANCE_FLOW));
+        }
+
+        if (topic.id === "6.5.3") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Governance Tiers & Case Study (Page 127)</span>' +
+              '<h3 style="margin:8px 0 8px">6.5.3 Escalation Matrix</h3>' +
+              "<p>Every escalation process is handled in strict confidence with <strong>zero retaliation against good-faith reports</strong>.</p>" +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:240px">Escalation Tier</th><th>Role &amp; Responsibility</th></tr></thead><tbody>' +
+              "  <tr><td><strong>Employees &amp; Contingent Workers</strong></td><td>Follow policies &amp; laws, seek guidance when unsure, report suspected violations promptly.</td></tr>" +
+              "  <tr><td><strong>Ethics &amp; Compliance Dept</strong></td><td>Investigates employee reports and Ethics Helpline submissions directly.</td></tr>" +
+              "  <tr><td><strong>Chief Compliance Officer / CEO</strong></td><td>Corporate compliance oversight, annual training communications, and Board reporting.</td></tr>" +
+              "  <tr><td><strong>Audit, Finance &amp; Risk Committee</strong></td><td>Board-level oversight receiving quarterly updates on Helpline reports and financial/legal integrity.</td></tr>" +
+              "</tbody></table></div>" +
+              '<div class="rv">🏛️ <strong>Credit Suisse Escalation Example (Page 127):</strong> Staff &amp; contractors report internally via line managers, compliance, HR, General Counsel, or Integrity Lines (confidential/anonymous). Allegations involving <strong>top officers (CEO, CFO, Head of Accounting/Controlling) go directly to the General Counsel or Board Audit Committee</strong>. External reporters write to the Board Secretary or call the Swiss Integrity Hotline (<code>+41 800 12 13 14</code>) or US Integrity Hotline (<code>+1 877 248 1180</code>).</div>'
+            )
+          );
+        }
+
+        if (topic.id === "6.6.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Preventing MSDs & Fatigue (Pages 129–130)</span>' +
+              '<h3 style="margin:8px 0 8px">6.6.1 Six Key Principles of Warehouse Ergonomics</h3>' +
+              "<p>Ergonomics scientifically designs workstations and tasks around workers&#39; capabilities and limits—crucial where staff lift heavy loads, run machinery, and make repetitive motions.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Anthropometry</h4><p>Design tools, equipment, and desks to match physical dimensions (height, reach, body size) for optimal fit.</p></div>' +
+              '  <div class="info-card"><h4>2. Workstation Design</h4><p>Adjustable desk heights, ergonomic chairs, and reachable equipment placement encouraging neutral body posture.</p></div>' +
+              '  <div class="info-card"><h4>3. Material Handling</h4><p>Use forklifts, pallet jacks, and conveyors to cut manual heavy lifting; design ergonomic grips and lifting handles.</p></div>' +
+              '  <div class="info-card"><h4>4. Lighting &amp; Visibility</h4><p>Maintain proper illumination, reduce glare, and combine natural &amp; task lighting to eliminate eye strain.</p></div>' +
+              '  <div class="info-card"><h4>5. Noise Control</h4><p>Use sound insulation to curb excessive warehouse noise that drives stress, fatigue, and miscommunication.</p></div>' +
+              '  <div class="info-card"><h4>6. Work Organization</h4><p>Optimize workflows, pathways, and rack layout to minimize excessive reaching, bending, and twisting.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.6.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Operational & Human Advantages (Page 130)</span>' +
+              '<h3 style="margin:8px 0 8px">6.6.2 Benefits of Ergonomics</h3>' +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Reduced Risk of Injuries</h4><p>Mitigates musculoskeletal disorders (MSDs) like strains, sprains, and repetitive-motion injuries via sound body mechanics.</p></div>' +
+              '  <div class="info-card"><h4>2. Increased Productivity</h4><p>Tasks finish faster with less effort and sustained focus across long shifts.</p></div>' +
+              '  <div class="info-card"><h4>3. Improved Comfort &amp; Morale</h4><p>Relieves physical strain and stress, raising job satisfaction and overall employee well-being.</p></div>' +
+              '  <div class="info-card"><h4>4. Enhanced Quality &amp; Accuracy</h4><p>Workers focus without physical discomfort, cutting picking/packing errors and boosting quality control.</p></div>' +
+              '  <div class="info-card"><h4>5. Reduced Absenteeism &amp; Turnover</h4><p>Fewer work-related injuries drive lower medical leave and stronger staff retention.</p></div>' +
+              '  <div class="info-card"><h4>6. Long-Term Cost Savings</h4><p>Lowers healthcare expenses, workers&#39; compensation claims, and costly operational disruptions.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.6.3") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Compliance & Statutory Duty (Page 131)</span>' +
+              '<h3 style="margin:8px 0 8px">6.6.3 Legal and Regulatory Considerations</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Occupational Health &amp; Safety (OHS) Laws</h4><p>General employer duty to maintain safe/healthy workplaces and prevent work-related MSDs.</p></li>' +
+              '  <li class="detail-item"><h4>2. Workplace Ergonomics Standards</h4><p>Official design guidance for workstations, tools, and equipment to minimize injury risks.</p></li>' +
+              '  <li class="detail-item"><h4>3. Manual Handling Regulations</h4><p>Mandate risk assessment and mechanical/ergonomic aids for lifting, carrying, pushing, and pulling heavy objects.</p></li>' +
+              '  <li class="detail-item"><h4>4. Display Screen Equipment (DSE) Regulations</h4><p>Mandate adjustable screens, keyboards, mice, and chairs for staff using computers, laptops, or tablets.</p></li>' +
+              '  <li class="detail-item"><h4>5. Disability &amp; Accessibility Laws</h4><p>Guarantee equal access via reasonable ergonomic modifications or assistive devices.</p></li>' +
+              '  <li class="detail-item"><h4>6. Reporting &amp; Recording Requirements</h4><p>Require documenting work-related injuries, illnesses, and near-misses plus preventive action—non-compliance risks fines and legal liability.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "6.6.4") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Collaborative Safety Culture (Page 132)</span>' +
+              '<h3 style="margin:8px 0 8px">6.6.4 Importance of Worker Participation</h3>' +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Worker Expertise</h4><p>Operators possess first-hand insight into physical strain, repetitive tasks, and realistic solutions.</p></div>' +
+              '  <div class="info-card"><h4>2. Ownership &amp; Engagement</h4><p>Active voice builds motivation to adopt and sustain ergonomic changes.</p></div>' +
+              '  <div class="info-card"><h4>3. Enhanced Design</h4><p>Tailored task modifications based on user feedback produce higher practical effectiveness.</p></div>' +
+              '  <div class="info-card"><h4>4. Hazard Identification</h4><p>Frontline staff spot overlooked risks early for proactive mitigation.</p></div>' +
+              '  <div class="info-card"><h4>5. Higher Compliance</h4><p>Early involvement builds trust and adherence to ergonomic SOPs.</p></div>' +
+              '  <div class="info-card"><h4>6. Sustainable Continuous Improvement</h4><p>Ongoing worker advocacy keeps practices relevant over the long term.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.6.5") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Official Obligations & Six Core Rules (Page 133)</span>' +
+              '<h3 style="margin:8px 0 8px">6.6.5 Safety Regulation</h3>' +
+              "<p>Uncontrolled hazards lead to injuries, high turnover, lost hours, or fatalities—often ignored due to shortcuts or cost-cutting. Note the operational distinction: <strong>Finished Goods are typically stored in warehouses, while Raw Materials are stored at manufacturing sites</strong>. As corporations, companies are officially <strong>obligated</strong> to maintain safety procedures beyond mere legal duty.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Ensure Safety Equipment Always</h4><p>Use prescribed protective equipment consistently without shortcuts.</p></div>' +
+              '  <div class="info-card"><h4>2. Eliminate Potential Hazards</h4><p>Identify and clear unsafe floor, rack, or electrical risks immediately.</p></div>' +
+              '  <div class="info-card"><h4>3. Label Hazardous Zones</h4><p>Mark restricted or chemical areas clearly with visible warning signage.</p></div>' +
+              '  <div class="info-card"><h4>4. Safe Lifting Techniques</h4><p>Protect spine and joints during all manual handling tasks.</p></div>' +
+              '  <div class="info-card"><h4>5. Training &amp; Refresher Courses</h4><p>Keep every associate current on safe equipment and SOP practices.</p></div>' +
+              '  <div class="info-card"><h4>6. Foster Safety Awareness</h4><p>Build a proactive team culture prioritizing personal &amp; peer well-being.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.6.6") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Fire Prevention Standards (Pages 133–134)</span>' +
+              '<h3 style="margin:8px 0 8px">6.6.6 Safety Against Fire Hazard</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Prohibit Flammable Items</h4><p>Strictly ban carrying matches, explosives, and flammable oils inside warehouse premises.</p></li>' +
+              '  <li class="detail-item"><h4>2. Comprehensive Fire Evacuation Plan</h4><p>Establish clear primary &amp; secondary escape routes (Fig 6.6.2) and emergency protocols.</p></li>' +
+              '  <li class="detail-item"><h4>3. Illuminated Escapes &amp; Signage</h4><p>Keep fire escape routes, exits, and directional signs adequately lit and unobstructed.</p></li>' +
+              '  <li class="detail-item"><h4>4. Quarterly Fire Drills Minimum</h4><p>Conduct practical drills—including fire extinguisher training (Fig 6.6.1)—every quarter at minimum.</p></li>' +
+              '  <li class="detail-item"><h4>5. Regular Testing of Fire Alarms</h4><p>Test alarm systems routinely to verify immediate audibility across zones.</p></li>' +
+              '  <li class="detail-item"><h4>6. Designate an HSE Officer</h4><p>Assign a dedicated Health, Safety, and Environment (HSE) officer to oversee fire compliance.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "6.6.7") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Four Agents & Five Risk Steps (Pages 134–135)</span>' +
+              '<h3 style="margin:8px 0 8px">6.6.7 Safety Against Biohazard</h3>' +
+              "<p>Biological hazards arise where staff interact with living organisms, animals, or infectious substances—requiring meticulous labelling, hygiene, and tailored precautions.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Bacteria</h4><p>Adaptable single-celled organisms requiring antibiotics when causing human infection.</p></div>' +
+              '  <div class="info-card"><h4>2. Viruses</h4><p>Genetic material in protein coat replicating inside host cells (cold, flu, COVID-19, measles, chickenpox, norovirus).</p></div>' +
+              '  <div class="info-card"><h4>3. Fungi</h4><p>Cells with thick walls difficult to eradicate (~300 pathogenic fungi harm humans).</p></div>' +
+              '  <div class="info-card"><h4>4. Parasites</h4><p>Organisms residing on or within hosts for sustenance &amp; life cycles, capable of causing disease or death.</p></div>' +
+              "</div>" +
+              '<div class="rv">🧪 <strong>Five-Step Biohazard Risk Management (Page 135):</strong> <strong>1.</strong> Identify biological hazards (review illness logs &amp; non-routine tasks) → <strong>2.</strong> Identify people at risk (timing/duration) → <strong>3.</strong> Evaluate risks &amp; Hierarchy of Controls → <strong>4.</strong> Document findings (written documentation <strong>mandatory for organizations with 5+ employees</strong>) → <strong>5.</strong> Review assessments periodically.</div>'
+            )
+          );
+        }
+
+        if (topic.id === "6.6.7-ppe") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Personal Protective Equipment Map (Pages 135–136)</span>' +
+              '<h3 style="margin:8px 0 8px">Personal Protective Equipment (PPE · Printed as 6.6.7)</h3>' +
+              "<p>PPE is worn by operators and visitors to guard against physical, electrical, heat, chemical, biohazard, and airborne particulate risks.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>Head, Eyes &amp; Face</h4><p>Safety helmets (hard hats), safety glasses/goggles, and full face shields.</p></div>' +
+              '  <div class="info-card"><h4>Ears &amp; Respiratory</h4><p>Earmuffs/earplugs for loud docks/MHE zones; masks &amp; respiratory equipment against dust/vapours.</p></div>' +
+              '  <div class="info-card"><h4>Hands, Body &amp; Visibility</h4><p>Gloves, gauntlets, sunscreen; high-visibility vests, coveralls, life jackets, and fall arrest harnesses (belts) at heights.</p></div>' +
+              '  <div class="info-card"><h4>Footwear</h4><p>Safety boots (steel-toe/anti-slip) and waterproof rubber boots.</p></div>' +
+              "</div>" +
+              '<div class="svg-box"><svg viewBox="0 0 700 175" fill="none">' +
+              '<rect x="12" y="10" width="676" height="154" rx="12" fill="#132b4f" stroke="#ff7a1a" stroke-width="1.5"/>' +
+              '<text x="350" y="32" text-anchor="middle" fill="#ffb15e" font-size="11.5" font-weight="800">WAREHOUSE PPE PROTECTION SHIELD (FIG 6.6.3)</text>' +
+              '<rect x="28" y="48" width="150" height="44" rx="8" fill="#0b2545" stroke="#38bdf8"/><text x="103" y="68" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">⛑️ Hard Hat / Helmet</text><text x="103" y="83" text-anchor="middle" fill="#7dd3fc" font-size="9">Impact &amp; falling load</text>' +
+              '<rect x="192" y="48" width="150" height="44" rx="8" fill="#0b2545" stroke="#38bdf8"/><text x="267" y="68" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">🥽 Goggles / Face Shield</text><text x="267" y="83" text-anchor="middle" fill="#7dd3fc" font-size="9">Splash &amp; debris barrier</text>' +
+              '<rect x="356" y="48" width="150" height="44" rx="8" fill="#0b2545" stroke="#38bdf8"/><text x="431" y="68" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">🎧 Earplugs &amp; Masks</text><text x="431" y="83" text-anchor="middle" fill="#7dd3fc" font-size="9">Noise &amp; airborne dust</text>' +
+              '<rect x="520" y="48" width="150" height="44" rx="8" fill="#0b2545" stroke="#38bdf8"/><text x="595" y="68" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">🦺 Hi-Vis Vest</text><text x="595" y="83" text-anchor="middle" fill="#7dd3fc" font-size="9">MHE &amp; yard visibility</text>' +
+              '<rect x="85" y="106" width="165" height="44" rx="8" fill="#0b2545" stroke="#5eead4"/><text x="167" y="126" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">🧤 Gloves &amp; Gauntlets</text><text x="167" y="141" text-anchor="middle" fill="#5eead4" font-size="9">Cuts, abrasion &amp; chemicals</text>' +
+              '<rect x="268" y="106" width="165" height="44" rx="8" fill="#0b2545" stroke="#5eead4"/><text x="350" y="126" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">🪢 Fall Arrest Harness</text><text x="350" y="141" text-anchor="middle" fill="#5eead4" font-size="9">Elevated racking &amp; height work</text>' +
+              '<rect x="451" y="106" width="165" height="44" rx="8" fill="#0b2545" stroke="#5eead4"/><text x="533" y="126" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">🥾 Safety / Rubber Boots</text><text x="533" y="141" text-anchor="middle" fill="#5eead4" font-size="9">Crush &amp; slip protection</text>' +
+              "</svg></div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.6.9") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Proactive Safety Culture (Page 137)</span>' +
+              '<h3 style="margin:8px 0 8px">6.6.9 Organization Procedure on Safety</h3>' +
+              "<p>Regular safety training updates staff on MHE operation, hazardous materials handling, emergency drills, tidy workspaces, and prompt hazard reporting across six core hazard categories:</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Physical</h4><p>Environmental hazards such as extreme pressure, radiation, noise, and working at heights.</p></div>' +
+              '  <div class="info-card"><h4>2. Safety</h4><p>Exposed wires, electrical faults, and objects causing injury upon contact.</p></div>' +
+              '  <div class="info-card"><h4>3. Ergonomic</h4><p>Repetitive motions, uncomfortable seating, poor posture, and poorly configured workstations.</p></div>' +
+              '  <div class="info-card"><h4>4. Chemical</h4><p>Hazardous substances causing severe skin irritation, respiratory illness, or explosions.</p></div>' +
+              '  <div class="info-card"><h4>5. Biological</h4><p>Animals, insects, bacteria, viruses, mold, bodily fluids, dust, vermin, sewage, and harmful plants.</p></div>' +
+              '  <div class="info-card"><h4>6. Psychological</h4><p>Mental well-being threats including workplace violence, chronic stress, victimization, and sexual harassment.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.6.10") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Immediate Hazard Recognition (Pages 137–138)</span>' +
+              '<h3 style="margin:8px 0 8px">6.6.10 Unsafe Working Condition and Reporting</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Slip &amp; Trip Surfaces</h4><p>Accidents caused by spillages, wet floors, and exposed electrical cords or hoses lying across walkways.</p></li>' +
+              '  <li class="detail-item"><h4>2. Excessive Overtime Fatigue</h4><p>Working beyond scheduled shift hours induces exhaustion and slows hazard reaction time.</p></li>' +
+              '  <li class="detail-item"><h4>3. Inadequate Ventilation</h4><p>Poor airflow trapping fumes, dust, or heat inside storage zones.</p></li>' +
+              '  <li class="detail-item"><h4>4. Structural Defects</h4><p>Broken windows, damaged doors, defective plumbing, and deteriorated floor surfaces.</p></li>' +
+              '  <li class="detail-item"><h4>5. PPE Non-Compliance</h4><p>Skipping mandatory PPE during operations—every warehouse associate must help ensure full PPE adherence.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "6.6.11") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Comprehensive Floor Safety Rules (Pages 138–139)</span>' +
+              '<h3 style="margin:8px 0 8px">6.6.11 Safety at Workplace</h3>' +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>Slips, Trips &amp; Falls (#1 Injury Cause · Fig 6.6.5)</h4><p>1. Good housekeeping (clean spills &amp; remove path obstructions)<br>2. Cleaning staff display clear warning signs<br>3. Use anti-slip paint<br>4. Anti-slip tape &amp; shoes<br>5. Keep floors level<br>6. Train staff for safe work at height</p></div>' +
+              '  <div class="info-card"><h4>Fire Safety Rules (Fig 6.6.6)</h4><p>1. Quarterly fire drills minimum<br>2. <strong>Test fire alarms weekly</strong><br>3. Create evacuation &amp; emergency plan<br>4. Designate a fire warden<br>5. Well-lit routes, exits &amp; signage<br>6. Safe chemical storage</p></div>' +
+              '  <div class="info-card"><h4>Staff Training &amp; Incentives</h4><p>• Comprehensive training &amp; refresher courses<br>• Clear consequences for safety breaches (up to termination)<br>• Constant vigilance &amp; communicating whereabouts to prevent collisions<br>• <strong>Zero-accident &amp; zero near-miss incentives</strong></p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.7.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Housekeeping & Inspection Schedule (Page 141)</span>' +
+              '<h3 style="margin:8px 0 8px">6.7.1 Workplace Cleanliness</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>Pathways, Storage Marking &amp; Fire Access</h4><p>Continuous safety inspections catch unsafe conditions early. Stored materials must NEVER block pathways, exits, first-aid stations, or fire extinguishers/hoses.</p></li>' +
+              '  <li class="detail-item"><h4>Hazardous Materials &amp; Daily Dock Checks</h4><p>Use approved containers for hazardous goods and store highly combustible chemicals separately. Inspect docks <strong>daily</strong> for unobstructed extinguisher access and inspect conveyor belts regularly.</p></li>' +
+              '  <li class="detail-item"><h4>Sprinklers, Hoists &amp; Weekly Ladder Audits</h4><p>Test and document sprinkler systems routinely; inspect pulleys/hoists including hook latches with PPE; and conduct <strong>weekly inspections</strong> of wooden, metal, and fiberglass ladders—repairing or replacing worn tools promptly.</p></li>' +
+              "</ul>" +
+              '<div class="rv">🚧 <strong>Safety Signage (Fig 6.7.1):</strong> <em>NO WALKING OR STANDING ON CONVEYOR</em> · <em>DANGER: KEEP HANDS AWAY FROM ROLLERS</em> · <em>WARNING: KEEP OFF CONVEYOR</em>.</div>'
+            )
+          );
+        }
+
+        if (topic.id === "6.7.2") {
+          container.append(buildAnimatedFlow("5S Workplace Organization Methodology (Pages 142–144)", "Click any S pillar or pause", FIVE_S_FLOW));
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Warehouse Examples & Accountability (Pages 143–144)</span>' +
+              '<h3 style="margin:8px 0 10px">6.7.2 Implementing 5S on the Warehouse Floor</h3>' +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:180px">5S Pillar</th><th>Japanese Term</th><th>Practical Warehouse Execution</th></tr></thead><tbody>' +
+              "  <tr><td><strong>1. Sort</strong></td><td>Seiri</td><td>Separate items as frequent, rare, or unused; red-tag unused stock; remove waste strapping, broken pallet pieces, and damaged cartons.</td></tr>" +
+              "  <tr><td><strong>2. Set in Order</strong></td><td>Seiton (Stabilize)</td><td>Keep frequently picked tools near workstations; file GRN/invoices &amp; park reserve equipment/forklifts cleanly away from primary aisles.</td></tr>" +
+              "  <tr><td><strong>3. Shine</strong></td><td>Seiso (Cleaning)</td><td>Clean offices, loading docks, aisles, and restrooms across all ranks—from associates to managers.</td></tr>" +
+              "  <tr><td><strong>4. Standardize</strong></td><td>Seiketsu</td><td>Maintain uniform labelling, categorization, filing, and floor signage to minimize variability and prevent errors.</td></tr>" +
+              "  <tr><td><strong>5. Sustain</strong></td><td>Shitsuke (Discipline)</td><td>Embed habits through self-discipline, recurring 5S compliance checklists, and continuous staff training.</td></tr>" +
+              "</tbody></table></div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.8.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Hygiene Policy Standards (Page 145)</span>' +
+              '<h3 style="margin:8px 0 8px">6.8.1 Personal Health and Hygiene</h3>' +
+              "<p>Personal hygiene covers employee cleanliness, appearance, and habits. Establishing a formal written company policy avoids awkwardness by making clear hygiene rules uniform for everyone:</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Cover Coughs &amp; Sneezes</h4><p>Always cover coughs and sneezes using the inside of your elbow or a clean tissue.</p></div>' +
+              '  <div class="info-card"><h4>2. Hands Off Face</h4><p>Avoid touching your face, eyes, nose, and mouth during shifts.</p></div>' +
+              '  <div class="info-card"><h4>3. Hygienic Disposal</h4><p>Dispose used tissues immediately inside closed, covered bins.</p></div>' +
+              '  <div class="info-card"><h4>4. Stay Home When Sick</h4><p>Remain at home when experiencing an infectious illness so germs do not spread.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.8.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Proactive Workforce Wellness (Pages 145–146)</span>' +
+              '<h3 style="margin:8px 0 8px">6.8.2 Preventive Health Check-up</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>Early Detection of Silent Risks</h4><p>Workplace screenings proactively detect illnesses without obvious symptoms, improving treatment outcomes and cutting sudden emergencies.</p></li>' +
+              '  <li class="detail-item"><h4>Lower Absenteeism &amp; Medical Costs</h4><p>Timely care avoids costly emergency hospitalizations and strengthens business continuity.</p></li>' +
+              '  <li class="detail-item"><h4>Mutual Benefits: Tax Savings &amp; Loyalty</h4><p>Check-up packages and insurance deliver employer tax savings while building employee satisfaction, morale, loyalty, and productivity.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "6.8.3") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Six Post-Accident Emergency Steps (Page 146)</span>' +
+              '<h3 style="margin:8px 0 8px">6.8.3 Handling Emergency Situations</h3>' +
+              "<p>If an accident occurs despite preventive controls, follow these six immediate emergency response steps:</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Assume Control</h4><p>Take immediate charge at the scene and restore calm order.</p></div>' +
+              '  <div class="info-card"><h4>2. First Aid &amp; Emergency Calls</h4><p>Prioritize injured people—administer trained first aid or summon medical services.</p></div>' +
+              '  <div class="info-card"><h4>3. Stop Secondary Accidents</h4><p>Restrict unauthorized entry (e.g., around spills) to prevent further injuries.</p></div>' +
+              '  <div class="info-card"><h4>4. Identify &amp; Log Witnesses</h4><p>Assess scene conditions and note names/presence of witnesses.</p></div>' +
+              '  <div class="info-card"><h4>5. Preserve Material Evidence</h4><p>Control scene access so physical evidence is never tampered with or removed.</p></div>' +
+              '  <div class="info-card"><h4>6. Follow Fire Plan Meticulously</h4><p>In fires, strictly follow emergency directives and established evacuation routes.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.8.4") {
+          container.append(buildAnimatedFlow("Fire Alarm Response & Building Navigation Protocol (Pages 146–147)", "Emergency Evacuation Drill", FIRE_DRILL_FLOW));
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Two-Part Evacuation Checklist (Pages 146–147)</span>' +
+              '<h3 style="margin:8px 0 10px">6.8.4 Fire Safety Drill Standards</h3>' +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>Part 1 · Responding to Fire Alarm</h4><p>1. Stay calm &amp; quiet to hear instructions<br>2. Treat every drill like a real fire<br>3. Cease work immediately—never grab belongings<br>4. Exit via pre-learned fire exits (NO elevators)<br>5. Last person out closes door WITHOUT locking it</p></div>' +
+              '  <div class="info-card"><h4>Part 2 · Navigating the Building</h4><p>1. Follow "Exit" corridor signs<br>2. Check doors for heat/smoke before opening; pick alternate route if hot<br>3. Use stairways only<br>4. Crawl low under simulated smoke<br>5. Gather at sky/main lobby or ground-floor assembly exits</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "6.8.5") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Emergency Dial 999 / 112 & Burn First Aid (Page 147)</span>' +
+              '<h3 style="margin:8px 0 8px">6.8.5 Rescue Against Fire Hazard</h3>' +
+              "<p>Activate the nearest fire alarm if safe without delaying escape, call <strong>999 or 112</strong> (or call immediately once outside), and help others evacuate calmly.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>If Someone Is On Fire</h4><p>• Use fire extinguisher to suppress flames<br>• Move person to safe area, wrap with a <strong>non-flammable sheet</strong>, and assist rolling to extinguish<br>• Use a blanket to smother flames &amp; stay safely away from heat source</p></div>' +
+              '  <div class="info-card"><h4>First Aid for Burn Injuries</h4><p>• Apply <strong>cold running (tap) water for 20 minutes minimum</strong> (or alternate two cool wet cloths every 2 min if unavailable)<br>• Keep rest of body warm<br>• <strong>AVOID ice, butter, creams, etc.</strong><br>• Remove clothing &amp; jewellery; get medical care for burns <strong>&gt; 20%</strong> or with blisters</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "summary") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Chapter 6 Key Takeaways (Pages 104–147)</span>' +
+              '<h3 style="margin:8px 0 8px">Module Summary — Health, Safety, Security, Integrity &amp; Ethics</h3>' +
+              '<ul class="obj-list">' +
+              "  <li><strong>Ethics &amp; Integrity (6.1–6.2):</strong> Ethics are mandatory external codes; integrity is internal personal honesty guiding action across Honesty, Integrity, Leadership, Accountability, Openness, Fairness, and Selflessness.</li>" +
+              "  <li><strong>Anti-Corruption, Conduct &amp; Cyber (6.3–6.5):</strong> Know PCA 1988 (facilitation payments illegal), Whistle-Blowers Act 2011, 16 employee etiquettes, 4 cybersecurity pillars, the 4-check Ethical Decision Algorithm, and non-retaliatory Escalation Matrix reporting.</li>" +
+              "  <li><strong>Safety, PPE &amp; Ergonomics (6.6):</strong> Prevent MSDs and #1 injuries (slips/trips/falls), inspect docks daily &amp; ladders weekly, understand 4 biohazards (written docs if 5+ staff), wear complete PPE, test fire alarms weekly, and hold quarterly drills.</li>" +
+              "  <li><strong>5S, Hygiene &amp; Rescue (6.7–6.8):</strong> Apply Sort, Set in Order, Shine, Standardize, Sustain; follow cough/tissue/sick-leave hygiene; use stairways (never lifts) in drills; dial 999/112; treat burns with 20+ min cold tap water (no ice/butter/creams).</li>" +
+              "</ul>"
+            )
+          );
+
+          // Flashcards
+          const fcSection = H("div", "section-card sx");
+          fcSection.innerHTML =
+            '<div class="fc-toolbar"><div><h3 style="margin:0">Interactive Key-Term Flashcards (' + FLASHCARDS.length + ' cards)</h3><small style="color:var(--mut)">Tap any card to flip between term and definition.</small></div><div style="display:flex;gap:8px"><button type="button" class="flow-btn" id="flipAllFc">Flip all</button><button type="button" class="flow-btn" id="resetFc">Reset cards</button></div></div>';
+          const grid = H("div", "pg");
+          const fcCards = FLASHCARDS.map((fc) => {
+            const card = H("div", "fc", "<div><u>" + fc[0] + "</u><u>" + fc[1] + "</u></div>");
+            card.onclick = () => card.classList.toggle("f");
+            grid.append(card);
+            return card;
+          });
+          fcSection.append(grid);
+          container.append(fcSection);
+
+          fcSection.querySelector("#flipAllFc").onclick = () => {
+            const anyUnflipped = fcCards.some((c) => !c.classList.contains("f"));
+            fcCards.forEach((c) => c.classList.toggle("f", anyUnflipped));
+          };
+          fcSection.querySelector("#resetFc").onclick = () => fcCards.forEach((c) => c.classList.remove("f"));
+
+          // Official Exercise (Page 149 - Descriptive + Fill in the Blanks)
+          const exCard = H("div", "section-card sx");
+          exCard.innerHTML = '<span class="tag ex">Official Handbook Exercise (Page 149)</span><h3 style="margin:8px 0 12px">Descriptive Questions &amp; Fill in the Blanks</h3>';
+
+          const descTitle = H("h4", "", "Descriptive Questions (Click to Reveal Reference Answer)");
+          exCard.append(descTitle);
+          HANDBOOK_DESC.forEach((d) => {
+            const qBox = H("div", "q");
+            qBox.innerHTML =
+              "<b>" + d.q + "</b>" +
+              '<button type="button" class="go">Show Model Answer</button>' +
+              '<div class="desc-ans">' + d.ans + "</div>";
+            const btn = qBox.querySelector(".go");
+            const ans = qBox.querySelector(".desc-ans");
+            btn.onclick = () => {
+              const shown = ans.classList.toggle("show");
+              btn.textContent = shown ? "Hide Model Answer" : "Show Model Answer";
+            };
+            exCard.append(qBox);
+          });
+
+          const fibTop = H("div", "quiz-top", '<b>Fill in the Blanks Score: <span id="m6FibScore">0 / 0</span> of ' + HANDBOOK_FIBS.length + '</b><button type="button" class="quiz-retry" id="m6ResetFib">↻ Reset Blanks</button>');
+          fibTop.style.marginTop = "20px";
+          exCard.append(fibTop);
+          const fibBox = H("div");
+          exCard.append(fibBox);
+
+          function renderOfficialFibs() {
+            let sc = 0;
+            let checked = 0;
+            fibBox.innerHTML = "";
+            const scEl = fibTop.querySelector("#m6FibScore");
+            scEl.textContent = "0 / 0";
+
+            HANDBOOK_FIBS.forEach((fib, idx) => {
+              const fEl = H("div", "q");
+              fEl.innerHTML =
+                "<b>" + fib.prompt + "</b>" +
+                '<input type="text" class="fib-input" id="m6fib_' + idx + '" placeholder="Type your answer...">' +
+                '<button type="button" class="fib-btn">Check Blank</button><div class="fb"></div>';
+              const inp = fEl.querySelector(".fib-input");
+              const btn = fEl.querySelector(".fib-btn");
+              const fb = fEl.querySelector(".fb");
+              btn.onclick = () => {
+                const val = inp.value.trim().toLowerCase().replace(/\s+/g, " ");
+                if (!val) {
+                  fb.className = "fb no";
+                  fb.textContent = "Enter an answer first.";
+                  return;
+                }
+                const ok = fib.accept.some((a) => val.includes(a));
+                if (!btn.dataset.done) {
+                  checked++;
+                  if (ok) sc++;
+                  btn.dataset.done = "1";
+                }
+                fb.className = "fb " + (ok ? "ok" : "no");
+                fb.textContent = (ok ? "✅ Correct! " : "❌ Expected answer: " + fib.canonical + ". ") + fib.exp;
+                scEl.textContent = sc + " / " + checked;
+              };
+              fibBox.append(fEl);
+            });
+          }
+
+          renderOfficialFibs();
+          fibTop.querySelector("#m6ResetFib").onclick = renderOfficialFibs;
+          container.append(exCard);
+
+          // Mixed 20-Question Chapter Test
+          const chTestWrap = H("div", "section-card sx");
+          chTestWrap.innerHTML =
+            '<span class="tag">Chapter Test – Mixed Questions</span>' +
+            '<h3 style="margin:8px 0 6px">Module 6 Chapter Test (20 Random Questions)</h3>' +
+            '<p style="margin:0 0 12px;color:var(--mut);font-size:14.5px">Test yourself across all 8 units (6.1–6.8): Integrity &amp; Ethics, Anti-Corruption Laws, Etiquette, Cybersecurity, Escalation Matrix, Ergonomics, PPE, Biohazards, 5S, Hygiene, and Fire Rescue.</p>' +
+            '<button type="button" class="go" id="startMod6ChTest" style="background:var(--or);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:700">Start a new 20-question test</button>' +
+            '<div id="mod6ChTestBox" style="margin-top:14px"></div>';
+          const testBox = chTestWrap.querySelector("#mod6ChTestBox");
+          chTestWrap.querySelector("#startMod6ChTest").onclick = () => {
+            const picked = [...M6_Q].sort(() => Math.random() - 0.5).slice(0, 20);
+            testBox.innerHTML = "";
+            testBox.append(buildInteractiveQuiz("Module 6 Mixed Chapter Test", "20 Questions", picked, "m6chtest"));
+          };
+          container.append(chTestWrap);
+        }
+
+        // Per-topic Practice Questions
+        const topicQs = M6_Q.filter((q) => q[0] === topic.id);
+        if (topicQs.length > 0) {
+          container.append(
+            buildInteractiveQuiz(
+              "Practice – Topic " + topic.number + " (" + topic.title + ")",
+              topicQs.length + " questions",
+              topicQs,
+              "m6tpq_" + topic.id.replace(/[^a-zA-Z0-9]/g, "_")
+            )
+          );
+        }
+      }
+
+      /* ================= SEARCH FILTERING ================= */
+      function applySearchFilter() {
+        const q = ($("#se").value || "").trim().toLowerCase();
+        $("#seClr").classList.toggle("show", q.length > 0);
+        const statusBar = $("#seStatusBar");
+        let matched = 0;
+        const nodes = document.querySelectorAll(".sx");
+        nodes.forEach((n) => {
+          const ok = !q || n.textContent.toLowerCase().includes(q);
+          n.classList.toggle("hid", !ok);
+          if (ok) matched++;
+        });
+        if (statusBar) {
+          if (q) {
+            statusBar.classList.add("show");
+            $("#seStatusTxt").textContent = 'Showing ' + matched + ' matching sections/tiles for "' + $("#se").value.trim() + '"';
+          } else {
+            statusBar.classList.remove("show");
+          }
+        }
+      }
+
+      /* ================= MAIN RENDERER ================= */
+      function render() {
+        clearFlowTimers();
+        const m = $("#m");
+        m.innerHTML = "";
+        buildSidebar();
+
+        const searchStatus = H(
+          "div",
+          "search-status-bar",
+          '<span id="seStatusTxt">Filtering notes…</span><button type="button" id="seReset">Show all</button>'
+        );
+        searchStatus.id = "seStatusBar";
+        m.append(searchStatus);
+        searchStatus.querySelector("#seReset").onclick = () => {
+          $("#se").value = "";
+          applySearchFilter();
+        };
+
+        const topicIdx = TOPICS.findIndex((t) => t.hash === currentView);
+
+        if (topicIdx === -1) {
+          const doneCount = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+          const pct = Math.round((doneCount / TOPICS.length) * 100);
+
+          const hero = H(
+            "section",
+            "hero",
+            '<div class="hero-grid">' +
+            '  <div>' +
+            '    <span class="hero-kicker">🛡️ Module 6 / Chapter 6 · LSC/N9911 · LSC/Q3201 v2.0 · NSQF Level 3</span>' +
+            '    <h1>6. Health, Safety, Security, Integrity and Ethics at the Workplace</h1>' +
+            '    <p>Official LSC Participant Handbook notes spanning all 8 workplace excellence units: Ethics vs. Integrity, 7 Logistics Principles, Indian Anti-Corruption Laws, Etiquette, Cybersecurity, Escalation Matrix, Ergonomics, PPE, Biohazards, 5S, Hygiene, and Fire Rescue.</p>' +
+            '    <div class="st">' +
+            '      <span>📘 8 Units (6.1–6.8)</span>' +
+            '      <span>📑 27 Topics + Summary</span>' +
+            '      <span>✅ <strong id="idxProgText">' + doneCount + ' of ' + TOPICS.length + ' topics completed</strong> (<strong id="idxProgPct">' + pct + '%</strong>)</span>' +
+            "    </div>" +
+            '    <div class="hero-actions">' +
+            '      <button type="button" class="hero-btn primary" id="startMod6Btn">Start Topic 6.1.1 →</button>' +
+            '      <a class="hero-btn" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html">Module 1</a>' +
+            '      <a class="hero-btn" href="Module_2_Loading_Unloading_and_Receiving.html">Module 2</a>' +
+            '      <a class="hero-btn" href="Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html">Module 3</a>' +
+            '      <a class="hero-btn" href="Module_4_Line_Feeding_Operations.html">Module 4</a>' +
+            '      <a class="hero-btn" href="Module_5_Basic_Order_Fulfillment_and_Picking.html">← Module 5</a>' +
+            '      <a class="hero-btn" href="index.html#learning-hub/lsc-q3201">📚 Back to Handbook</a>' +
+            "    </div>" +
+            "  </div>" +
+            '  <div class="hero-thumb">' +
+            '    <img src="assets/images/lsc-participant-handbook-cover.jpg" alt="LSC Participant Handbook cover">' +
+            "  </div>" +
+            "</div>"
+          );
+          hero.querySelector("#startMod6Btn").onclick = () => navigateTo(TOPICS[0].hash);
+          m.append(hero);
+
+          m.append(
+            H(
+              "section",
+              "section-card sx",
+              '<span class="tag">Official Key Learning Outcomes (Page 104)</span>' +
+              '<h2 style="margin:8px 0 8px;font-size:1.3rem">At the end of the module, the participant will be able to:</h2>' +
+              '<ol class="obj-list" style="list-style:none;padding-left:0">' +
+              LEARNING_OUTCOMES.map((lo) => '<li style="padding:7px 10px;background:var(--bg);border:1px solid var(--ln);border-radius:10px">' + lo + "</li>").join("") +
+              "</ol>"
+            )
+          );
+
+          const unitGroups = [];
+          TOPICS.forEach((t) => {
+            let grp = unitGroups.find((g) => g.unitTitle === t.unitTitle);
+            if (!grp) {
+              grp = { unitTitle: t.unitTitle, topics: [] };
+              unitGroups.push(grp);
+            }
+            grp.topics.push(t);
+          });
+
+          unitGroups.forEach((grp) => {
+            m.append(
+              H(
+                "h2",
+                "unit-title",
+                "<span>" + grp.unitTitle + '</span><span class="unit-badge">' + grp.topics.length + (grp.topics.length === 1 ? " topic" : " topics") + "</span>"
+              )
+            );
+
+            const grid = H("div", "topic-tiles-grid");
+            grp.topics.forEach((t) => {
+              const isDone = !!savedState.done[t.id];
+              const tile = H(
+                "button",
+                "topic-tile sx" + (isDone ? " completed" : ""),
+                '<div class="topic-tile-top">' +
+                '  <span class="topic-num-pill">' + (t.id === "summary" ? "Wrap-Up" : "Topic " + t.number) + "</span>" +
+                '  <span class="topic-status-pill">' + (isDone ? "✓ Completed" : "○ Not completed") + "</span>" +
+                "</div>" +
+                "<h3>" + (t.id === "summary" ? t.title : t.number + " " + t.title) + "</h3>" +
+                "<p>" + t.shortDesc + "</p>" +
+                '<div class="chip-list">' + t.highlights.map((h) => '<span class="chip">' + h + "</span>").join("") + "</div>" +
+                '<div class="topic-tile-foot"><span>' + t.pdfPages + "</span><span>Open Topic →</span></div>"
+              );
+              tile.type = "button";
+              tile.onclick = () => navigateTo(t.hash);
+              grid.append(tile);
+            });
+            m.append(grid);
+          });
+        } else {
+          const topic = TOPICS[topicIdx];
+          const isDone = !!savedState.done[topic.id];
+
+          m.append(buildNavStrip(topicIdx));
+
+          const hdr = H(
+            "div",
+            "topic-header-card",
+            '<div>' +
+            '  <span class="hero-kicker">🛡️ ' + topic.unitTitle + " · " + topic.pdfPages + "</span>" +
+            "  <h1>" + (topic.id === "summary" ? topic.title : topic.number + " " + topic.title) + "</h1>" +
+            "  <p>" + topic.shortDesc + "</p>" +
+            "</div>" +
+            '<label class="topic-done-label' + (isDone ? " is-done" : "") + '" id="topicDoneLabel">' +
+            '  <input type="checkbox" id="topicDoneCheck"' + (isDone ? " checked" : "") + ">" +
+            '  <span id="topicDoneText">' + (isDone ? "Completed ✓" : "Mark Topic Completed") + "</span>" +
+            "</label>"
+          );
+
+          const cb = hdr.querySelector("#topicDoneCheck");
+          const lbl = hdr.querySelector("#topicDoneLabel");
+          const txt = hdr.querySelector("#topicDoneText");
+          cb.onchange = (e) => {
+            const c = e.target.checked;
+            toggleTopicDone(topic.id, c);
+            lbl.classList.toggle("is-done", c);
+            txt.textContent = c ? "Completed ✓" : "Mark Topic Completed";
+          };
+
+          m.append(hdr);
+
+          renderTopicContent(topic, m);
+
+          m.append(buildNavStrip(topicIdx));
+        }
+
+        applySearchFilter();
+      }
+
+      /* ================= GLOBAL CONTROLS ================= */
+      $("#hdMod6IndexBtn").onclick = () => navigateTo("index");
+      $("#mn").onclick = () => {
+        if (window.innerWidth <= 960) {
+          document.body.classList.toggle("mob-open");
+        } else {
+          document.body.classList.toggle("hide");
+        }
+      };
+      $("#sbBackdrop").onclick = () => document.body.classList.remove("mob-open");
+
+      $("#se").oninput = applySearchFilter;
+      $("#seClr").onclick = () => {
+        $("#se").value = "";
+        applySearchFilter();
+        $("#se").focus();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+          e.preventDefault();
+          $("#se").focus();
+        } else if (e.key === "Escape" && document.activeElement === $("#se")) {
+          $("#se").value = "";
+          applySearchFilter();
+          $("#se").blur();
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        currentView = parseViewFromHash();
+        render();
+      });
+      window.addEventListener("popstate", () => {
+        currentView = parseViewFromHash();
+        render();
+      });
+
+      render();
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>

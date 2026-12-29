@@ -20,7 +20,7 @@
       version: "2.0",
       nsqfLevel: "3",
       storageKey: "lsc_sca_notes_v1",
-      totalTopics: 40,
+      totalTopics: 68,
       chapters: [
         {
           number: "Module 1 · Chapter 1",
@@ -76,6 +76,17 @@
           totalTopics: 8,
           stats: ["2 Units (5.1–5.2)", "7 Topics + Summary", "14 Flashcards", "48 Practice Questions"],
           unitsSummary: "Unit 5.1 Picking Process · Unit 5.2 Order Packing and Labelling"
+        },
+        {
+          number: "Module 6 · Chapter 6",
+          title: "6. Health, Safety, Security, Integrity and Ethics at the Workplace",
+          description:
+            "Official LSC Participant Handbook (LSC/N9911) chapter covering Ethics vs. Integrity, 7 Logistics Principles, Indian Anti-Corruption Laws, Etiquette, Cybersecurity, Escalation Matrix, Ergonomics, PPE, Biohazards, 5S, Hygiene, Fire Rescue, 16 flashcards, and 65 practice questions & exercises.",
+          href: "Module_6_Health_Safety_Security_Integrity_and_Ethics.html",
+          storageKey: "lsc_sca_mod6_v1",
+          totalTopics: 28,
+          stats: ["8 Units (6.1–6.8)", "27 Topics + Summary", "16 Flashcards", "65 Practice Questions"],
+          unitsSummary: "Units 6.1–6.5 Ethics, Integrity & Cyber · Units 6.6–6.8 Personal Safety, 5S, Hygiene & Rescue"
         }
       ]
     }
@@ -274,7 +285,7 @@
       '          <div class="hub-meta-cell"><dt>Reference ID</dt><dd>' + escapeHtml(book.referenceId) + "</dd></div>" +
       '          <div class="hub-meta-cell"><dt>Version</dt><dd>' + escapeHtml(book.version) + "</dd></div>" +
       '          <div class="hub-meta-cell"><dt>NSQF Level</dt><dd>Level ' + escapeHtml(book.nsqfLevel) + "</dd></div>" +
-      '          <div class="hub-meta-cell hub-meta-wide"><dt>Subject / Book Scope</dt><dd>' + escapeHtml(book.learningMaterial) + " · Modules 1, 2, 3, 4 &amp; 5 (+ Electives in Student Notes)</dd></div>" +
+      '          <div class="hub-meta-cell hub-meta-wide"><dt>Subject / Book Scope</dt><dd>' + escapeHtml(book.learningMaterial) + " · Modules 1, 2, 3, 4, 5 &amp; 6 (+ Electives in Student Notes)</dd></div>" +
       "        </dl>" +
       '        <div class="hub-progress-box">' +
       '          <div class="hub-progress-row">' +
