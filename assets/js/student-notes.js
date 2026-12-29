@@ -282,10 +282,59 @@
     }
   }
 
+  function initImageLightbox() {
+    const imgs = Array.prototype.slice.call(document.querySelectorAll(".sn-ppt-img"));
+    if (!imgs.length) return;
+
+    const modal = document.createElement("div");
+    modal.className = "sn-lightbox";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Expanded slide visual");
+    modal.innerHTML =
+      '<div class="sn-lightbox-dialog">' +
+      '  <img class="sn-lightbox-img" src="" alt="">' +
+      '  <div class="sn-lightbox-bar">' +
+      '    <span class="sn-lightbox-caption"></span>' +
+      '    <button type="button" class="sn-lightbox-close">Close (Esc)</button>' +
+      "  </div>" +
+      "</div>";
+    document.body.appendChild(modal);
+
+    const modalImg = modal.querySelector(".sn-lightbox-img");
+    const modalCap = modal.querySelector(".sn-lightbox-caption");
+    const closeBtn = modal.querySelector(".sn-lightbox-close");
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+    }
+
+    imgs.forEach(function (img) {
+      img.addEventListener("click", function () {
+        modalImg.src = img.src;
+        modalImg.alt = img.alt || "Slide visual";
+        modalCap.textContent = img.getAttribute("data-caption") || img.alt || "";
+        modal.classList.add("is-open");
+        closeBtn.focus();
+      });
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     initReveals();
     initHubPage();
     initChapterPage();
+    initImageLightbox();
   });
 })();
