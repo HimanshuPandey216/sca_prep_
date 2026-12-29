@@ -20,7 +20,7 @@
       version: "2.0",
       nsqfLevel: "3",
       storageKey: "lsc_sca_notes_v1",
-      totalTopics: 32,
+      totalTopics: 40,
       chapters: [
         {
           number: "Module 1 · Chapter 1",
@@ -65,6 +65,17 @@
           totalTopics: 8,
           stats: ["3 Units (4.1–4.3)", "7 Topics + Summary", "14 Flashcards", "53 Practice Questions"],
           unitsSummary: "Unit 4.1 Material Handling Equipment · Unit 4.2 Kitting · Unit 4.3 Line Feeding Operations"
+        },
+        {
+          number: "Module 5 · Chapter 5",
+          title: "5. Basic Order Fulfillment and Picking",
+          description:
+            "Official LSC Participant Handbook (LSC/N3209) chapter covering order prioritisation factors, 12 picking execution steps, Batch/Zone/Wave/Discrete picking strategies, picklists, double-wall vs. single-wall packing & H-pattern sealing, shipping labels, 14 flashcards, and 48 practice questions & exercises.",
+          href: "Module_5_Basic_Order_Fulfillment_and_Picking.html",
+          storageKey: "lsc_sca_mod5_v1",
+          totalTopics: 8,
+          stats: ["2 Units (5.1–5.2)", "7 Topics + Summary", "14 Flashcards", "48 Practice Questions"],
+          unitsSummary: "Unit 5.1 Picking Process · Unit 5.2 Order Packing and Labelling"
         }
       ]
     }
@@ -263,7 +274,7 @@
       '          <div class="hub-meta-cell"><dt>Reference ID</dt><dd>' + escapeHtml(book.referenceId) + "</dd></div>" +
       '          <div class="hub-meta-cell"><dt>Version</dt><dd>' + escapeHtml(book.version) + "</dd></div>" +
       '          <div class="hub-meta-cell"><dt>NSQF Level</dt><dd>Level ' + escapeHtml(book.nsqfLevel) + "</dd></div>" +
-      '          <div class="hub-meta-cell hub-meta-wide"><dt>Subject / Book Scope</dt><dd>' + escapeHtml(book.learningMaterial) + " · Modules 1, 2, 3 &amp; 4 (+ Electives in Student Notes)</dd></div>" +
+      '          <div class="hub-meta-cell hub-meta-wide"><dt>Subject / Book Scope</dt><dd>' + escapeHtml(book.learningMaterial) + " · Modules 1, 2, 3, 4 &amp; 5 (+ Electives in Student Notes)</dd></div>" +
       "        </dl>" +
       '        <div class="hub-progress-box">' +
       '          <div class="hub-progress-row">' +

@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Module 5: Basic Order Fulfillment and Picking | LSC Participant Handbook</title>
+  <meta name="description" content="Official Module 5 / Chapter 5 (LSC/N3209) Interactive Study Notes for LSC Participant Handbook (LSC/Q3201, NSQF Level 3) – Basic Order Fulfillment and Picking across Units 5.1 and 5.2, animated flows, SVG diagrams, flashcards, and 48 practice questions.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-soft: #eaf0fa;
+      --card: #ffffff;
+      --ink: #14213d;
+      --mut: #5b6785;
+      --navy: #0b2545;
+      --navy-2: #163d6e;
+      --or: #ff7a1a;
+      --or-2: #e66100;
+      --or-soft: rgba(255, 122, 26, 0.14);
+      --ln: #dde3f0;
+      --ok: #1a9d5c;
+      --ok-soft: rgba(26, 157, 92, 0.14);
+      --bad: #d64045;
+      --bad-soft: rgba(214, 64, 69, 0.12);
+      --shadow-sm: 0 4px 14px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 12px 30px rgba(11, 37, 69, 0.1);
+      --shadow-lg: 0 20px 48px rgba(11, 37, 69, 0.16);
+      --sb-w: 280px;
+      --hd-h: 64px;
+      --tr: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0a1628;
+        --bg-soft: #0f203a;
+        --card: #12233f;
+        --ink: #e8edf8;
+        --mut: #9fb0d0;
+        --ln: #25395e;
+        --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+        --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a1628;
+      --bg-soft: #0f203a;
+      --card: #12233f;
+      --ink: #e8edf8;
+      --mut: #9fb0d0;
+      --ln: #25395e;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--hd-h) + 20px);
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ================= TOP HEADER ================= */
+    header.top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      min-height: var(--hd-h);
+      background: linear-gradient(90deg, #0b2545, #143968);
+      color: #ffffff;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 14px;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      box-shadow: 0 4px 20px rgba(7, 19, 37, 0.32);
+    }
+
+    .hub-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .hub-back:hover {
+      background: var(--or);
+      border-color: var(--or);
+      transform: translateY(-1px);
+    }
+
+    .hub-back img {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+    }
+
+    .mod-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e4edfc;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .mod-pill-link:hover,
+    .mod-pill-link.active {
+      background: var(--or);
+      border-color: var(--or);
+      color: #ffffff;
+    }
+
+    .brand-title {
+      flex: 1;
+      min-width: 90px;
+      font-weight: 800;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1.4;
+      max-width: 240px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 60px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      outline: none;
+      font-size: 13.5px;
+      transition: background var(--tr), border-color var(--tr);
+    }
+
+    .search-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .search-wrap input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--or);
+    }
+
+    .search-wrap input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-wrap .mag {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .search-wrap .clr {
+      position: absolute;
+      right: 34px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 13px;
+      display: none;
+      place-items: center;
+    }
+
+    .search-wrap .clr.show {
+      display: grid;
+    }
+
+    .search-wrap kbd {
+      position: absolute;
+      right: 10px;
+      font-size: 11px;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 1px 6px;
+      border-radius: 5px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .ib {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 7px 11px;
+      min-width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      transition: background var(--tr), transform var(--tr);
+    }
+
+    .ib:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    #pg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      width: 0;
+      transition: width 0.4s ease;
+    }
+
+    /* ================= SIDEBAR ================= */
+    #sb {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sb-w);
+      background: linear-gradient(180deg, #0b2545 0%, #091d36 100%);
+      color: #ffffff;
+      padding: calc(var(--hd-h) + 14px) 14px 20px;
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    body.hide #sb {
+      transform: translateX(-100%);
+    }
+
+    .sb-book-meta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .sb-book-meta strong {
+      display: block;
+      color: #ffb15e;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .sb-book-meta span {
+      color: #cbd7ee;
+    }
+
+    .sb-group-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8faad2;
+      padding: 8px 10px 2px;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #sb a.nav-item,
+    #sb button.nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #cfd8ee;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr), transform var(--tr);
+    }
+
+    #sb a.nav-item:hover,
+    #sb button.nav-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    #sb a.nav-item.active,
+    #sb button.nav-item.active {
+      background: var(--or);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(255, 122, 26, 0.35);
+    }
+
+    .sb-done-mark {
+      font-size: 11px;
+      font-weight: 800;
+      color: #5eead4;
+      flex-shrink: 0;
+    }
+
+    .sb-nav-item.active .sb-done-mark {
+      color: #ffffff;
+    }
+
+    .sb-progress-card {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
+    .sb-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e6eefc;
+    }
+
+    .sb-progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .sb-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--or), #ffb15e);
+      transition: width 0.45s ease;
+    }
+
+    .sb-reset-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #d6e2f8;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background var(--tr), color var(--tr);
+    }
+
+    .sb-reset-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .sb-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 15, 30, 0.55);
+      z-index: 25;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    main {
+      margin-left: var(--sb-w);
+      padding: calc(var(--hd-h) + 22px) 28px 64px;
+      max-width: calc(1140px + var(--sb-w));
+      transition: margin-left 0.3s ease;
+    }
+
+    body.hide main {
+      margin-left: 0;
+      margin-inline: auto;
+      max-width: 1140px;
+    }
+
+    .search-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--or);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+    }
+
+    .search-status-bar.show {
+      display: flex;
+    }
+
+    .search-status-bar button {
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(640px 280px at 90% 0%, rgba(255, 122, 26, 0.28), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 60%, #1d4e89 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 165px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 177, 94, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd3a3;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.5vw, 38px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dce7fa;
+      max-width: 680px;
+    }
+
+    .st {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .st span {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(11, 37, 69, 0.55);
+      color: #ffffff;
+      transition: transform var(--tr), background var(--tr), border-color var(--tr);
+    }
+
+    .hero-btn.primary {
+      background: linear-gradient(135deg, var(--or), var(--or-2));
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(255, 122, 26, 0.35);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      background: var(--or);
+      border-color: var(--or);
+    }
+
+    .hero-thumb {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(5, 14, 30, 0.42);
+      border: 2px solid rgba(255, 177, 94, 0.5);
+    }
+
+    .hero-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* ================= SECTION & TOPIC TILES ================= */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 16px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    h2.unit-title {
+      color: var(--or);
+      margin: 34px 0 10px;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ln);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .unit-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--or-soft);
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .unit-badge {
+      color: #ffb15e;
+    }
+
+    .obj-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .obj-list li {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .topic-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .topic-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr);
+    }
+
+    .topic-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--or);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topic-tile.completed {
+      border-left: 5px solid var(--ok);
+    }
+
+    .topic-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topic-num-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .topic-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--mut);
+    }
+
+    .topic-tile.completed .topic-status-pill {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .topic-tile h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .topic-tile p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mut);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .topic-tile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--ln);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--or-2);
+    }
+
+    :root[data-theme="dark"] .topic-tile-foot {
+      color: #ffb15e;
+    }
+
+    /* ================= TOPIC DETAIL PAGE & PREV/NEXT BAR ================= */
+    .topic-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 15px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topic-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr), transform var(--tr);
+    }
+
+    .nav-pill-btn:hover:not(:disabled) {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill-btn.primary {
+      background: linear-gradient(135deg, var(--or), var(--or-2));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .nav-pill-btn.primary:hover:not(:disabled) {
+      background: var(--or-2);
+    }
+
+    .nav-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .topic-header-card {
+      background:
+        radial-gradient(520px 220px at 95% 0%, rgba(255, 122, 26, 0.25), transparent 65%),
+        linear-gradient(135deg, #0b2545 0%, #153c70 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topic-header-card h1 {
+      margin: 6px 0 6px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.2;
+    }
+
+    .topic-header-card p {
+      margin: 0;
+      color: #d6e4fa;
+      max-width: 720px;
+      font-size: 15px;
+    }
+
+    .topic-done-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background var(--tr), border-color var(--tr);
+      flex-shrink: 0;
+    }
+
+    .topic-done-label.is-done {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .topic-done-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* ================= CONTENT BLOCKS, CARDS & TABLES ================= */
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 9px;
+      margin-right: 6px;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .tag.ex {
+      background: var(--or);
+    }
+
+    .rv {
+      background: var(--or-soft);
+      border-left: 4px solid var(--or);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 14px 0 4px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .info-card {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 15px;
+      transition: transform var(--tr), border-color var(--tr);
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--or);
+    }
+
+    .info-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    :root[data-theme="dark"] .info-card h4 {
+      color: #ffb15e;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--mut);
+      line-height: 1.55;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+    }
+
+    table.lsc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 520px;
+    }
+
+    table.lsc-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, var(--navy), var(--navy-2));
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    table.lsc-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--ln);
+      vertical-align: top;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    table.lsc-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.lsc-table tbody tr:hover td {
+      background: var(--or-soft);
+    }
+
+    .detail-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-item {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .detail-item h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--navy);
+    }
+
+    :root[data-theme="dark"] .detail-item h4 {
+      color: #ffb15e;
+    }
+
+    .detail-item p {
+      margin: 0;
+      font-size: 14.3px;
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    /* ================= ANIMATED PROCESS FLOWS ================= */
+    .flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .flow-header h3 {
+      margin: 0;
+    }
+
+    .flow-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-btn {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background var(--tr), color var(--tr), border-color var(--tr);
+    }
+
+    .flow-btn:hover,
+    .flow-btn.primary {
+      background: var(--or);
+      color: #ffffff;
+      border-color: var(--or);
+    }
+
+    .fl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .nd {
+      background: var(--bg);
+      border: 2px solid var(--ln);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      min-width: 96px;
+      flex: 1 1 110px;
+      transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr), background var(--tr);
+      color: var(--ink);
+    }
+
+    .nd i {
+      display: block;
+      font-style: normal;
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .nd b {
+      font-size: 12.5px;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .nd:hover {
+      border-color: var(--or);
+      transform: translateY(-3px);
+    }
+
+    .nd.on {
+      border-color: var(--or);
+      background: var(--card);
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(255, 122, 26, 0.25);
+    }
+
+    .ar {
+      color: var(--or);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .fi {
+      background: var(--bg);
+      border-left: 4px solid var(--or);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 0;
+      min-height: 50px;
+      color: var(--ink);
+      font-weight: 500;
+      transition: opacity 0.25s ease;
+    }
+
+    /* ================= SVG DIAGRAM BOXES ================= */
+    .svg-box {
+      border-radius: 14px;
+      overflow-x: auto;
+      border: 1px solid var(--ln);
+      margin-top: 12px;
+      background: #0b2545;
+      padding: 12px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes dashAnim {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .anim-dash {
+      stroke-dasharray: 6 6;
+      animation: dashAnim 1.4s linear infinite;
+    }
+
+    /* ================= FLASHCARDS & EXERCISES ================= */
+    .pg {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .fc {
+      perspective: 900px;
+      height: 152px;
+      cursor: pointer;
+    }
+
+    .fc > div {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .fc.f > div {
+      transform: rotateY(180deg);
+    }
+
+    .fc u {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(0deg);
+      text-decoration: none;
+      background: linear-gradient(135deg, #0b2545, #173f73);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .fc u::before {
+      content: "TERM · TAP TO FLIP";
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .fc u + u {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #ff7a1a, #e66100);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .fc u + u::before {
+      content: "DEFINITION";
+      opacity: 0.85;
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 13px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-retry {
+      background: var(--navy);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quiz-retry:hover {
+      background: var(--or);
+    }
+
+    .q {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .q b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .q label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background var(--tr);
+    }
+
+    .q label:hover {
+      background: var(--or-soft);
+    }
+
+    .q .go {
+      margin-top: 8px;
+      background: var(--or);
+      color: #ffffff;
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 16px;
+      font-weight: 700;
+      transition: transform var(--tr), background var(--tr);
+    }
+
+    .q .go:hover:not(:disabled) {
+      background: var(--or-2);
+      transform: translateY(-1px);
+    }
+
+    .q .go:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .fb {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .fb.ok { color: var(--ok); }
+    .fb.no { color: var(--bad); }
+
+    .hid {
+      display: none !important;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      #sb {
+        transform: translateX(-100%);
+      }
+
+      body.mob-open #sb {
+        transform: translateX(0);
+      }
+
+      body.mob-open .sb-backdrop {
+        display: block;
+      }
+
+      main {
+        margin-left: 0;
+        padding: calc(var(--hd-h) + 16px) 16px 48px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-thumb {
+        max-width: 170px;
+      }
+
+      .hub-back span,
+      .mod-pill-link {
+        display: none;
+      }
+
+      .search-wrap {
+        max-width: 210px;
+      }
+    }
+
+    @media print {
+      #sb, header.top-bar, .sb-backdrop, .flow-controls, .quiz-retry, .topic-nav-bar {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <button class="ib" id="mn" type="button" aria-label="Toggle sidebar">☰</button>
+    <a class="hub-back" href="index.html#learning-hub/lsc-q3201" title="Back to Supply Chain Associate Book in Learning Hub">
+      <img src="assets/images/logo.svg" alt="SupplyChain Learn">
+      <span>← Handbook</span>
+    </a>
+    <a class="mod-pill-link" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html" title="Open Module 1 / Chapter 1">Module 1</a>
+    <a class="mod-pill-link" href="Module_2_Loading_Unloading_and_Receiving.html" title="Open Module 2 / Chapter 2">Module 2</a>
+    <a class="mod-pill-link" href="Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html" title="Open Module 3 / Chapter 3">Module 3</a>
+    <a class="mod-pill-link" href="Module_4_Line_Feeding_Operations.html" title="Open Module 4 / Chapter 4">Module 4</a>
+    <button type="button" class="mod-pill-link active" id="hdMod5IndexBtn" title="Module 5 Topic Index">Module 5</button>
+    <b class="brand-title">📦 5. Basic Order Fulfillment and Picking</b>
+    <div class="search-wrap">
+      <span class="mag" aria-hidden="true">🔍</span>
+      <input id="se" type="search" placeholder="Search Module 5…" aria-label="Search Module 5 notes" autocomplete="off">
+      <button type="button" class="clr" id="seClr" aria-label="Clear search">&times;</button>
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <button class="ib" id="th" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">🌓</button>
+    <button class="ib" type="button" onclick="window.print()" aria-label="Print notes" title="Print notes">🖨</button>
+    <div id="pg"></div>
+  </header>
+
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+  <nav id="sb" aria-label="Module 5 topics navigation"></nav>
+  <main id="m"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = (s) => document.querySelector(s);
+      const H = (t, c, h) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        e.innerHTML = h || "";
+        return e;
+      };
+
+      const HUB_THEME_KEY = "scl_hub_theme_v1";
+      const MOD5_PROGRESS_KEY = "lsc_sca_mod5_v1";
+
+      /* ================= THEME SYNC ================= */
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(HUB_THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      }
+      initTheme();
+
+      $("#th").onclick = () => {
+        const r = document.documentElement;
+        const next = r.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        r.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem(HUB_THEME_KEY, next);
+        } catch (e) {}
+      };
+
+      /* ================= INDEPENDENT PROGRESS PERSISTENCE ================= */
+      let savedState = { done: {} };
+      try {
+        const raw = JSON.parse(localStorage.getItem(MOD5_PROGRESS_KEY));
+        if (raw && typeof raw === "object" && raw.done) {
+          savedState = raw;
+        }
+      } catch (e) {}
+
+      function persistProgress() {
+        try {
+          localStorage.setItem(MOD5_PROGRESS_KEY, JSON.stringify(savedState));
+        } catch (e) {}
+      }
+
+      /* ================= OFFICIAL CHAPTER 5 DATA (LSC/N3209 · Pages 88–102) ================= */
+      const LEARNING_OUTCOMES = [
+        "1. Describe the factors influencing order prioritisation such as urgency, customer needs, and shipping schedules, and how to manage these priorities effectively.",
+        "2. Detail different picking methods (e.g., single, batch, zone picking) and when to apply them based on location, equipment, and product type.",
+        "3. Explain how to choose the correct packing materials (e.g., bubble wrap, foam inserts) based on the type of product and shipping requirements.",
+        "4. Discuss the importance of confirming that items in the order match the picklist and ensuring that the correct SKU, size, and quantity are picked.",
+        "5. Explain the necessary information for shipping labels, including how to correctly enter recipient details, tracking numbers, and handling instructions for proper dispatch."
+      ];
+
+      const TOPICS = [
+        {
+          id: "5.1.1",
+          hash: "topic-5-1-1",
+          unitNumber: "Unit 5.1",
+          unitTitle: "Unit 5.1 - Picking Process",
+          unitObjectives: [
+            "1. Explain the process and importance of order picking in warehouse operations",
+            "2. Identify different types of picking methods used in warehouses",
+            "3. Interpret and use a picklist to perform the picking task",
+            "4. Apply safety and operational procedures during the picking process"
+          ],
+          number: "5.1.1",
+          title: "Factors Influencing Order Prioritisation and Managing Priorities Effectively",
+          pdfPages: "Pages 90–91",
+          shortDesc: "Six critical factors governing in-plant warehouse order prioritisation (urgency, SLAs, dispatch schedules, volume, product condition, stock availability) and five structured management practices.",
+          highlights: ["6 Prioritisation Factors", "5 Management Steps", "6 Practice Questions"]
+        },
+        {
+          id: "5.1.2",
+          hash: "topic-5-1-2",
+          unitNumber: "Unit 5.1",
+          unitTitle: "Unit 5.1 - Picking Process",
+          unitObjectives: [
+            "1. Explain the process and importance of order picking in warehouse operations",
+            "2. Identify different types of picking methods used in warehouses",
+            "3. Interpret and use a picklist to perform the picking task",
+            "4. Apply safety and operational procedures during the picking process"
+          ],
+          number: "5.1.2",
+          title: "Process of Performing Order Picking Activities",
+          pdfPages: "Pages 91–93",
+          shortDesc: "Systematic selection & collection SOP across 11 standard procedures and 12 shop-floor execution actions from obtaining the picklist through SKU verification and handover.",
+          highlights: ["11 Standard SOP Steps", "12 Execution Actions", "6 Practice Questions"]
+        },
+        {
+          id: "5.1.3",
+          hash: "topic-5-1-3",
+          unitNumber: "Unit 5.1",
+          unitTitle: "Unit 5.1 - Picking Process",
+          unitObjectives: [
+            "1. Explain the process and importance of order picking in warehouse operations",
+            "2. Identify different types of picking methods used in warehouses",
+            "3. Interpret and use a picklist to perform the picking task",
+            "4. Apply safety and operational procedures during the picking process"
+          ],
+          number: "5.1.3",
+          title: "Picking Process",
+          pdfPages: "Pages 94–95",
+          shortDesc: "Five general warehouse picking principles, four major strategies (Batch/Cluster, Zone, Wave, Discrete Picking) with SVG comparison, and the 5 pre-picking & post-picking stages.",
+          highlights: ["5 Picking Principles", "4 Picking Strategies", "6 Practice Questions"]
+        },
+        {
+          id: "5.1.4",
+          hash: "topic-5-1-4",
+          unitNumber: "Unit 5.1",
+          unitTitle: "Unit 5.1 - Picking Process",
+          unitObjectives: [
+            "1. Explain the process and importance of order picking in warehouse operations",
+            "2. Identify different types of picking methods used in warehouses",
+            "3. Interpret and use a picklist to perform the picking task",
+            "4. Apply safety and operational procedures during the picking process"
+          ],
+          number: "5.1.4",
+          title: "Picklist",
+          pdfPages: "Pages 95–96",
+          shortDesc: "Role of the picklist as the enabler of accurate order picking, its 5 essential components, 7 steps to create & sort a picklist in WMS/manual workflows, and 6 operational benefits.",
+          highlights: ["5 Essential Fields", "7 Creation Steps", "6 Practice Questions"]
+        },
+        {
+          id: "5.2.1",
+          hash: "topic-5-2-1",
+          unitNumber: "Unit 5.2",
+          unitTitle: "Unit 5.2 - Order Packing and labelling",
+          unitObjectives: [
+            "1. Explain how to choose the correct packing materials (e.g., bubble wrap, foam inserts) based on the type of product and shipping requirements.",
+            "2. Explain the necessary information for shipping labels, including how to correctly enter recipient details, tracking numbers, and handling instructions for proper dispatch.",
+            "3. Generate and apply accurate shipping labels, ensuring all details (recipient information, tracking number, handling instructions) are correct before moving packages to the shipping area."
+          ],
+          number: "5.2.1",
+          title: "Order Packing and Labelling",
+          pdfPages: "Pages 98–99",
+          shortDesc: "Six systematic SOP stages covering workstation readiness, fragile/temperature-sensitive checks, order slip cross-verification, material choice, internal layering, and secure sealing.",
+          highlights: ["6 Systematic SOP Steps", "Material & Layering Rules", "6 Practice Questions"]
+        },
+        {
+          id: "5.2.2",
+          hash: "topic-5-2-2",
+          unitNumber: "Unit 5.2",
+          unitTitle: "Unit 5.2 - Order Packing and labelling",
+          unitObjectives: [
+            "1. Explain how to choose the correct packing materials (e.g., bubble wrap, foam inserts) based on the type of product and shipping requirements.",
+            "2. Explain the necessary information for shipping labels, including how to correctly enter recipient details, tracking numbers, and handling instructions for proper dispatch.",
+            "3. Generate and apply accurate shipping labels, ensuring all details (recipient information, tracking number, handling instructions) are correct before moving packages to the shipping area."
+          ],
+          number: "5.2.2",
+          title: "How to Perform Order Packing and Labelling Activities",
+          pdfPages: "Page 99",
+          shortDesc: "Practical shop-floor packing workflow: clutter-free bench prep, glass/food/pharma special handling, double-wall vs. single-wall box selection, cushioning, and H-pattern taping.",
+          highlights: ["Double vs Single-Wall Box", "H-Pattern Taping SVG", "6 Practice Questions"]
+        },
+        {
+          id: "5.2.3",
+          hash: "topic-5-2-3",
+          unitNumber: "Unit 5.2",
+          unitTitle: "Unit 5.2 - Order Packing and labelling",
+          unitObjectives: [
+            "1. Explain how to choose the correct packing materials (e.g., bubble wrap, foam inserts) based on the type of product and shipping requirements.",
+            "2. Explain the necessary information for shipping labels, including how to correctly enter recipient details, tracking numbers, and handling instructions for proper dispatch.",
+            "3. Generate and apply accurate shipping labels, ensuring all details (recipient information, tracking number, handling instructions) are correct before moving packages to the shipping area."
+          ],
+          number: "5.2.3",
+          title: "Preparing Shipping Labels, Final Checks, and Dispatch Preparation",
+          pdfPages: "Page 100",
+          shortDesc: "Preparing compliant shipping labels with all required fields, printing & affixing securely with waterproof pouches for invoices/challans, final visual inspection, and transfer to dispatch.",
+          highlights: ["Label Fields Checklist", "Waterproof Pouch Docs", "6 Practice Questions"]
+        },
+        {
+          id: "summary",
+          hash: "topic-summary",
+          unitNumber: "Exercise & Wrap-Up",
+          unitTitle: "Exercise & Wrap-Up (Page 101)",
+          unitObjectives: [
+            "Master all key definitions from Chapter 5 through 14 interactive flashcards.",
+            "Complete the Official Handbook Exercise (6 printed MCQs, Page 101) and test readiness with the 20-question Mixed Chapter Assessment."
+          ],
+          number: "Summary",
+          title: "Flashcards, Chapter Takeaways & Handbook Exercise",
+          pdfPages: "Page 101",
+          shortDesc: "14 flip flashcards, key chapter takeaways across Units 5.1 & 5.2, all 6 Official Handbook Exercise MCQs (Page 101), and a randomized 20-question Chapter 5 test.",
+          highlights: ["14 Flashcards", "6 Official MCQs", "20-Q Chapter Test"]
+        }
+      ];
+
+      /* Animated Flow Steps */
+      const PICK_ACTION_FLOW = [
+        ["📋", "1. Obtain & Prepare", "Collect the picklist/order form from the supervisor; inspect item codes, quantities, and storage locations, and arrange required MHE (pallet trucks, trolleys, forklifts), bins, barcode scanners, and PPE."],
+        ["⚡", "2. Prioritise & Method", "Verify delivery urgency (same-day/next-day dispatch), SLAs, and transport schedules. Select single/discrete, batch, zone, or wave picking based on layout and order profile."],
+        ["🧭", "3. Locate & Precautions", "Trace exact aisle, shelf, or bin coordinates via WMS, storage maps, or barcode scanners. Review special handling instructions for fragile, perishable, or temp-sensitive goods."],
+        ["🚜", "4. Pick Safely via MHE", "Operate manual or battery-operated pallet trucks or coordinate with trained MHE operators to retrieve goods from pallets, cartons, racks, or open yards strictly following safety protocols."],
+        ["🔍", "5. Inspect & Place", "Count exact quantities against the picklist, check visually for defects or damage, and load neatly into bins/crates without overloading—preserving strict SKU/batch segregation."],
+        ["✅", "6. Final Check & Handover", "Double-check final order accuracy (correct SKU, size, and quantity against picklist) and deliver to kitting, line feeding, packing, or direct dispatch along designated routes."]
+      ];
+
+      const PICK_5_STAGE_FLOW = [
+        ["🗓️", "1. Planning", "Determine orders to fulfill, assign appropriate resources to storage locations and aisles, and allocate the right MHE based on the products workers will handle."],
+        ["🛣️", "2. Routes and Travel", "The most time-consuming stage: determine the most optimized picker routes so travel time is minimized. Warehouse layout and design directly govern efficiency here."],
+        ["📦", "3. Picking", "The most critical and error-prone stage with high cost impact if mistakes occur—requires efficient inventory mapping and strong product knowledge."],
+        ["✔️", "4. Verification & Consolidation", "Once items are picked against customer orders, pickers verify quantities/codes and organize goods systematically for order-wise consolidation."],
+        ["🚚", "5. Dispatch", "The final stage where verified, consolidated goods are moved cleanly to the dispatch area for onward transportation."]
+      ];
+
+      const PACK_DISPATCH_FLOW = [
+        ["🧹", "1. Prep Bench & Sort", "Clean and clear the packing table; gather cartons, bubble wrap, foam, packing peanuts, tape dispensers, scissors, invoices, and labels. Flag fragile/perishable/pharma items."],
+        ["📋", "2. Verify Picklist & Box", "Cross-check physical items (SKU, description, quantity) with the order slip/picklist. Select double-wall boxes for fragile items or single-wall boxes for standard items."],
+        ["🧱", "3. Arrange & Cushion", "Load heavier items at the bottom and lighter/delicate goods on top. Fill empty voids with bubble wrap, foam inserts, or packing peanuts to prevent transit shifting."],
+        ["📦", "4. H-Pattern Seal", "Seal all openings and reinforce box edges firmly with strong packing tape—applying tape in an 'H-pattern' so there are no gaps or loose flaps."],
+        ["🏷️", "5. Label & Pouch", "Generate a clear shipping label via WMS with recipient/sender details, tracking #, service level, weight/dimensions, and handling tags ('Fragile', 'This Side Up'); place extra invoices/challans in a waterproof pouch."],
+        ["🚚", "6. Final Check & Ship", "Perform a final visual check of packaging condition, H-seal integrity, legible label, and documents, then transfer neatly to the shipping/loading zone."]
+      ];
+
+      /* 14 Interactive Key-Term Flashcards */
+      const FLASHCARDS = [
+        ["Order Prioritisation", "Sequencing warehouse orders using urgency, customer SLAs, shipping schedules, volume/complexity, product perishability/fragility, and stock availability."],
+        ["Order Picking", "The systematic selection and collection (retrieval) of products/items from warehouse storage locations against customer orders or production requirements."],
+        ["Batch (Cluster) Picking", "Collecting items for a large number of identical orders with the same product in a single trip so the picker avoids repeated trips to different aisles."],
+        ["Zone Picking", "Distributing pickers zone-wise so each worker picks only items from their assigned warehouse area; goods are later consolidated per order."],
+        ["Wave Picking", "Analysing orders in a consolidated manner to cluster and schedule waves prioritized by time and importance—ideal for large warehouse operations."],
+        ["Discrete (Single) Picking", "Assigning one picker to one complete order to pick every item in that order; simplest method, unsuitable for very large warehouses."],
+        ["Routes & Travel Stage", "The most time-consuming stage of pre/post picking, directly driven by warehouse layout design and optimal travel path selection."],
+        ["Picking Stage Risk", "Identified as the most critical and error-prone stage in order fulfillment, carrying the highest risk of increasing warehouse costs."],
+        ["Picklist & Customer Info", "A retrieval document given to pickers; customer information primarily helps the packer consolidate items accurately and follow instructions."],
+        ["Picklist Sorting", "Arranging picklist lines in a logical order matching storage aisle/shelf/bin sequence to cut travel time and speed fulfillment."],
+        ["Double-Wall vs Single-Wall Box", "Standard packing rule: select stronger double-wall boxes for fragile/heavy goods and single-wall boxes for standard non-breakable items."],
+        ["Internal Arrangement & Cushioning", "Place heavier items at the bottom, lighter/delicate items on top, and use separators, bubble wrap, foam inserts, or packing peanuts to prevent movement."],
+        ["H-Pattern Sealing", "Applying strong packing tape across center seams and both outer edge seams (forming an 'H') for extra structural strength with no loose flaps."],
+        ["Waterproof Label Pouch", "Protective sleeve affixed to the package when extra document copies—such as invoices or delivery challans—must travel externally with the label."]
+      ];
+
+      /* Official Handbook Exercise (Page 101 - 6 Exact Printed MCQs) */
+      const HANDBOOK_MCQS = [
+        {
+          q: "1) What is the first step in the order picking process?",
+          options: ["a) Sealing the box", "b) Handover to the shipping zone", "c) Obtaining the picklist", "d) Printing the shipping label"],
+          ans: 2,
+          exp: "Official Unit 5.1.2 (Pages 91–92): The first step involves receiving/obtaining the picklist or order forms from the designated supervisor."
+        },
+        {
+          q: "2) Which picking method involves collecting items for multiple orders in one go?",
+          options: ["a) Single picking", "b) Zone picking", "c) Batch picking", "d) Discrete picking"],
+          ans: 2,
+          exp: "Official Unit 5.1.3 (Page 94): Batch picking (cluster picking) is effective for collecting items across multiple orders with the same product without revisiting different aisles."
+        },
+        {
+          q: "3) Why is it important to verify items during picking?",
+          options: ["a) To reduce picking time", "b) To ensure accurate order fulfilment", "c) To assign labels to boxes", "d) To save packing materials"],
+          ans: 1,
+          exp: "Official Unit 5.1.2 (Page 92): Checking exact quantities, SKU, size, and condition against the picklist prevents discrepancies and ensures accurate order fulfilment."
+        },
+        {
+          q: "4) In zone picking, what does each worker do?",
+          options: ["a) Picks one complete order from all zones", "b) Picks items only from their assigned area", "c) Prints shipping labels", "d) Packs and seals the products"],
+          ans: 1,
+          exp: "Official Unit 5.1.3 (Page 94): Pickers are distributed zone-wise, each picking products from their assigned area before order-wise consolidation."
+        },
+        {
+          q: "5) What is the purpose of using bubble wrap or foam inserts?",
+          options: ["a) To identify fragile goods", "b) To increase the box weight", "c) To protect products during transit", "d) To seal the package tightly"],
+          ans: 2,
+          exp: "Official Unit 5.2.1 & 5.2.2 (Pages 98–99): Bubble wrap, foam inserts, and packing peanuts provide cushioning to fill voids, prevent movement, and protect items from damage during handling and transit."
+        },
+        {
+          q: "6) Which document provides the information needed to begin packing and labelling?",
+          options: ["a) Inward receipt", "b) Shipping invoice", "c) Order slip or picklist", "d) Dispatch register"],
+          ans: 2,
+          exp: "Official Unit 5.2.1 & 5.2.2 (Pages 98–99): Cross-checking physical items against the order slip or picklist begins packing and verifies SKU, description, and quantities."
+        }
+      ];
+
+      /* Practice Question Bank (M5_Q - 42 Questions: 6 per Topic 5.1.1 to 5.2.3) */
+      const TF_OPTS = ["True", "False"];
+      const M5_Q = [
+        // 5.1.1 (6)
+        ["5.1.1", "Which customer-related commitments can make an order high-priority in order prioritisation?", ["Random pallet shade preferences", "Specific service level agreements (SLAs), delivery timeframes, customised packaging, or special handling instructions", "Internal canteen requests only", "Seasonal building maintenance"], 1, "Unit 5.1.1 (Page 90): Key accounts and strategic customers often carry SLAs and contractual obligations requiring priority processing."],
+        ["5.1.1", "Why are large-volume or bulk orders often initiated earlier in the picking schedule?", ["Because they require zero verification", "Because they take more time for picking and packing, allowing smaller less complex orders to balance overall workload", "To delay outbound vehicles", "To bypass WMS tracking"], 1, "Unit 5.1.1 Order Volume and Complexity (Page 90)."],
+        ["5.1.1", "How should warehouse teams respond when stock shortages or replenishment delays affect certain SKUs?", ["Pause every warehouse operation until replenishment arrives", "Process orders with readily available inventory first to ensure continuity of operations", "Ship partial orders without checking inventory", "Delete pending orders from ERP"], 1, "Unit 5.1.1 Inventory Availability (Page 91)."],
+        ["5.1.1", "Which software tools do warehouse personnel use to monitor order status, stock levels, and shipping timelines in real time?", ["WMS (Warehouse Management Systems) or ERP (Enterprise Resource Planning)", "Graphic photo editors only", "Spreadsheet spellcheckers", "Security turnstile logs"], 0, "Unit 5.1.1 (Page 91)."],
+        ["5.1.1", "Perishable goods, temperature-sensitive materials, and short shelf-life items are prioritised to minimise spoilage or quality deterioration.", TF_OPTS, 0, "True — Unit 5.1.1 Product Characteristics and Storage Conditions (Page 90)."],
+        ["5.1.1", "Sequencing orders around pre-planned outbound vehicle schedules, routes, and shipment consolidation slots has no effect on warehouse prioritisation.", TF_OPTS, 1, "False — Shipping and Dispatch Schedules significantly impact how orders are sequenced for timely loading (Page 90)."],
+
+        // 5.1.2 (6)
+        ["5.1.2", "What details does the supervisor's picklist provide before picking begins?", ["Driver license expiry dates", "Product codes, quantities, and storage locations plus special instructions", "Vendor bank account numbers", "HR leave rosters"], 1, "Unit 5.1.2 Obtaining Picklist and Preparing for Picking (Page 91)."],
+        ["5.1.2", "Before moving to the packing/kitting area, what final accuracy details must the Supply Chain Associate verify against the picklist?", ["Pallet colour and aisle floor paint", "Correct stock keeping unit (SKU), product size, quantity, and order specifications", "Supervisor badge number", "Truck fuel level"], 1, "Unit 5.1.2 Final Verification of Order Accuracy (Page 92)."],
+        ["5.1.2", "Why must picked items placed into bins, fixtures, or crates avoid overloading and maintain segregation?", ["To keep containers lightweight for decorative shelving", "To stay within safe holding capacity and prevent SKU/order batch mix-ups", "So pickers can skip visual inspection", "To eliminate PPE requirements"], 1, "Unit 5.1.2 Placing Items in Designated Containers (Pages 92–93)."],
+        ["5.1.2", "Once verified, which next process stages may receive the picked items depending on operational instructions?", ["Raw yard scrap dumping only", "Kitting, line feeding, packing, or direct dispatch", "Forklift battery charging dock", "Supplier procurement desk"], 1, "Unit 5.1.2 Delivering Picked Items to the Next Process Stage (Pages 92–93)."],
+        ["5.1.2", "Associates should check for damages, defects, or discrepancies during the picking process and report issues immediately.", TF_OPTS, 0, "True — Unit 5.1.2 Check Quantity and Condition (Pages 92–93)."],
+        ["5.1.2", "Wearing appropriate PPE and arranging bins, crates, and scanners happen only after the items are loaded onto the outbound truck.", TF_OPTS, 1, "False — Arranging MHE, tools, containers, and wearing appropriate PPE happen right at the start before picking begins (Page 92)."],
+
+        // 5.1.3 (6)
+        ["5.1.3", "Which picking strategy is also called 'cluster picking' and is highly effective for many identical orders needing the same product?", ["Discrete picking", "Batch picking", "Zone picking", "Random picking"], 1, "Unit 5.1.3 (Page 94): Batch Picking (cluster picking) keeps the picker from traveling repeatedly to different aisles for the same item."],
+        ["5.1.3", "Which picking strategy is simplest (one picker picks all items for one complete order) but unsuitable for large warehouses or large orders?", ["Wave picking", "Zone picking", "Discrete picking", "Batch picking"], 2, "Unit 5.1.3 (Page 94): Discrete picking assigns one picker to one order and is not suited to large operations."],
+        ["5.1.3", "Across the five essential pre-picking and post-picking stages, which stage is the most time-consuming and directly driven by warehouse design?", ["Dispatch", "Routes and Travel", "Planning", "Verification and consolidation"], 1, "Unit 5.1.3 Stage 2 (Page 95): Routes and Travel is the most time-consuming stage; warehouse design plays a key role."],
+        ["5.1.3", "Which stage is described as the most critical and error-prone with high probability of increasing warehouse costs?", ["Picking", "Dispatch", "Planning", "Route mapping"], 0, "Unit 5.1.3 Stage 3 (Page 95): Picking is the most critical stage because it is error-prone and can drive up costs."],
+        ["5.1.3", "Wave picking analyzes orders in a consolidated manner to cluster and prioritize waves based on time and importance, supporting large warehouse operations.", TF_OPTS, 0, "True — Unit 5.1.3 Strategy 3 (Page 94)."],
+        ["5.1.3", "Using technology like barcodes, scanners, and WMS software streamlines picking, reduces errors, and lifts productivity.", TF_OPTS, 0, "True — Unit 5.1.3 General Principles (Page 94)."],
+
+        // 5.1.4 (6)
+        ["5.1.4", "On a picklist, why is 'Customer information' included if the picker mainly relies on product code and bin location?", ["It helps the packer consolidate items accurately and follow customer-specific instructions", "Pickers use it to negotiate pricing", "It replaces product codes", "To log security visitor passes"], 0, "Unit 5.1.4 Component 1 (Page 95)."],
+        ["5.1.4", "Which two key aspects in 'Order details' on a picklist help prioritise order fulfilment and dispatches?", ["Weight and colour of tape", "Date and time of order", "Forklift tire size and fuel type", "Supplier address and GST rate"], 1, "Unit 5.1.4 Component 2 (Page 95)."],
+        ["5.1.4", "Why should a newly created picklist be sorted in a logical order?", ["To match alphabetized employee names", "To reflect warehouse storage locations (aisle/shelf/bin), streamlining picking and reducing fulfilment time", "To double the travel distance", "To avoid checking stock levels"], 1, "Unit 5.1.4 Step 5: Sort the picklist (Page 96)."],
+        ["5.1.4", "Before creating a picklist (after determining order requirements), what must be reviewed first?", ["Review inventory levels to ensure items are in stock and available for picking", "Seal all shipping cartons", "Print final dispatch gate passes", "Clean assembly floor pallets"], 0, "Unit 5.1.4 Step 2 (Page 96)."],
+        ["5.1.4", "Better inventory management from creating picklists helps verify stock availability and reduce the likelihood of stockouts.", TF_OPTS, 0, "True — Unit 5.1.4 Benefits (Page 96)."],
+        ["5.1.4", "A picklist can only be generated manually on paper and never via a Warehouse Management System (WMS).", TF_OPTS, 1, "False — Picklists can be created manually or using a WMS, and WMS also tracks progress (Page 96)."],
+
+        // 5.2.1 (6)
+        ["5.2.1", "Why must order packing and labelling follow Standard Operating Procedures (SOPs)?", ["To increase packaging waste", "To maintain product quality, prevent transit damage, and meet customer and regulatory requirements", "To eliminate order slips", "Only for export containers"], 1, "Unit 5.2.1 Opening paragraph (Page 98)."],
+        ["5.2.1", "Before packing begins, how should the packing area be prepared?", ["Clean and organised, with cartons/boxes, protective materials, tape, dispensers/scissors, invoices, and labels gathered per the packing slip", "Stacked with unrelated rejected scrap", "Shared directly under active forklift forks", "With unlabeled empty crates mixed together"], 0, "Unit 5.2.1 Step 1 (Page 98)."],
+        ["5.2.1", "When arranging items systematically inside packaging, where should heavier vs. lighter/delicate items go?", ["Delicate items on the bottom, heavier items stacked above them", "Heavier items at the bottom and lighter/delicate items on top, with separators or fillers between items", "Tossed loosely with extra empty space", "Outside the box in an open bin"], 1, "Unit 5.2.1 Systematic Arrangement (Page 99)."],
+        ["5.2.1", "Which protective materials are listed in Unit 5.2.1 to cushion delicate items inside shipping cartons?", ["Sand and gravel", "Bubble wrap, foam inserts, packing peanuts, or air cushions", "Steel chains", "Open water trays"], 1, "Unit 5.2.1 Step 1 & Step 4 (Page 98)."],
+        ["5.2.1", "Checking physical goods against the packing slip/picklist verifies SKU numbers, product codes, descriptions, and quantities to prevent errors.", TF_OPTS, 0, "True — Unit 5.2.1 Verification of Order Details (Page 98)."],
+        ["5.2.1", "All seams and edges of the packed box must be sealed securely so there is no risk of accidental opening during transit.", TF_OPTS, 0, "True — Unit 5.2.1 Sealing of Packaging Securely (Page 99)."],
+
+        // 5.2.2 (6)
+        ["5.2.2", "According to Unit 5.2.2, which carton type should be chosen for fragile goods vs. standard items?", ["Single-wall boxes for fragile, no boxes for standard", "Double-wall boxes for fragile goods; single-wall boxes for standard items", "Used grain sacks for electronics", "Open wire mesh baskets for glass"], 1, "Unit 5.2.2 Select Appropriate Packing Materials (Page 99)."],
+        ["5.2.2", "In Unit 5.2.2, which sealing pattern is recommended with strong packing tape when extra strength is needed?", ["X-mark over corners only", "Taping in an 'H-pattern'", "One small strip on top only", "Rubber band wrapping"], 1, "Unit 5.2.2 Seal the Box Securely (Page 99)."],
+        ["5.2.2", "Which three example product types require special handling packaging (insulation, extra padding, or cooling packs) in Unit 5.2.2?", ["Fragile (glass, electronics), perishable (food items), and temperature-sensitive (pharmaceuticals)", "Only heavy iron rods", "Standard wooden pallets only", "Empty plastic bins"], 0, "Unit 5.2.2 Identify Special Handling Requirements (Page 99)."],
+        ["5.2.2", "Why are bubble wrap, foam inserts, or packing peanuts placed into empty spaces inside a carton?", ["To increase shipping freight charges", "To fill empty spaces (voids) and prevent movement during transit", "To hide missing SKUs", "To replace shipping labels"], 1, "Unit 5.2.2 Arrange Items Properly Inside the Box (Page 99)."],
+        ["5.2.2", "A packing table must be kept clean and clutter-free before collecting cartons and labels.", TF_OPTS, 0, "True — Unit 5.2.2 Prepare the Packing Area and Materials (Page 99)."],
+        ["5.2.2", "Loose box flaps and small gaps along seams are acceptable if the inner items are heavy.", TF_OPTS, 1, "False — There must be no gaps or loose flaps; seal all openings and reinforce box edges (Page 99)."],
+
+        // 5.2.3 (6)
+        ["5.2.3", "Which essential details must be included when preparing a shipping label?", ["Recipient name/address/contact, sender info, order/tracking reference, shipping method & service level, weight/dimensions, and handling instructions", "Only the picker's home address", "Pallet paint manufacturer name", "Annual factory budget"], 0, "Unit 5.2.3 Preparation of the Shipping Label (Page 100)."],
+        ["5.2.3", "Examples of handling instructions printed on shipping labels in Unit 5.2.3 include:", ["'Fragile', 'This Side Up', or 'Temperature Sensitive'", "'Discount', 'Free Sample', or 'No Receipt'", "'Park Outside Only'", "'No Barcode Needed'"], 0, "Unit 5.2.3 (Page 100)."],
+        ["5.2.3", "If extra copies of labels or documents such as invoices or delivery challans must accompany the package, how should they be attached?", ["Taped loosely face-down under the box bottom", "Attached inside a waterproof pouch", "Folded inside the pallet jack wheel", "Sent by separate post next week"], 1, "Unit 5.2.3 Generation, Printing, and Attachment of the Label (Page 100)."],
+        ["5.2.3", "Before transferring the packed and labelled order to the shipping zone, what final check must be performed?", ["Final visual inspection to check overall packaging condition, proper sealing, correct labelling, and required documentation", "Removing all cushioning foam", "Breaking the H-pattern seal to re-weigh inside", "Mixing multiple destinations into one unmarked crate"], 0, "Unit 5.2.3 Final Visual Inspection and Transfer to Shipping Area (Page 100)."],
+        ["5.2.3", "Printed shipping labels generated from WMS or label software must be clear, legible, and affixed in a prominent location so they do not peel off during transit.", TF_OPTS, 0, "True — Unit 5.2.3 Page 100."],
+        ["5.2.3", "After passing final inspection, packages are left at the packing bench indefinitely rather than transferred to the designated shipping zone.", TF_OPTS, 1, "False — Packed and labelled orders are transported in an organised manner to the shipping zone or loading area ready for dispatch (Page 100)."]
+      ];
+
+      /* ================= ROUTING STATE ================= */
+      function parseViewFromHash() {
+        const h = (window.location.hash || "").replace(/^#/, "");
+        if (!h || h === "index") return "index";
+        const found = TOPICS.find((t) => t.hash === h);
+        return found ? found.hash : "index";
+      }
+
+      let currentView = parseViewFromHash();
+      let activeTimers = [];
+
+      function clearFlowTimers() {
+        activeTimers.forEach((id) => clearInterval(id));
+        activeTimers = [];
+      }
+
+      function navigateTo(viewHash) {
+        currentView = viewHash;
+        try {
+          history.pushState(null, "", "#" + viewHash);
+        } catch (e) {
+          window.location.hash = viewHash;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.body.classList.remove("mob-open");
+      }
+
+      function updateProgressUI() {
+        const total = TOPICS.length;
+        const done = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const pg = $("#pg");
+        if (pg) pg.style.width = pct + "%";
+        const lbl = $("#sbProgLbl");
+        const fill = $("#sbProgFill");
+        if (lbl) lbl.textContent = done + " / " + total + " (" + pct + "%)";
+        if (fill) fill.style.width = pct + "%";
+
+        const idxLbl = $("#idxProgText");
+        const idxPct = $("#idxProgPct");
+        if (idxLbl) idxLbl.textContent = done + " of " + total + " topics completed";
+        if (idxPct) idxPct.textContent = pct + "%";
+
+        buildSidebar();
+      }
+
+      function toggleTopicDone(topicId, checked) {
+        if (checked) {
+          savedState.done[topicId] = true;
+        } else {
+          delete savedState.done[topicId];
+        }
+        persistProgress();
+        updateProgressUI();
+      }
+
+      /* ================= INTERACTIVE ANIMATED FLOW BUILDER ================= */
+      function buildAnimatedFlow(title, tagText, steps) {
+        const w = H("div", "section-card");
+        w.innerHTML =
+          '<div class="flow-header">' +
+          '  <div><h3 style="margin:0 0 4px">' + title + '</h3><span class="tag ex">' + tagText + '</span><small style="color:var(--mut)">Click any stage or use controls</small></div>' +
+          '  <div class="flow-controls">' +
+          '    <button type="button" class="flow-btn" data-act="prev">◀ Prev</button>' +
+          '    <button type="button" class="flow-btn primary" data-act="play">⏸ Pause</button>' +
+          '    <button type="button" class="flow-btn" data-act="next">Next ▶</button>' +
+          "  </div>" +
+          "</div>";
+
+        const fl = H("div", "fl");
+        const fi = H("p", "fi", steps[0][2]);
+        let idx = 0;
+        let playing = true;
+
+        const nodes = steps.map((st, j) => {
+          const n = H("div", "nd", "<i>" + st[0] + "</i><b>" + st[1] + "</b>");
+          n.onclick = () => selectStep(j);
+          fl.append(n);
+          if (j < steps.length - 1) fl.append(H("span", "ar", "➜"));
+          return n;
+        });
+
+        function selectStep(j) {
+          idx = (j + steps.length) % steps.length;
+          nodes.forEach((n, y) => n.classList.toggle("on", y === idx));
+          fi.style.opacity = "0.4";
+          fi.textContent = steps[idx][2];
+          requestAnimationFrame(() => { fi.style.opacity = "1"; });
+        }
+
+        selectStep(0);
+        const timer = setInterval(() => {
+          if (playing) selectStep(idx + 1);
+        }, 3000);
+        activeTimers.push(timer);
+
+        const playBtn = w.querySelector('[data-act="play"]');
+        w.querySelector('[data-act="prev"]').onclick = () => selectStep(idx - 1);
+        w.querySelector('[data-act="next"]').onclick = () => selectStep(idx + 1);
+        playBtn.onclick = () => {
+          playing = !playing;
+          playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+        };
+
+        w.append(fl, fi);
+        return w;
+      }
+
+      /* ================= UNIFIED SIDEBAR ================= */
+      function buildSidebar() {
+        const sb = $("#sb");
+        sb.innerHTML = "";
+
+        sb.append(
+          H(
+            "div",
+            "sb-book-meta",
+            "<strong>LSC Participant Handbook</strong><span>Module 5 · Ref: LSC/N3209<br>LSC/Q3201 · v2.0 · NSQF Level 3</span>"
+          )
+        );
+
+        const nav = H("div", "sb-nav");
+
+        const idxBtn = H(
+          "button",
+          "nav-item" + (currentView === "index" ? " active" : ""),
+          "<span>🏠 Module 5 Index</span>"
+        );
+        idxBtn.type = "button";
+        idxBtn.onclick = () => navigateTo("index");
+        nav.append(idxBtn);
+
+        let lastUnit = "";
+        TOPICS.forEach((t) => {
+          if (t.unitNumber !== lastUnit) {
+            nav.append(H("div", "sb-group-lbl", t.unitNumber));
+            lastUnit = t.unitNumber;
+          }
+          const isDone = !!savedState.done[t.id];
+          const btn = H(
+            "button",
+            "nav-item sb-nav-item" + (currentView === t.hash ? " active" : ""),
+            "<span>" + (t.id === "summary" ? "📝 " : t.number + " · ") + t.title + "</span>" +
+            (isDone ? '<span class="sb-done-mark">✓</span>' : "")
+          );
+          btn.type = "button";
+          btn.onclick = () => navigateTo(t.hash);
+          nav.append(btn);
+        });
+
+        nav.append(H("div", "sb-group-lbl", "Switch Module / Book"));
+        [
+          ["← Module 1 (Chapter 1)", "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html"],
+          ["← Module 2 (Chapter 2)", "Module_2_Loading_Unloading_and_Receiving.html"],
+          ["← Module 3 (Chapter 3)", "Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html"],
+          ["← Module 4 (Chapter 4)", "Module_4_Line_Feeding_Operations.html"],
+          ["📚 Back to Handbook", "index.html#learning-hub/lsc-q3201"]
+        ].forEach(([lbl, href]) => {
+          const a = H("a", "nav-item", "<span>" + lbl + "</span>");
+          a.href = href;
+          nav.append(a);
+        });
+
+        sb.append(nav);
+
+        const total = TOPICS.length;
+        const done = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        const progCard = H(
+          "div",
+          "sb-progress-card",
+          '<div class="sb-progress-head"><span>Module 5 Progress</span><span id="sbProgLbl">' + done + " / " + total + " (" + pct + '%)</span></div>' +
+          '<div class="sb-progress-bar"><div class="sb-progress-fill" id="sbProgFill" style="width:' + pct + '%"></div></div>' +
+          '<button type="button" class="sb-reset-btn" id="resetMod5Btn">Reset Module 5 Progress</button>'
+        );
+        progCard.querySelector("#resetMod5Btn").onclick = () => {
+          savedState.done = {};
+          persistProgress();
+          updateProgressUI();
+          render();
+        };
+        sb.append(progCard);
+      }
+
+      /* ================= TOPIC PREV/NEXT BAR ================= */
+      function buildNavStrip(topicIdx) {
+        const prev = topicIdx > 0 ? TOPICS[topicIdx - 1] : null;
+        const next = topicIdx < TOPICS.length - 1 ? TOPICS[topicIdx + 1] : null;
+
+        const bar = H("div", "topic-nav-bar");
+        const left = H("div", "topic-nav-group");
+        const backIdx = H("button", "nav-pill-btn", "← Back to Module 5 Index");
+        backIdx.type = "button";
+        backIdx.onclick = () => navigateTo("index");
+
+        const backHb = H("a", "nav-pill-btn", "📚 Handbook");
+        backHb.href = "index.html#learning-hub/lsc-q3201";
+
+        const m1 = H("a", "nav-pill-btn", "Module 1");
+        m1.href = "Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html";
+        const m2 = H("a", "nav-pill-btn", "Module 2");
+        m2.href = "Module_2_Loading_Unloading_and_Receiving.html";
+        const m3 = H("a", "nav-pill-btn", "Module 3");
+        m3.href = "Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html";
+        const m4 = H("a", "nav-pill-btn", "← Module 4");
+        m4.href = "Module_4_Line_Feeding_Operations.html";
+
+        left.append(backIdx, backHb, m1, m2, m3, m4);
+
+        const right = H("div", "topic-nav-group");
+        const prevBtn = H("button", "nav-pill-btn", prev ? "◀ Prev: " + prev.number : "◀ Previous Topic");
+        prevBtn.type = "button";
+        if (!prev) {
+          prevBtn.disabled = true;
+        } else {
+          prevBtn.onclick = () => navigateTo(prev.hash);
+        }
+
+        const nextBtn = H("button", "nav-pill-btn primary", next ? "Next: " + next.number + " ▶" : "Finish · Index ▶");
+        nextBtn.type = "button";
+        nextBtn.onclick = () => navigateTo(next ? next.hash : "index");
+
+        right.append(prevBtn, nextBtn);
+        bar.append(left, right);
+        return bar;
+      }
+
+      /* ================= INTERACTIVE QUIZ BUILDER ================= */
+      function buildInteractiveQuiz(heading, badgeText, qList, uidPrefix) {
+        const card = H("div", "section-card sx");
+        card.innerHTML =
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">' +
+          '  <h3 style="margin:0">' + heading + '</h3>' +
+          '  <span class="unit-badge">' + badgeText + '</span>' +
+          "</div>";
+
+        const body = H("div");
+        card.append(body);
+
+        function renderQ() {
+          let sc = 0;
+          let n = 0;
+          body.innerHTML = "";
+
+          const hd = H(
+            "div",
+            "quiz-top",
+            '<b>Score: <span class="q-sc">0 / 0</span> of ' + qList.length + '</b><button type="button" class="quiz-retry">↻ Reset Quiz</button>'
+          );
+          const scSpan = hd.querySelector(".q-sc");
+          hd.querySelector(".quiz-retry").onclick = renderQ;
+          body.append(hd);
+
+          qList.forEach((q, i) => {
+            const d = H("div", "q");
+            const rName = uidPrefix + "_" + i + "_" + Math.floor(Math.random() * 10000);
+            d.innerHTML =
+              "<b>" + (i + 1) + ". " + q[1] + "</b>" +
+              q[2].map((opt, j) => '<label><input type="radio" name="' + rName + '" value="' + j + '"><span>' + opt + "</span></label>").join("") +
+              '<button type="button" class="go">Submit</button><div class="fb"></div>';
+
+            const b = d.querySelector(".go");
+            const fb = d.querySelector(".fb");
+            b.onclick = () => {
+              const r = d.querySelector("input:checked");
+              if (!r) {
+                fb.className = "fb no";
+                fb.textContent = "Pick an option first.";
+                return;
+              }
+              const ok = Number(r.value) === q[3];
+              n++;
+              if (ok) sc++;
+              b.disabled = true;
+              d.querySelectorAll("input").forEach((x) => (x.disabled = true));
+              fb.className = "fb " + (ok ? "ok" : "no");
+              fb.textContent = (ok ? "✅ Correct. " : "❌ Not quite. Answer: " + q[2][q[3]] + ". ") + q[4];
+              scSpan.textContent = sc + " / " + n;
+            };
+            body.append(d);
+          });
+        }
+
+        renderQ();
+        return card;
+      }
+
+      /* ================= TOPIC CONTENT RENDERER ================= */
+      function renderTopicContent(topic, container) {
+        container.append(
+          H(
+            "div",
+            "section-card sx",
+            '<h3 style="margin:0 0 8px">' + topic.unitTitle + " — Unit Objectives</h3>" +
+            '<ul class="obj-list">' + topic.unitObjectives.map((o) => "<li>" + o + "</li>").join("") + "</ul>"
+          )
+        );
+
+        if (topic.id === "5.1.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Six Factors Influencing Order Prioritisation (Pages 90–91)</span>' +
+              '<h3 style="margin:8px 0 8px">5.1.1 Why &amp; How Warehouses Prioritise Orders</h3>' +
+              "<p>Order prioritisation is a critical function within warehouse and supply chain operations aimed at ensuring that orders are processed and dispatched in alignment with organisational objectives and customer commitments. Effective prioritisation enables <strong>optimal resource utilisation, reduces delivery delays, and enhances customer satisfaction</strong>.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Urgency of the Order</h4><p>Strict delivery timelines or production needs — same-day or next-day orders, expedited requests, or urgent customer demands must be processed first to prevent production downtime or dissatisfaction.</p></div>' +
+              '  <div class="info-card"><h4>2. Customer Requirements &amp; Commitments</h4><p>Key accounts or strategic customers may carry specific <strong>service level agreements (SLAs)</strong>, delivery timeframes, customised packaging, or special handling instructions linked to contractual obligations.</p></div>' +
+              '  <div class="info-card"><h4>3. Shipping &amp; Dispatch Schedules</h4><p>Availability of transportation and pre-planned dispatch slots dictates sequencing around outbound vehicle schedules, routes, and shipment consolidation plans.</p></div>' +
+              '  <div class="info-card"><h4>4. Order Volume &amp; Complexity</h4><p>Large-volume or bulk orders take longer to pick and pack and are initiated earlier, while smaller, less complex orders are scheduled alongside to balance overall workload distribution.</p></div>' +
+              '  <div class="info-card"><h4>5. Product Characteristics &amp; Storage</h4><p>Perishable goods, temperature-sensitive materials, or short shelf-life stock are prioritised to minimise spoilage; high-value or fragile goods receive extra care.</p></div>' +
+              '  <div class="info-card"><h4>6. Inventory Availability</h4><p>In cases of stock shortages or replenishment delays, orders with readily available inventory are processed first to ensure continuity of operations.</p></div>' +
+              "</div>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Structured Priority Management Approach (Page 91)</span>' +
+              '<h3 style="margin:8px 0 10px">How Warehouse Personnel Manage Priorities Effectively</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Refer to Supervisor Picklist or Order Schedule</h4><p>Follow the picklist or schedule provided by the supervisor indicating the exact prioritisation sequence.</p></li>' +
+              '  <li class="detail-item"><h4>2. Track Real-Time Status via WMS / ERP</h4><p>Utilise Warehouse Management Systems (WMS) or Enterprise Resource Planning (ERP) tools to monitor order status, stock levels, and shipping timelines in real time.</p></li>' +
+              '  <li class="detail-item"><h4>3. Allocate Manpower &amp; Resources Strategically</h4><p>Organise manpower and MHE allocation to execute high-priority orders while maintaining steady progress on standard orders.</p></li>' +
+              '  <li class="detail-item"><h4>4. Coordinate Regularly Across Teams</h4><p>Hold active coordination with supervisors, dispatch teams, and transport coordinators to resolve bottlenecks and meet urgent shipment cut-offs.</p></li>' +
+              '  <li class="detail-item"><h4>5. Maintain Flexibility &amp; Responsiveness</h4><p>Adapt quickly to accommodate last-minute priority changes driven by shifting business or customer needs.</p></li>' +
+              "</ul>" +
+              '<div class="rv">⚡ Core Result (Page 91): Improved order accuracy · Reduced turnaround times · Higher customer satisfaction while keeping warehouse operations efficient.</div>'
+            )
+          );
+        }
+
+        if (topic.id === "5.1.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Definition & Standard Procedure (Pages 91–92)</span>' +
+              '<h3 style="margin:8px 0 8px">5.1.2 Process of Performing Order Picking Activities</h3>' +
+              "<p><strong>Order Picking:</strong> The systematic selection and collection of items from storage locations, in accordance with customer orders or internal production requirements, using standard procedures, tools, and MHE to ensure accuracy, efficiency, and safety.</p>"
+            )
+          );
+
+          container.append(buildAnimatedFlow("Order Picking Execution Pipeline (Pages 91–93)", "12 Shop-Floor Steps Grouped in 6 Phases", PICK_ACTION_FLOW));
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Complete 12-Step Action Table: "How to Perform Order Picking Activities?" (Pages 92–93)</span>' +
+              '<h3 style="margin:8px 0 10px">Step-by-Step Shop-Floor Responsibilities</h3>' +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:70px">Step</th><th style="width:240px">Activity</th><th>Official Associate Action</th></tr></thead><tbody>' +
+              "  <tr><td><strong>1</strong></td><td><strong>Obtain Picklist / Order Forms</strong></td><td>Collect picklist from supervisor; review item codes, quantities, storage locations, and any special instructions.</td></tr>" +
+              "  <tr><td><strong>2</strong></td><td><strong>Arrange Equipment, Tools &amp; PPE</strong></td><td>Gather MHE (pallet trucks, trolleys, forklifts), bins, crates, barcode scanners, and labels; wear appropriate PPE before starting work.</td></tr>" +
+              "  <tr><td><strong>3</strong></td><td><strong>Organise Picking Containers &amp; Stationery</strong></td><td>Select suitable bins/fixtures based on item type and quantity; keep marking tools or checklists ready to record completion status.</td></tr>" +
+              "  <tr><td><strong>4</strong></td><td><strong>Prioritise Orders</strong></td><td>Verify order details and prioritise by urgency (same-day/next-day dispatch), customer requirements, departmental needs, and shipping schedules.</td></tr>" +
+              "  <tr><td><strong>5</strong></td><td><strong>Choose Picking Method</strong></td><td>Select single order picking, batch picking, zone picking, or wave picking per warehouse layout, order type, and SOP.</td></tr>" +
+              "  <tr><td><strong>6</strong></td><td><strong>Locate Items</strong></td><td>Use storage maps, location codes, barcode scanners, or WMS to pinpoint the exact storage location of every picklist item.</td></tr>" +
+              "  <tr><td><strong>7</strong></td><td><strong>Handle Special Items Carefully</strong></td><td>Inspect instructions for fragile, perishable, or special-spec items; apply extra padding, secure bins, or temperature-controlled gear.</td></tr>" +
+              "  <tr><td><strong>8</strong></td><td><strong>Pick Items Using MHE</strong></td><td>Operate manual or battery-operated pallet trucks safely or coordinate with trained MHE operators to retrieve items from pallets, bins, cartons, racks, or open yard storage.</td></tr>" +
+              "  <tr><td><strong>9</strong></td><td><strong>Check Quantity and Condition</strong></td><td>Count exact units matching the picklist; conduct thorough visual inspection for damage, defects, or discrepancies and report issues immediately.</td></tr>" +
+              "  <tr><td><strong>10</strong></td><td><strong>Place Items in Bins/Crates</strong></td><td>Load items neatly into designated bins/crates; avoid overloading beyond safe holding capacity and enforce SKU/batch segregation to prevent mix-ups.</td></tr>" +
+              "  <tr><td><strong>11</strong></td><td><strong>Verify Final Order Accuracy</strong></td><td>Double-check each completed order against the picklist: confirm exact <strong>SKU, product size, quantity</strong>, and specifications.</td></tr>" +
+              "  <tr><td><strong>12</strong></td><td><strong>Deliver to Kitting / Line Feeding / Packing</strong></td><td>Transport verified items along designated routes to kitting, line feeding, packing, or direct dispatch without delays or transit damage.</td></tr>" +
+              "</tbody></table></div>"
+            )
+          );
+        }
+
+        if (topic.id === "5.1.3") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Core Meaning & Five General Principles (Page 94)</span>' +
+              '<h3 style="margin:8px 0 8px">5.1.3 Picking Process &amp; General Principles</h3>' +
+              "<p>Fundamentally, warehouse picking is retrieving a product from storage against a customer order. Defining an appropriate order picking process is critical because it directly determines <strong>overall warehouse throughput, reduces turnaround time, and improves customer satisfaction</strong>.</p>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Organize the warehouse</h4><p>Store items in a logical, accessible manner with adequate aisle space for workers to move safely.</p></div>' +
+              '  <div class="info-card"><h4>2. Plan the picking process</h4><p>Choose efficient picking routes, group orders to minimize travel time, and supply proper tools and equipment.</p></div>' +
+              '  <div class="info-card"><h4>3. Use technology</h4><p>Deploy barcodes, handheld scanners, and WMS software to streamline workflows, cut errors, and boost productivity.</p></div>' +
+              '  <div class="info-card"><h4>4. Monitor performance</h4><p>Track picking rates, spot recurring errors, and gather worker feedback for continuous process improvement.</p></div>' +
+              '  <div class="info-card"><h4>5. Focus on accuracy</h4><p>Train workers to double-check items, verify quantities, and ensure goods are properly labelled and packaged for shipment.</p></div>' +
+              "</div>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Four Major Picking Strategies (Page 94)</span>' +
+              '<h3 style="margin:8px 0 10px">Warehouse Picking Strategies Comparison</h3>' +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Batch Picking (Cluster Picking)</h4><p>Collects items for a large number of orders with the same product in one pass—avoiding repeated trips across aisles and boosting productivity.</p></div>' +
+              '  <div class="info-card"><h4>2. Zone Picking</h4><p>Pickers are stationed zone-wise; each picker retrieves only items from their assigned zone for a single order, then items consolidate at a central station.</p></div>' +
+              '  <div class="info-card"><h4>3. Wave Picking</h4><p>Orders are analyzed in a consolidated way to form scheduled "waves" clustered and prioritized by time and importance—ideal for large warehouses.</p></div>' +
+              '  <div class="info-card"><h4>4. Discrete Picking</h4><p>Simplest approach: one picker is assigned one single order and picks every item in it. Not suitable for large warehouses or high-volume orders.</p></div>' +
+              "</div>" +
+              '<div class="svg-box"><svg viewBox="0 0 700 185" fill="none">' +
+              '<rect x="8" y="10" width="162" height="164" rx="12" fill="#132b4f" stroke="#ff7a1a" stroke-width="1.5"/>' +
+              '<text x="89" y="32" text-anchor="middle" fill="#ffb15e" font-size="11" font-weight="800" font-family="sans-serif">1. BATCH / CLUSTER</text>' +
+              '<rect x="28" y="48" width="122" height="32" rx="6" fill="#0b2545" stroke="#5eead4"/>' +
+              '<text x="89" y="68" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="700" font-family="sans-serif">Same SKU · Multi Orders</text>' +
+              '<path d="M89 82 V108" stroke="#5eead4" stroke-width="2" class="anim-dash"/>' +
+              '<rect x="26" y="112" width="38" height="30" rx="5" fill="#163d6e" stroke="#38bdf8"/><text x="45" y="131" text-anchor="middle" fill="#fff" font-size="9">Ord A</text>' +
+              '<rect x="70" y="112" width="38" height="30" rx="5" fill="#163d6e" stroke="#38bdf8"/><text x="89" y="131" text-anchor="middle" fill="#fff" font-size="9">Ord B</text>' +
+              '<rect x="114" y="112" width="38" height="30" rx="5" fill="#163d6e" stroke="#38bdf8"/><text x="133" y="131" text-anchor="middle" fill="#fff" font-size="9">Ord C</text>' +
+              '<text x="89" y="160" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="sans-serif">1 Pass · Zero Extra Trips</text>' +
+
+              '<rect x="180" y="10" width="162" height="164" rx="12" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>' +
+              '<text x="261" y="32" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="800" font-family="sans-serif">2. ZONE PICKING</text>' +
+              '<rect x="196" y="48" width="58" height="38" rx="6" fill="#0b2545" stroke="#fbbf24"/><text x="225" y="71" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">Zone A</text>' +
+              '<rect x="268" y="48" width="58" height="38" rx="6" fill="#0b2545" stroke="#fbbf24"/><text x="297" y="71" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">Zone B</text>' +
+              '<path d="M225 88 L261 114 M297 88 L261 114" stroke="#5eead4" stroke-width="2" class="anim-dash"/>' +
+              '<rect x="206" y="114" width="110" height="28" rx="6" fill="#ff7a1a"/><text x="261" y="132" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">Consolidate Order</text>' +
+              '<text x="261" y="160" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="sans-serif">Worker stays in assigned zone</text>' +
+
+              '<rect x="352" y="10" width="162" height="164" rx="12" fill="#132b4f" stroke="#38bdf8" stroke-width="1.5"/>' +
+              '<text x="433" y="32" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800" font-family="sans-serif">3. WAVE PICKING</text>' +
+              '<rect x="372" y="48" width="122" height="24" rx="5" fill="#ff7a1a"/><text x="433" y="64" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Wave 1 · Urgent Cutoff</text>' +
+              '<rect x="372" y="78" width="122" height="24" rx="5" fill="#0b2545" stroke="#38bdf8"/><text x="433" y="94" text-anchor="middle" fill="#e2f1ff" font-size="9.5">Wave 2 · Standard Batch</text>' +
+              '<rect x="372" y="108" width="122" height="24" rx="5" fill="#0b2545" stroke="#64748b"/><text x="433" y="124" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Wave 3 · Scheduled</text>' +
+              '<text x="433" y="160" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="sans-serif">Time &amp; Priority Clustered</text>' +
+
+              '<rect x="524" y="10" width="168" height="164" rx="12" fill="#132b4f" stroke="#a78bfa" stroke-width="1.5"/>' +
+              '<text x="608" y="32" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="800" font-family="sans-serif">4. DISCRETE PICKING</text>' +
+              '<circle cx="608" cy="64" r="16" fill="#0b2545" stroke="#a78bfa" stroke-width="1.6"/>' +
+              '<text x="608" y="68" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">1 Picker</text>' +
+              '<path d="M608 82 V108" stroke="#c4b5fd" stroke-width="2" class="anim-dash"/>' +
+              '<rect x="548" y="110" width="120" height="32" rx="6" fill="#0b2545" stroke="#c4b5fd"/><text x="608" y="130" text-anchor="middle" fill="#e9d5ff" font-size="9.5" font-weight="700">1 Complete Order</text>' +
+              '<text x="608" y="160" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="sans-serif">Simplest · Small Warehouses</text>' +
+              "</svg></div>"
+            )
+          );
+
+          container.append(buildAnimatedFlow("Five Essential Pre-Picking & Post-Picking Stages (Page 95)", "Planning → Dispatch Pipeline", PICK_5_STAGE_FLOW));
+        }
+
+        if (topic.id === "5.1.4") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Enabler Document & Five Essential Components (Page 95)</span>' +
+              '<h3 style="margin:8px 0 8px">5.1.4 Picklist — Structure &amp; Purpose</h3>' +
+              "<p>A <strong>picklist</strong> is a document handed over to the picker in the warehouse to retrieve materials from storage against customer orders. Generating an accurate picklist and following it diligently enables error-free order fulfillment.</p>" +
+              '<div class="table-wrap"><table class="lsc-table"><thead><tr><th style="width:220px">Essential Component</th><th>Role in Picking &amp; Consolidation</th></tr></thead><tbody>' +
+              "  <tr><td><strong>1. Customer information</strong></td><td>Used primarily by the <strong>packer</strong> to consolidate items and follow instructions; pickers use it to stage picked products accurately for consolidation.</td></tr>" +
+              "  <tr><td><strong>2. Order details</strong></td><td>Contains two crucial fields—<strong>date and time of order</strong>—which determine prioritisation for order fulfilment and dispatches.</td></tr>" +
+              "  <tr><td><strong>3. Order number</strong></td><td>Unique reference identifier used to track, group, and consolidate the picking.</td></tr>" +
+              "  <tr><td><strong>4. Location of the product</strong></td><td>Pinpoints aisle, rack, shelf, or bin coordinates so pickers navigate quickly and boost productivity.</td></tr>" +
+              "  <tr><td><strong>5. Product identifier (Product code)</strong></td><td>Unique code/SKU identifying each warehouse item; the picker must match both the product code and exact quantity shown.</td></tr>" +
+              "</tbody></table></div>"
+            )
+          );
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Seven Creation Steps & Six Operational Benefits (Page 96)</span>' +
+              '<h3 style="margin:8px 0 10px">How to Create a Picklist &amp; Why It Matters</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>7 Sequential Steps to Create &amp; Use a Picklist</h4><p><strong>1. Determine order requirements</strong> (items, quantities, special notes) → <strong>2. Review inventory levels</strong> (confirm in stock &amp; available) → <strong>3. Determine picking location</strong> (aisle, shelf, bin) → <strong>4. Create the picklist</strong> (manually or via WMS) → <strong>5. Sort the picklist</strong> in logical warehouse location order to minimize travel time → <strong>6. Assign the picklist</strong> to the employee/team with clear instructions → <strong>7. Track the picking process</strong> in a WMS to spot delays and resolve issues promptly.</p></li>' +
+              "</ul>" +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Improved accuracy</h4><p>Ensures exact SKUs and exact quantities are picked, cutting picking errors.</p></div>' +
+              '  <div class="info-card"><h4>2. Increased efficiency</h4><p>Sorted picklists streamline travel paths, reducing order fulfilment time and lifting productivity.</p></div>' +
+              '  <div class="info-card"><h4>3. Enhanced organization</h4><p>Provides a clear structured picking plan, reducing confusion on the warehouse floor.</p></div>' +
+              '  <div class="info-card"><h4>4. Better inventory management</h4><p>Pre-pick inventory checks confirm stock availability and lower stockout risks.</p></div>' +
+              '  <div class="info-card"><h4>5. Reduced costs</h4><p>Minimizes waste and lowers labour cost through faster, accurate order retrieval.</p></div>' +
+              '  <div class="info-card"><h4>6. Improved customer satisfaction</h4><p>Delivers orders accurately and quickly, strengthening repeat business.</p></div>' +
+              "</div>"
+            )
+          );
+        }
+
+        if (topic.id === "5.2.1") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">SOP-Driven Packing & Labelling Framework (Pages 98–99)</span>' +
+              '<h3 style="margin:8px 0 8px">5.2.1 Order Packing and Labelling</h3>' +
+              "<p>Order packing and labelling is a critical stage in order fulfilment that guarantees goods are packed securely and labelled accurately for safe transport and on-time delivery. Following <strong>Standard Operating Procedures (SOPs)</strong> maintains product quality, prevents transit damage, and satisfies customer and regulatory requirements.</p>" +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Preparation of Packing Area and Collection of Packing Materials</h4><p>Keep the packing area clean and organised; gather cartons/boxes of suitable sizes, protective wrap (bubble wrap, foam inserts, packing peanuts, air cushions), packing/adhesive tape, dispensers or scissors, invoices, shipping labels, and dispatch documents per the packing slip.</p></li>' +
+              '  <li class="detail-item"><h4>2. Identification of Fragile or Temperature-Sensitive Items</h4><p>Examine order contents prior to packing to spot fragile, perishable, or temperature-sensitive items requiring extra cushioning, insulation, or climate-controlled packaging.</p></li>' +
+              '  <li class="detail-item"><h4>3. Verification of Order Details</h4><p>Cross-check physical picked items against the order slip or picklist — verifying <strong>SKU numbers, product codes, descriptions, and quantities</strong> before packing begins.</p></li>' +
+              '  <li class="detail-item"><h4>4. Selection of Appropriate Packing Materials</h4><p>Match box strength and cushioning to item weight, size, and fragility: heavy or delicate items require stronger cartons and added cushioning, whereas lighter non-breakable items use standard packaging.</p></li>' +
+              '  <li class="detail-item"><h4>5. Systematic Arrangement of Goods Inside the Packaging</h4><p>Layer goods methodically—<strong>heavier items at the bottom and lighter or delicate items at the top</strong>—using separators or fillers to avoid direct contact and movement.</p></li>' +
+              '  <li class="detail-item"><h4>6. Sealing of Packaging Securely</h4><p>Seal all box seams and edges properly with strong packing tape so the parcel stays closed safely throughout handling and transport with zero risk of accidental opening.</p></li>' +
+              "</ul>"
+            )
+          );
+        }
+
+        if (topic.id === "5.2.2") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag ex">Practical Execution Guide (Page 99)</span>' +
+              '<h3 style="margin:8px 0 8px">5.2.2 How to Perform Order Packing and Labelling Activities</h3>' +
+              '<div class="info-grid">' +
+              '  <div class="info-card"><h4>1. Prepare Packing Area &amp; Materials</h4><p>Keep the packing table clean and clutter-free. Stage sized cartons, bubble wrap, foam, air cushions, strong tape, dispensers, scissors, invoices, and labels.</p></div>' +
+              '  <div class="info-card"><h4>2. Identify Special Handling Needs</h4><p>Check for <strong>fragile</strong> (glass, electronics), <strong>perishable</strong> (food items), or <strong>temperature-sensitive</strong> (pharmaceuticals) SKUs; arrange insulation, extra padding, or cooling packs.</p></div>' +
+              '  <div class="info-card"><h4>3. Verify Correct Items &amp; Quantities</h4><p>Cross-check physical goods with the order slip/picklist: SKU codes, product descriptions, and exact unit counts.</p></div>' +
+              '  <div class="info-card"><h4>4. Double-Wall vs Single-Wall Cartons</h4><p>Use sturdy <strong>double-wall boxes for fragile goods</strong> and <strong>single-wall boxes for standard items</strong>, paired with proper cushioning.</p></div>' +
+              '  <div class="info-card"><h4>5. Arrange &amp; Void-Fill Properly</h4><p>Heavier items at the bottom, lighter items on top; fill voids with bubble wrap, foam inserts, or packing peanuts to stop shifting.</p></div>' +
+              '  <div class="info-card"><h4>6. Seal Securely in "H-Pattern"</h4><p>Tape every opening and reinforce edge seams leaving no gaps or loose flaps; apply packing tape in an <strong>"H-pattern"</strong> for maximum strength.</p></div>' +
+              "</div>" +
+              '<div class="svg-box"><svg viewBox="0 0 700 185" fill="none">' +
+              '<rect x="10" y="12" width="328" height="162" rx="12" fill="#132b4f" stroke="#5eead4" stroke-width="1.5"/>' +
+              '<text x="174" y="34" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="800" font-family="sans-serif">INTERNAL LAYERING &amp; BOX SELECTION</text>' +
+              '<rect x="30" y="48" width="136" height="112" rx="6" fill="#0b2545" stroke="#ff7a1a" stroke-width="3"/>' +
+              '<text x="98" y="66" text-anchor="middle" fill="#ffb15e" font-size="9.5" font-weight="800">DOUBLE-WALL (FRAGILE)</text>' +
+              '<rect x="44" y="74" width="108" height="32" rx="5" fill="#1e3a5f" stroke="#38bdf8" stroke-dasharray="4 3"/>' +
+              '<text x="98" y="94" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="700">Light / Glass + Foam Top</text>' +
+              '<rect x="44" y="112" width="108" height="36" rx="5" fill="#ff7a1a"/>' +
+              '<text x="98" y="134" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">Heavy Items at Bottom</text>' +
+
+              '<rect x="184" y="48" width="136" height="112" rx="6" fill="#0b2545" stroke="#38bdf8" stroke-width="1.5"/>' +
+              '<text x="252" y="66" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="800">SINGLE-WALL (STANDARD)</text>' +
+              '<rect x="198" y="80" width="108" height="66" rx="5" fill="#163d6e" stroke="#64748b"/>' +
+              '<text x="252" y="108" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700">Non-Breakable SKUs</text>' +
+              '<text x="252" y="124" text-anchor="middle" fill="#94a3b8" font-size="8.5">Void Fillers Prevent Shift</text>' +
+
+              '<rect x="356" y="12" width="334" height="162" rx="12" fill="#132b4f" stroke="#ff7a1a" stroke-width="1.5"/>' +
+              '<text x="523" y="34" text-anchor="middle" fill="#ffb15e" font-size="11" font-weight="800" font-family="sans-serif">"H-PATTERN" BOX SEALING METHOD</text>' +
+              '<rect x="412" y="50" width="222" height="96" rx="8" fill="#d97706" fill-opacity="0.22" stroke="#fbbf24" stroke-width="1.8"/>' +
+              '<line x1="418" y1="50" x2="418" y2="146" stroke="#ff7a1a" stroke-width="9"/>' +
+              '<line x1="628" y1="50" x2="628" y2="146" stroke="#ff7a1a" stroke-width="9"/>' +
+              '<line x1="418" y1="98" x2="628" y2="98" stroke="#ff7a1a" stroke-width="9"/>' +
+              '<line x1="418" y1="98" x2="628" y2="98" stroke="#ffffff" stroke-width="2" class="anim-dash"/>' +
+              '<text x="523" y="82" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="sans-serif">Center Flap Seam + Side Edge Seams</text>' +
+              '<text x="523" y="162" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="sans-serif">Zero Loose Flaps · Maximum Transit Seam Strength</text>' +
+              "</svg></div>"
+            )
+          );
+        }
+
+        if (topic.id === "5.2.3") {
+          container.append(buildAnimatedFlow("Packing to Dispatch Preparation Flow (Pages 98–100)", "End-to-End Packing SOP", PACK_DISPATCH_FLOW));
+
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Shipping Label Generation, Pouches & Final Inspection (Page 100)</span>' +
+              '<h3 style="margin:8px 0 8px">5.2.3 Preparing Shipping Labels, Final Checks &amp; Dispatch</h3>' +
+              '<ul class="detail-list">' +
+              '  <li class="detail-item"><h4>1. Preparation of the Shipping Label</h4><p>Enter all mandatory details: <strong>recipient full name, complete address, valid contact details</strong> (customer or internal department), <strong>sender information</strong>, <strong>order number / tracking reference</strong>, <strong>shipping method &amp; service level</strong> (standard, express), <strong>package weight &amp; dimensions</strong>, and specific handling instructions (<em>"Fragile"</em>, <em>"This Side Up"</em>, <em>"Temperature Sensitive"</em>).</p></li>' +
+              '  <li class="detail-item"><h4>2. Generation, Printing &amp; Attachment of the Label</h4><p>Verify shipping details first, then print via WMS or label software. Affix clearly and legibly in a prominent location so it cannot peel off in transit. Place extra copies of labels, invoices, or delivery challans inside a <strong>waterproof pouch</strong>.</p></li>' +
+              '  <li class="detail-item"><h4>3. Final Visual Inspection &amp; Transfer to Shipping Area</h4><p>Before moving parcels out, verify overall carton condition, proper tape sealing, accurate labelling, and enclosed documents—then transfer neatly to the designated shipping zone or loading bay per the dispatch schedule.</p></li>' +
+              "</ul>" +
+              '<div class="svg-box"><svg viewBox="0 0 700 175" fill="none">' +
+              '<rect x="14" y="12" width="446" height="150" rx="12" fill="#ffffff" stroke="#ff7a1a" stroke-width="2"/>' +
+              '<rect x="14" y="12" width="446" height="28" rx="10" fill="#0b2545"/>' +
+              '<text x="32" y="30" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">WMS SHIPPING LABEL · REF #ORD-5209-IN</text>' +
+              '<text x="444" y="30" text-anchor="end" fill="#ffb15e" font-size="10.5" font-weight="800" font-family="sans-serif">EXPRESS SERVICE</text>' +
+              '<text x="28" y="56" fill="#0b2545" font-size="9.5" font-weight="800" font-family="sans-serif">FROM (SENDER):</text>' +
+              '<text x="115" y="56" fill="#334155" font-size="9.5" font-family="sans-serif">In-Plant Warehouse Hub, Gate B2</text>' +
+              '<text x="28" y="74" fill="#0b2545" font-size="9.5" font-weight="800" font-family="sans-serif">TO (RECIPIENT):</text>' +
+              '<text x="115" y="74" fill="#334155" font-size="9.5" font-family="sans-serif">Full Name · Verified Street Address · Contact #</text>' +
+              '<text x="28" y="94" fill="#0b2545" font-size="9.5" font-weight="800" font-family="sans-serif">WT / DIMS:</text>' +
+              '<text x="115" y="94" fill="#334155" font-size="9.5" font-family="sans-serif">12.5 kg · 45 × 35 × 30 cm · Tracking: TRK-889402</text>' +
+              '<rect x="28" y="106" width="126" height="22" rx="4" fill="#dc2626"/><text x="91" y="121" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">▲ THIS SIDE UP</text>' +
+              '<rect x="164" y="106" width="90" height="22" rx="4" fill="#ea580c"/><text x="209" y="121" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">FRAGILE</text>' +
+              '<rect x="264" y="106" width="150" height="22" rx="4" fill="#0284c7"/><text x="339" y="121" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">TEMP SENSITIVE</text>' +
+              '<text x="28" y="148" fill="#475569" font-size="9" font-family="sans-serif">Clear, legible print affixed in prominent spot · Barcode verified prior to staging</text>' +
+
+              '<rect x="478" y="12" width="208" height="150" rx="12" fill="#132b4f" stroke="#5eead4" stroke-width="1.6"/>' +
+              '<text x="582" y="36" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="800" font-family="sans-serif">WATERPROOF POUCH</text>' +
+              '<rect x="506" y="48" width="152" height="72" rx="8" fill="#0b2545" stroke="#38bdf8" stroke-dasharray="5 3"/>' +
+              '<text x="582" y="72" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700">📄 Invoices</text>' +
+              '<text x="582" y="90" text-anchor="middle" fill="#e2f1ff" font-size="9.5" font-weight="700">📋 Delivery Challans</text>' +
+              '<text x="582" y="108" text-anchor="middle" fill="#94a3b8" font-size="9">🏷️ Extra Label Copies</text>' +
+              '<text x="582" y="142" text-anchor="middle" fill="#cbd5e1" font-size="9" font-family="sans-serif">Final Visual Inspection → Dispatch Bay</text>' +
+              "</svg></div>"
+            )
+          );
+        }
+
+        if (topic.id === "summary") {
+          container.append(
+            H(
+              "div",
+              "section-card sx",
+              '<span class="tag">Chapter 5 Key Takeaways (Pages 89–100)</span>' +
+              '<h3 style="margin:8px 0 8px">Module Summary — Basic Order Fulfillment &amp; Picking</h3>' +
+              '<ul class="obj-list">' +
+              "  <li><strong>Order Prioritisation (5.1.1):</strong> Balance urgency, SLAs, outbound vehicle schedules, bulk volume vs. small orders, perishable/fragile goods, and ready inventory via WMS/ERP and supervisor schedules.</li>" +
+              "  <li><strong>Order Picking &amp; Strategies (5.1.2–5.1.3):</strong> Follow the 12 picking steps safely using MHE and PPE; select Batch (cluster), Zone, Wave, or Discrete picking; optimize travel routes (most time-consuming) and guard accuracy during picking (most error-prone).</li>" +
+              "  <li><strong>Picklists (5.1.4):</strong> Include Customer Info, Date/Time, Order Number, Storage Location, and Product Code; sort by warehouse location sequence to maximize throughput and prevent stockouts.</li>" +
+              "  <li><strong>Packing, Sealing &amp; Labels (5.2.1–5.2.3):</strong> Verify SKU/qty against picklist, pick double-wall boxes for fragile items and single-wall for standard goods, layer heavy bottom / light top with cushioning, seal in an H-pattern, attach complete shipping labels plus waterproof document pouches, and complete final visual inspection before dispatch staging.</li>" +
+              "</ul>"
+            )
+          );
+
+          // Flashcards
+          const fcSection = H("div", "section-card sx");
+          fcSection.innerHTML =
+            '<div class="fc-toolbar"><div><h3 style="margin:0">Interactive Key-Term Flashcards (' + FLASHCARDS.length + ' cards)</h3><small style="color:var(--mut)">Tap any card to flip between term and definition.</small></div><div style="display:flex;gap:8px"><button type="button" class="flow-btn" id="flipAllFc">Flip all</button><button type="button" class="flow-btn" id="resetFc">Reset cards</button></div></div>';
+          const grid = H("div", "pg");
+          const fcCards = FLASHCARDS.map((fc) => {
+            const card = H("div", "fc", "<div><u>" + fc[0] + "</u><u>" + fc[1] + "</u></div>");
+            card.onclick = () => card.classList.toggle("f");
+            grid.append(card);
+            return card;
+          });
+          fcSection.append(grid);
+          container.append(fcSection);
+
+          fcSection.querySelector("#flipAllFc").onclick = () => {
+            const anyUnflipped = fcCards.some((c) => !c.classList.contains("f"));
+            fcCards.forEach((c) => c.classList.toggle("f", anyUnflipped));
+          };
+          fcSection.querySelector("#resetFc").onclick = () => fcCards.forEach((c) => c.classList.remove("f"));
+
+          // Official Exercise (Page 101 - 6 MCQs)
+          const exCard = H("div", "section-card sx");
+          exCard.innerHTML = '<span class="tag ex">Official Handbook Exercise (Page 101)</span><h3 style="margin:8px 0 12px">Multiple Choice Questions (6 Official Questions)</h3>';
+          const topBar = H("div", "quiz-top", '<b>Score: <span id="m5ExScore">0 / 0</span> of ' + HANDBOOK_MCQS.length + '</b><button type="button" class="quiz-retry" id="m5ResetEx">↻ Reset Exercise</button>');
+          exCard.append(topBar);
+          const quizBox = H("div");
+          exCard.append(quizBox);
+
+          function renderOfficialExercise() {
+            let sc = 0;
+            let attempted = 0;
+            quizBox.innerHTML = "";
+            const scEl = topBar.querySelector("#m5ExScore");
+            scEl.textContent = "0 / 0";
+
+            HANDBOOK_MCQS.forEach((item, idx) => {
+              const qEl = H("div", "q");
+              qEl.innerHTML =
+                "<b>" + item.q + "</b>" +
+                item.options.map((opt, j) => '<label><input type="radio" name="m5exq_' + idx + '" value="' + j + '"><span>' + opt + "</span></label>").join("") +
+                '<button type="button" class="go">Check Answer</button><div class="fb"></div>';
+              const btn = qEl.querySelector(".go");
+              const fb = qEl.querySelector(".fb");
+              btn.onclick = () => {
+                const picked = qEl.querySelector("input:checked");
+                if (!picked) {
+                  fb.className = "fb no";
+                  fb.textContent = "Please choose an option first.";
+                  return;
+                }
+                const ok = Number(picked.value) === item.ans;
+                attempted++;
+                if (ok) sc++;
+                btn.disabled = true;
+                qEl.querySelectorAll("input").forEach((r) => (r.disabled = true));
+                fb.className = "fb " + (ok ? "ok" : "no");
+                fb.textContent = (ok ? "✅ Correct! " : "❌ Correct answer: " + item.options[item.ans] + ". ") + item.exp;
+                scEl.textContent = sc + " / " + attempted;
+              };
+              quizBox.append(qEl);
+            });
+          }
+
+          renderOfficialExercise();
+          topBar.querySelector("#m5ResetEx").onclick = renderOfficialExercise;
+          container.append(exCard);
+
+          // Mixed 20-Question Chapter Test
+          const chTestWrap = H("div", "section-card sx");
+          chTestWrap.innerHTML =
+            '<span class="tag">Chapter Test – Mixed Questions</span>' +
+            '<h3 style="margin:8px 0 6px">Module 5 Chapter Test (20 Random Questions)</h3>' +
+            '<p style="margin:0 0 12px;color:var(--mut);font-size:14.5px">Test yourself across Units 5.1 &amp; 5.2 (Order Prioritisation, Picking SOP &amp; Strategies, Picklists, Packing Material Selection, H-Pattern Sealing, Shipping Labels &amp; Dispatch).</p>' +
+            '<button type="button" class="go" id="startMod5ChTest" style="background:var(--or);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:700">Start a new 20-question test</button>' +
+            '<div id="mod5ChTestBox" style="margin-top:14px"></div>';
+          const testBox = chTestWrap.querySelector("#mod5ChTestBox");
+          chTestWrap.querySelector("#startMod5ChTest").onclick = () => {
+            const picked = [...M5_Q].sort(() => Math.random() - 0.5).slice(0, 20);
+            testBox.innerHTML = "";
+            testBox.append(buildInteractiveQuiz("Module 5 Mixed Chapter Test", "20 Questions", picked, "m5chtest"));
+          };
+          container.append(chTestWrap);
+        }
+
+        // Per-topic Practice Questions
+        const topicQs = M5_Q.filter((q) => q[0] === topic.id);
+        if (topicQs.length > 0) {
+          container.append(
+            buildInteractiveQuiz(
+              "Practice – Topic " + topic.number + " (" + topic.title + ")",
+              topicQs.length + " questions",
+              topicQs,
+              "m5tpq_" + topic.id.replace(/\./g, "_")
+            )
+          );
+        }
+      }
+
+      /* ================= SEARCH FILTERING ================= */
+      function applySearchFilter() {
+        const q = ($("#se").value || "").trim().toLowerCase();
+        $("#seClr").classList.toggle("show", q.length > 0);
+        const statusBar = $("#seStatusBar");
+        let matched = 0;
+        const nodes = document.querySelectorAll(".sx");
+        nodes.forEach((n) => {
+          const ok = !q || n.textContent.toLowerCase().includes(q);
+          n.classList.toggle("hid", !ok);
+          if (ok) matched++;
+        });
+        if (statusBar) {
+          if (q) {
+            statusBar.classList.add("show");
+            $("#seStatusTxt").textContent = 'Showing ' + matched + ' matching sections/tiles for "' + $("#se").value.trim() + '"';
+          } else {
+            statusBar.classList.remove("show");
+          }
+        }
+      }
+
+      /* ================= MAIN RENDERER ================= */
+      function render() {
+        clearFlowTimers();
+        const m = $("#m");
+        m.innerHTML = "";
+        buildSidebar();
+
+        const searchStatus = H(
+          "div",
+          "search-status-bar",
+          '<span id="seStatusTxt">Filtering notes…</span><button type="button" id="seReset">Show all</button>'
+        );
+        searchStatus.id = "seStatusBar";
+        m.append(searchStatus);
+        searchStatus.querySelector("#seReset").onclick = () => {
+          $("#se").value = "";
+          applySearchFilter();
+        };
+
+        const topicIdx = TOPICS.findIndex((t) => t.hash === currentView);
+
+        if (topicIdx === -1) {
+          const doneCount = TOPICS.filter((t) => !!savedState.done[t.id]).length;
+          const pct = Math.round((doneCount / TOPICS.length) * 100);
+
+          const hero = H(
+            "section",
+            "hero",
+            '<div class="hero-grid">' +
+            '  <div>' +
+            '    <span class="hero-kicker">📦 Module 5 / Chapter 5 · LSC/N3209 · LSC/Q3201 v2.0 · NSQF Level 3</span>' +
+            '    <h1>5. Basic Order Fulfillment and Picking</h1>' +
+            '    <p>Official LSC Participant Handbook notes covering order prioritisation factors, picking procedures &amp; strategies (Batch, Zone, Wave, Discrete), picklist creation, packing materials, H-pattern box sealing, and shipping label dispatch prep.</p>' +
+            '    <div class="st">' +
+            '      <span>📘 2 Units (5.1–5.2)</span>' +
+            '      <span>📑 7 Topics + Summary</span>' +
+            '      <span>✅ <strong id="idxProgText">' + doneCount + ' of ' + TOPICS.length + ' topics completed</strong> (<strong id="idxProgPct">' + pct + '%</strong>)</span>' +
+            "    </div>" +
+            '    <div class="hero-actions">' +
+            '      <button type="button" class="hero-btn primary" id="startMod5Btn">Start Topic 5.1.1 →</button>' +
+            '      <a class="hero-btn" href="Supply%20Chain%20Associate%20%E2%80%93%20Interactive%20Study%20Notes.html">Module 1</a>' +
+            '      <a class="hero-btn" href="Module_2_Loading_Unloading_and_Receiving.html">Module 2</a>' +
+            '      <a class="hero-btn" href="Module_3_Handling_Raw_Material_at_In_Plant_Warehouse.html">Module 3</a>' +
+            '      <a class="hero-btn" href="Module_4_Line_Feeding_Operations.html">← Module 4</a>' +
+            '      <a class="hero-btn" href="index.html#learning-hub/lsc-q3201">📚 Back to Handbook</a>' +
+            "    </div>" +
+            "  </div>" +
+            '  <div class="hero-thumb">' +
+            '    <img src="assets/images/lsc-participant-handbook-cover.jpg" alt="LSC Participant Handbook cover">' +
+            "  </div>" +
+            "</div>"
+          );
+          hero.querySelector("#startMod5Btn").onclick = () => navigateTo(TOPICS[0].hash);
+          m.append(hero);
+
+          m.append(
+            H(
+              "section",
+              "section-card sx",
+              '<span class="tag">Official Key Learning Outcomes (Page 89)</span>' +
+              '<h2 style="margin:8px 0 8px;font-size:1.3rem">At the end of the module, the participant will be able to:</h2>' +
+              '<ol class="obj-list" style="list-style:none;padding-left:0">' +
+              LEARNING_OUTCOMES.map((lo) => '<li style="padding:7px 10px;background:var(--bg);border:1px solid var(--ln);border-radius:10px">' + lo + "</li>").join("") +
+              "</ol>"
+            )
+          );
+
+          const unitGroups = [];
+          TOPICS.forEach((t) => {
+            let grp = unitGroups.find((g) => g.unitTitle === t.unitTitle);
+            if (!grp) {
+              grp = { unitTitle: t.unitTitle, topics: [] };
+              unitGroups.push(grp);
+            }
+            grp.topics.push(t);
+          });
+
+          unitGroups.forEach((grp) => {
+            m.append(
+              H(
+                "h2",
+                "unit-title",
+                "<span>" + grp.unitTitle + '</span><span class="unit-badge">' + grp.topics.length + (grp.topics.length === 1 ? " topic" : " topics") + "</span>"
+              )
+            );
+
+            const grid = H("div", "topic-tiles-grid");
+            grp.topics.forEach((t) => {
+              const isDone = !!savedState.done[t.id];
+              const tile = H(
+                "button",
+                "topic-tile sx" + (isDone ? " completed" : ""),
+                '<div class="topic-tile-top">' +
+                '  <span class="topic-num-pill">' + (t.id === "summary" ? "Wrap-Up" : "Topic " + t.number) + "</span>" +
+                '  <span class="topic-status-pill">' + (isDone ? "✓ Completed" : "○ Not completed") + "</span>" +
+                "</div>" +
+                "<h3>" + (t.id === "summary" ? t.title : t.number + " " + t.title) + "</h3>" +
+                "<p>" + t.shortDesc + "</p>" +
+                '<div class="chip-list">' + t.highlights.map((h) => '<span class="chip">' + h + "</span>").join("") + "</div>" +
+                '<div class="topic-tile-foot"><span>' + t.pdfPages + "</span><span>Open Topic →</span></div>"
+              );
+              tile.type = "button";
+              tile.onclick = () => navigateTo(t.hash);
+              grid.append(tile);
+            });
+            m.append(grid);
+          });
+        } else {
+          const topic = TOPICS[topicIdx];
+          const isDone = !!savedState.done[topic.id];
+
+          m.append(buildNavStrip(topicIdx));
+
+          const hdr = H(
+            "div",
+            "topic-header-card",
+            '<div>' +
+            '  <span class="hero-kicker">📦 ' + topic.unitTitle + " · " + topic.pdfPages + "</span>" +
+            "  <h1>" + (topic.id === "summary" ? topic.title : topic.number + " " + topic.title) + "</h1>" +
+            "  <p>" + topic.shortDesc + "</p>" +
+            "</div>" +
+            '<label class="topic-done-label' + (isDone ? " is-done" : "") + '" id="topicDoneLabel">' +
+            '  <input type="checkbox" id="topicDoneCheck"' + (isDone ? " checked" : "") + ">" +
+            '  <span id="topicDoneText">' + (isDone ? "Completed ✓" : "Mark Topic Completed") + "</span>" +
+            "</label>"
+          );
+
+          const cb = hdr.querySelector("#topicDoneCheck");
+          const lbl = hdr.querySelector("#topicDoneLabel");
+          const txt = hdr.querySelector("#topicDoneText");
+          cb.onchange = (e) => {
+            const c = e.target.checked;
+            toggleTopicDone(topic.id, c);
+            lbl.classList.toggle("is-done", c);
+            txt.textContent = c ? "Completed ✓" : "Mark Topic Completed";
+          };
+
+          m.append(hdr);
+
+          renderTopicContent(topic, m);
+
+          m.append(buildNavStrip(topicIdx));
+        }
+
+        applySearchFilter();
+      }
+
+      /* ================= GLOBAL CONTROLS ================= */
+      $("#hdMod5IndexBtn").onclick = () => navigateTo("index");
+      $("#mn").onclick = () => {
+        if (window.innerWidth <= 900) {
+          document.body.classList.toggle("mob-open");
+        } else {
+          document.body.classList.toggle("hide");
+        }
+      };
+      $("#sbBackdrop").onclick = () => document.body.classList.remove("mob-open");
+
+      $("#se").oninput = applySearchFilter;
+      $("#seClr").onclick = () => {
+        $("#se").value = "";
+        applySearchFilter();
+        $("#se").focus();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+          e.preventDefault();
+          $("#se").focus();
+        } else if (e.key === "Escape" && document.activeElement === $("#se")) {
+          $("#se").value = "";
+          applySearchFilter();
+          $("#se").blur();
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        currentView = parseViewFromHash();
+        render();
+      });
+      window.addEventListener("popstate", () => {
+        currentView = parseViewFromHash();
+        render();
+      });
+
+      render();
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>
